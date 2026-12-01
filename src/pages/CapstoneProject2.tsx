@@ -156,7 +156,7 @@ const CapstoneProject2: React.FC = () => {
         animate={{ opacity: 1, x: 0 }}
         whileHover={{ scale: 1.1 }}
         whileTap={{ scale: 0.95 }}
-        className="fixed top-6 left-6 z-[100] p-3 rounded-2xl bg-white/5 border border-white/10 backdrop-blur-xl text-slate-300 hover:text-white hover:bg-white/10 transition-all shadow-lg hover:shadow-xl pointer-events-auto"
+        className="fixed top-6 left-6 z-[100] p-3 rounded-2xl bg-white/5 border border-white/10 backdrop-blur-xl text-slate-200 hover:text-white hover:bg-white/10 transition-all shadow-lg hover:shadow-xl pointer-events-auto"
         aria-label="Go back"
       >
         <ArrowLeft className="w-5 h-5" />
@@ -194,7 +194,7 @@ const CapstoneProject2: React.FC = () => {
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.6, delay: 0.2 }}
-              className="text-lg md:text-xl text-slate-400 max-w-3xl mx-auto mb-10 leading-relaxed"
+              className="text-lg md:text-xl text-slate-200 max-w-3xl mx-auto mb-10 leading-relaxed"
             >
               Natural Language Processing applied to YouTube comments for sentiment analysis, 
               topic extraction, and audience engagement insights on the Deadpool & Wolverine teaser.
@@ -267,7 +267,7 @@ const CapstoneProject2: React.FC = () => {
                   Deadpool & Wolverine | Official Teaser
                 </h3>
                 
-                <div className="flex flex-wrap justify-center md:justify-start gap-6 text-sm text-slate-400 mb-4">
+                <div className="flex flex-wrap justify-center md:justify-start gap-6 text-sm text-slate-200 mb-4">
                   <span className="flex items-center gap-1">
                     <BookOpen className="w-4 h-4" /> Published: 12 Feb 2024
                   </span>
@@ -276,7 +276,7 @@ const CapstoneProject2: React.FC = () => {
                   </span>
                 </div>
                 
-                <p className="text-slate-300 italic mb-6">"Everyone deserves a happy ending."</p>
+                <p className="text-slate-200 italic mb-6">"Everyone deserves a happy ending."</p>
                 
                 <div className="flex flex-wrap justify-center md:justify-start gap-4">
                   <a
@@ -314,7 +314,7 @@ const CapstoneProject2: React.FC = () => {
                 Analysis Results
               </Badge>
               <h2 className="text-3xl md:text-4xl font-bold mb-4">What the Analysis Reveals</h2>
-              <p className="text-slate-400 text-lg max-w-2xl mx-auto">
+              <p className="text-slate-200 text-lg max-w-2xl mx-auto">
                 Key findings from applying NLP techniques to the Deadpool & Wolverine teaser comments
               </p>
             </motion.div>
@@ -337,7 +337,7 @@ const CapstoneProject2: React.FC = () => {
                 <p className="text-3xl md:text-4xl font-bold bg-gradient-to-r from-purple-400 to-indigo-400 bg-clip-text text-transparent">
                   {metric.value}
                 </p>
-                <p className="text-slate-400 text-sm mt-2">{metric.label}</p>
+                <p className="text-slate-200 text-sm mt-2">{metric.label}</p>
               </motion.div>
             ))}
           </div>
@@ -348,17 +348,17 @@ const CapstoneProject2: React.FC = () => {
             <div className="grid md:grid-cols-2 gap-8">
               <Card className="bg-slate-900/30 border-slate-800 rounded-2xl">
                 <CardHeader>
-                  <CardTitle className="flex items-center gap-2">
+                  <CardTitle className="flex items-center gap-2 text-white">
                     <PieChart className="w-5 h-5 text-indigo-400" /> Graded Sentiment Distribution
                   </CardTitle>
-                  <CardDescription>5-level sentiment breakdown using VADER compound scores</CardDescription>
+                  <CardDescription className="text-slate-300">5-level sentiment breakdown using VADER compound scores</CardDescription>
                 </CardHeader>
                 <CardContent>
                   <div className="space-y-4">
                     {gradedSentimentDistribution.map((item, index) => (
                       <div key={item.label} className="group">
                         <div className="flex justify-between text-sm mb-2">
-                          <span className="text-slate-300 flex items-center gap-2">
+                          <span className="text-slate-200 flex items-center gap-2">
                             <div className={`w-3 h-3 rounded-full ${item.color}`} />
                             {item.label}
                           </span>
@@ -377,7 +377,7 @@ const CapstoneProject2: React.FC = () => {
                     ))}
                   </div>
                   <div className="mt-6 p-4 bg-slate-800/50 rounded-xl border border-slate-700">
-                    <p className="text-sm text-slate-400">
+                    <p className="text-sm text-slate-200">
                       <span className="font-medium text-white">VADER Thresholds:</span>{' '}
                       {"Very Positive (>=0.5), Positive (0.1-0.5), Neutral (-0.1-0.1), Negative (-0.5 to -0.1), Very Negative (<-0.5)"}
                     </p>
@@ -387,30 +387,30 @@ const CapstoneProject2: React.FC = () => {
 
               <Card className="bg-slate-900/30 border-slate-800 rounded-2xl">
                 <CardHeader>
-                  <CardTitle className="flex items-center gap-2">
+                  <CardTitle className="flex items-center gap-2 text-white">
                     <Activity className="w-5 h-5 text-emerald-400" /> Sentiment vs Likes Correlation
                   </CardTitle>
-                  <CardDescription>Correlation between sentiment score and engagement</CardDescription>
+                  <CardDescription className="text-slate-300">Correlation between sentiment score and engagement</CardDescription>
                 </CardHeader>
                 <CardContent>
                   <div className="space-y-6">
                     <div className="text-center p-6 bg-gradient-to-br from-emerald-500/10 to-teal-500/10 border border-emerald-500/20 rounded-2xl">
                       <p className="text-4xl font-bold text-emerald-400 mb-2">{sentimentLikesCorrelation.correlation}</p>
-                      <p className="text-slate-400 text-sm">Pearson Correlation Coefficient</p>
+                      <p className="text-slate-200 text-sm">Pearson Correlation Coefficient</p>
                     </div>
                     <div className="grid grid-cols-2 gap-4">
                       <div className="p-4 bg-slate-800/50 border border-slate-700 rounded-xl">
-                        <p className="text-xs font-bold text-slate-400 uppercase tracking-wider mb-1">Interpretation</p>
-                        <p className="text-slate-300 text-sm">{sentimentLikesCorrelation.interpretation}</p>
+                        <p className="text-xs font-bold text-slate-200 uppercase tracking-wider mb-1">Interpretation</p>
+                        <p className="text-slate-200 text-sm">{sentimentLikesCorrelation.interpretation}</p>
                       </div>
                       <div className="p-4 bg-slate-800/50 border border-slate-700 rounded-xl">
-                        <p className="text-xs font-bold text-slate-400 uppercase tracking-wider mb-1">Significance</p>
-                        <p className="text-slate-300 text-sm">{sentimentLikesCorrelation.significance}</p>
+                        <p className="text-xs font-bold text-slate-200 uppercase tracking-wider mb-1">Significance</p>
+                        <p className="text-slate-200 text-sm">{sentimentLikesCorrelation.significance}</p>
                       </div>
                     </div>
                     <div className="p-4 bg-slate-800/50 border border-slate-700 rounded-xl">
-                      <p className="text-xs font-bold text-slate-400 uppercase tracking-wider mb-2">Key Insight</p>
-                      <p className="text-slate-300 text-sm">{sentimentLikesCorrelation.insight}</p>
+                      <p className="text-xs font-bold text-slate-200 uppercase tracking-wider mb-2">Key Insight</p>
+                      <p className="text-slate-200 text-sm">{sentimentLikesCorrelation.insight}</p>
                     </div>
                   </div>
                 </CardContent>
@@ -421,10 +421,10 @@ const CapstoneProject2: React.FC = () => {
             <div className="grid md:grid-cols-2 gap-8">
               <Card className="bg-slate-900/30 border-slate-800 rounded-2xl">
                 <CardHeader>
-                  <CardTitle className="flex items-center gap-2">
+                  <CardTitle className="flex items-center gap-2 text-white">
                     <Hash className="w-5 h-5 text-blue-400" /> Top Named Entities (NER)
                   </CardTitle>
-                  <CardDescription>Most mentioned entities: PERSON, ORG, GPE, PRODUCT</CardDescription>
+                  <CardDescription className="text-slate-300">Most mentioned entities: PERSON, ORG, GPE, PRODUCT</CardDescription>
                 </CardHeader>
                 <CardContent>
                   <div className="flex flex-wrap gap-3">
@@ -448,7 +448,7 @@ const CapstoneProject2: React.FC = () => {
                     {topEntities.slice(0, 5).map((entity, index) => (
                       <div key={entity.name} className="group">
                         <div className="flex justify-between text-sm mb-1">
-                          <span className="text-slate-300 font-medium">{entity.name}</span>
+                          <span className="text-slate-200 font-medium">{entity.name}</span>
                           <span className="font-bold text-white text-blue-400">{entity.count} mentions</span>
                         </div>
                         <div className="h-2 bg-slate-800 rounded-full overflow-hidden">
@@ -468,10 +468,10 @@ const CapstoneProject2: React.FC = () => {
 
               <Card className="bg-slate-900/30 border-slate-800 rounded-2xl">
                 <CardHeader>
-                  <CardTitle className="flex items-center gap-2">
+                  <CardTitle className="flex items-center gap-2 text-white">
                     <Layers className="w-5 h-5 text-purple-400" /> Topic Modeling (LDA - 5 Topics)
                   </CardTitle>
-                  <CardDescription>Latent Dirichlet Allocation topics from comment corpus</CardDescription>
+                  <CardDescription className="text-slate-300">Latent Dirichlet Allocation topics from comment corpus</CardDescription>
                 </CardHeader>
                 <CardContent>
                   <div className="space-y-4">
@@ -511,10 +511,10 @@ const CapstoneProject2: React.FC = () => {
             <div className="grid md:grid-cols-2 gap-8">
               <Card className="bg-slate-900/30 border-slate-800 rounded-2xl">
                 <CardHeader>
-                  <CardTitle className="flex items-center gap-2">
+                  <CardTitle className="flex items-center gap-2 text-white">
                     <Star className="w-5 h-5 text-amber-400" /> Top 5 Most Liked Comments
                   </CardTitle>
-                  <CardDescription>Highest engagement comments with sentiment labels</CardDescription>
+                  <CardDescription className="text-slate-300">Highest engagement comments with sentiment labels</CardDescription>
                 </CardHeader>
                 <CardContent>
                   <div className="space-y-4">
@@ -536,9 +536,9 @@ const CapstoneProject2: React.FC = () => {
                               <span className={`px-2 py-0.5 rounded-full text-xs font-bold ${comment.sentimentColor}`}>
                                 {comment.sentiment}
                               </span>
-                              <span className="text-xs text-slate-500 font-mono">#{index + 1}</span>
+                              <span className="text-xs text-slate-400 font-mono">#{index + 1}</span>
                             </div>
-                            <p className="text-slate-300 text-sm leading-relaxed line-clamp-2">{comment.text}</p>
+                            <p className="text-slate-200 text-sm leading-relaxed line-clamp-2">{comment.text}</p>
                           </div>
                         </div>
                       </motion.div>
@@ -549,10 +549,10 @@ const CapstoneProject2: React.FC = () => {
 
               <Card className="bg-slate-900/30 border-slate-800 rounded-2xl">
                 <CardHeader>
-                  <CardTitle className="flex items-center gap-2">
+                  <CardTitle className="flex items-center gap-2 text-white">
                     <Gauge className="w-5 h-5 text-rose-400" /> Engagement Metrics
                   </CardTitle>
-                  <CardDescription>Overall engagement and sentiment statistics</CardDescription>
+                  <CardDescription className="text-slate-300">Overall engagement and sentiment statistics</CardDescription>
                 </CardHeader>
                 <CardContent>
                   <div className="grid grid-cols-2 gap-4 mb-6">
@@ -568,7 +568,7 @@ const CapstoneProject2: React.FC = () => {
                         <p className="text-2xl md:text-3xl font-bold bg-gradient-to-r from-rose-400 to-pink-400 bg-clip-text text-transparent">
                           {metric.value}
                         </p>
-                        <p className="text-slate-400 text-sm mt-1">{metric.label}</p>
+                        <p className="text-slate-200 text-sm mt-1">{metric.label}</p>
                       </motion.div>
                     ))}
                   </div>
@@ -576,7 +576,7 @@ const CapstoneProject2: React.FC = () => {
                     {engagementInsights.map((insight, index) => (
                       <div key={index} className="flex items-start gap-3 p-3 bg-slate-800/50 border border-slate-700 rounded-lg">
                         <ArrowUpRight className="w-5 h-5 text-emerald-400 flex-shrink-0 mt-0.5" />
-                        <p className="text-slate-300 text-sm">{insight}</p>
+                        <p className="text-slate-200 text-sm">{insight}</p>
                       </div>
                     ))}
                   </div>
@@ -588,10 +588,10 @@ const CapstoneProject2: React.FC = () => {
             <div className="grid md:grid-cols-2 gap-8">
               <Card className="bg-slate-900/30 border-slate-800 rounded-2xl">
                 <CardHeader>
-                  <CardTitle className="flex items-center gap-2">
+                  <CardTitle className="flex items-center gap-2 text-white">
                     <Eye className="w-5 h-5 text-cyan-400" /> Comment Length Statistics
                   </CardTitle>
-                  <CardDescription>Analysis of comment text length distribution</CardDescription>
+                  <CardDescription className="text-slate-300">Analysis of comment text length distribution</CardDescription>
                 </CardHeader>
                 <CardContent>
                   <div className="grid grid-cols-2 gap-4 mb-6">
@@ -607,23 +607,23 @@ const CapstoneProject2: React.FC = () => {
                         <p className="text-2xl md:text-3xl font-bold bg-gradient-to-r from-cyan-400 to-blue-400 bg-clip-text text-transparent">
                           {stat.value}
                         </p>
-                        <p className="text-slate-400 text-sm mt-1">{stat.label}</p>
+                        <p className="text-slate-200 text-sm mt-1">{stat.label}</p>
                       </motion.div>
                     ))}
                   </div>
                   <div className="p-4 bg-slate-800/50 border border-slate-700 rounded-xl">
-                    <p className="text-xs font-bold text-slate-400 uppercase tracking-wider mb-2">Longest Comment</p>
-                    <p className="text-slate-300 text-sm italic">"{longestComment}"</p>
+                    <p className="text-xs font-bold text-slate-200 uppercase tracking-wider mb-2">Longest Comment</p>
+                    <p className="text-slate-200 text-sm italic">"{longestComment}"</p>
                   </div>
                 </CardContent>
               </Card>
 
               <Card className="bg-slate-900/30 border-slate-800 rounded-2xl">
                 <CardHeader>
-                  <CardTitle className="flex items-center gap-2">
+                  <CardTitle className="flex items-center gap-2 text-white">
                     <TrendingUp className="w-5 h-5 text-indigo-400" /> Sentiment Trends Over Time
                   </CardTitle>
-                  <CardDescription>Mean sentiment score evolution across comment timeline</CardDescription>
+                  <CardDescription className="text-slate-300">Mean sentiment score evolution across comment timeline</CardDescription>
                 </CardHeader>
                 <CardContent>
                   <div className="space-y-4">
@@ -649,17 +649,17 @@ const CapstoneProject2: React.FC = () => {
                     </div>
                     <div className="grid grid-cols-3 gap-4 text-center">
                       <div className="p-3 bg-slate-800/50 border border-slate-700 rounded-lg">
-                        <p className="text-sm text-slate-400">Start</p>
+                        <p className="text-sm text-slate-200">Start</p>
                         <p className="font-bold text-white">{sentimentTrendsData[0]?.date}</p>
                       </div>
                       <div className="p-3 bg-slate-800/50 border border-slate-700 rounded-lg">
-                        <p className="text-sm text-slate-400">Peak</p>
+                        <p className="text-sm text-slate-200">Peak</p>
                         <p className="font-bold text-emerald-400">
                           {sentimentTrendsData.reduce((a, b) => a.score > b.score ? a : b).date}
                         </p>
                       </div>
                       <div className="p-3 bg-slate-800/50 border border-slate-700 rounded-lg">
-                        <p className="text-sm text-slate-400">End</p>
+                        <p className="text-sm text-slate-200">End</p>
                         <p className="font-bold text-white">{sentimentTrendsData[sentimentTrendsData.length - 1]?.date}</p>
                       </div>
                     </div>
@@ -699,7 +699,7 @@ const CapstoneProject2: React.FC = () => {
                   <span className="hidden sm:inline">Insights</span>
                 </TabsTrigger>
               </TabsList>
-              <p className="text-center text-xs text-slate-500 font-mono tracking-wider mt-3 sm:hidden">
+              <p className="text-center text-xs text-slate-400 font-mono tracking-wider mt-3 sm:hidden">
                 Swipe tabs to see more →
               </p>
             </motion.div>
@@ -714,7 +714,7 @@ const CapstoneProject2: React.FC = () => {
                   Project Documentation
                 </Badge>
                 <h2 className="text-3xl md:text-4xl font-bold mb-4">Complete NLP Analysis Breakdown</h2>
-                <p className="text-slate-400 text-lg max-w-2xl mx-auto">
+                <p className="text-slate-200 text-lg max-w-2xl mx-auto">
                   Explore the full methodology, techniques, and insights from analyzing YouTube comments 
                   using Natural Language Processing.
                 </p>
@@ -737,15 +737,15 @@ const CapstoneProject2: React.FC = () => {
                 
                 <Card className="bg-slate-900/30 border-slate-800 rounded-2xl">
                   <CardContent className="pt-6">
-                    <p className="text-slate-300 leading-relaxed text-lg mb-6">
+                    <p className="text-slate-200 leading-relaxed text-lg mb-6">
                       Natural language processing (NLP) is a machine learning technology that gives computers 
                       the ability to interpret, manipulate, and comprehend human language.
                     </p>
-                    <p className="text-slate-400 leading-relaxed mb-6">
+                    <p className="text-slate-200 leading-relaxed mb-6">
                       Organizations today have large volumes of voice and text data from various communication 
                       channels like emails, text messages, social media newsfeeds, video, audio, and more.
                     </p>
-                    <p className="text-slate-400 leading-relaxed">
+                    <p className="text-slate-200 leading-relaxed">
                       YouTube, being one of the largest video-sharing platforms globally, serves as an invaluable 
                       repository of user-generated content and interactions. Analyzing YouTube video comments 
                       using Natural Language Processing (NLP) techniques offers a rich source of insights into 
@@ -774,7 +774,7 @@ const CapstoneProject2: React.FC = () => {
                         <obj.icon className="w-6 h-6 text-indigo-400" />
                       </div>
                       <h4 className="text-lg font-bold text-white mb-2">{obj.title}</h4>
-                      <p className="text-slate-400 text-sm leading-relaxed">{obj.description}</p>
+                      <p className="text-slate-200 text-sm leading-relaxed">{obj.description}</p>
                     </motion.div>
                   ))}
                 </div>
@@ -797,7 +797,7 @@ const CapstoneProject2: React.FC = () => {
                 
                 <Card className="bg-slate-900/30 border-slate-800 rounded-2xl">
                   <CardContent className="pt-6">
-                    <p className="text-slate-300 leading-relaxed text-lg mb-6">
+                    <p className="text-slate-200 leading-relaxed text-lg mb-6">
                       As people increasingly share their thoughts and emotions openly, sentiment analysis is 
                       becoming increasingly vital for monitoring and comprehending sentiments across various 
                       data sources. Automated examination of customer feedback, including survey responses 
@@ -819,7 +819,7 @@ const CapstoneProject2: React.FC = () => {
                             <benefit.icon className="w-5 h-5 text-rose-400" />
                           </div>
                           <h5 className="font-bold text-white mb-2">{benefit.title}</h5>
-                          <p className="text-slate-400 text-sm leading-relaxed">{benefit.description}</p>
+                          <p className="text-slate-200 text-sm leading-relaxed">{benefit.description}</p>
                         </motion.div>
                       ))}
                     </div>
@@ -841,7 +841,7 @@ const CapstoneProject2: React.FC = () => {
                     </CardHeader>
                     <CardContent className="space-y-3 pt-0">
                       {basicExamples.map((ex, i) => (
-                        <p key={i} className="text-slate-300 text-sm italic">"{ex}"</p>
+                        <p key={i} className="text-slate-200 text-sm italic">"{ex}"</p>
                       ))}
                     </CardContent>
                   </Card>
@@ -854,7 +854,7 @@ const CapstoneProject2: React.FC = () => {
                     </CardHeader>
                     <CardContent className="space-y-3 pt-0">
                       {challengingExamples.map((ex, i) => (
-                        <p key={i} className="text-slate-300 text-sm italic">"{ex}"</p>
+                        <p key={i} className="text-slate-200 text-sm italic">"{ex}"</p>
                       ))}
                     </CardContent>
                   </Card>
@@ -878,13 +878,13 @@ const CapstoneProject2: React.FC = () => {
                 
                 <Card className="bg-slate-900/30 border-slate-800 rounded-2xl">
                   <CardContent className="pt-6">
-                    <p className="text-slate-300 leading-relaxed text-lg mb-6">
+                    <p className="text-slate-200 leading-relaxed text-lg mb-6">
                       YouTube video comments offer a treasure trove of unstructured textual data, brimming 
                       with insights, opinions, and sentiments from viewers. Leveraging Natural Language 
                       Processing (NLP), we can efficiently dissect this vast sea of data, uncovering valuable 
                       information that would be elusive through manual scrutiny alone.
                     </p>
-                    <p className="text-slate-400 leading-relaxed">
+                    <p className="text-slate-200 leading-relaxed">
                       Given the sheer volume of comments inundating YouTube videos daily, manual analysis 
                       proves impractical. NLP techniques come to the rescue, providing scalability to handle 
                       large datasets and extract insights in a timely manner.
@@ -913,7 +913,7 @@ const CapstoneProject2: React.FC = () => {
                       </div>
                       <div className="flex-1">
                         <h4 className="font-bold text-white mb-1">{factor.title}</h4>
-                        <p className="text-slate-400 text-sm leading-relaxed">{factor.description}</p>
+                        <p className="text-slate-200 text-sm leading-relaxed">{factor.description}</p>
                       </div>
                     </motion.div>
                   ))}
@@ -939,7 +939,7 @@ const CapstoneProject2: React.FC = () => {
                         <factor.icon className="w-5 h-5 text-purple-400" />
                       </div>
                       <h4 className="font-bold text-white mb-2">{factor.title}</h4>
-                      <p className="text-slate-400 text-sm leading-relaxed">{factor.description}</p>
+                      <p className="text-slate-200 text-sm leading-relaxed">{factor.description}</p>
                     </motion.div>
                   ))}
                 </div>
@@ -966,7 +966,7 @@ const CapstoneProject2: React.FC = () => {
                       <h4 className="font-bold text-white mb-3 flex items-center gap-2">
                         <Users className="w-5 h-5 text-amber-400" /> Audience Engagement Insights
                       </h4>
-                      <p className="text-slate-400 leading-relaxed">
+                      <p className="text-slate-200 leading-relaxed">
                         Understanding how viewers respond to videos through their comments can provide content 
                         creators with valuable feedback. By analyzing sentiments expressed in comments, creators 
                         can gauge the effectiveness of their content and tailor future videos accordingly.
@@ -976,7 +976,7 @@ const CapstoneProject2: React.FC = () => {
                       <h4 className="font-bold text-white mb-3 flex items-center gap-2">
                         <TrendingUp className="w-5 h-5 text-emerald-400" /> Content Optimization
                       </h4>
-                      <p className="text-slate-400 leading-relaxed">
+                      <p className="text-slate-200 leading-relaxed">
                         NLP analysis can uncover patterns in comments regarding what aspects of a video resonate 
                         most with viewers. This information can help creators optimize their content strategy, 
                         focusing on topics or styles that generate positive engagement.
@@ -986,7 +986,7 @@ const CapstoneProject2: React.FC = () => {
                       <h4 className="font-bold text-white mb-3 flex items-center gap-2">
                         <Search className="w-5 h-5 text-blue-400" /> Identifying Trends
                       </h4>
-                      <p className="text-slate-400 leading-relaxed">
+                      <p className="text-slate-200 leading-relaxed">
                         By analyzing comments at scale, it becomes possible to identify emerging trends or 
                         topics of interest within specific communities or content niches. This insight can be 
                         invaluable for marketers, allowing them to capitalize on popular themes.
@@ -996,7 +996,7 @@ const CapstoneProject2: React.FC = () => {
                       <h4 className="font-bold text-white mb-3 flex items-center gap-2">
                         <Shield className="w-5 h-5 text-rose-400" /> Community Management
                       </h4>
-                      <p className="text-slate-400 leading-relaxed">
+                      <p className="text-slate-200 leading-relaxed">
                         For channel owners and community managers, monitoring and understanding the sentiment 
                         in comments can help in maintaining a healthy and engaged community. It enables them to 
                         address concerns, respond to feedback, and foster meaningful interactions.
@@ -1006,7 +1006,7 @@ const CapstoneProject2: React.FC = () => {
                       <h4 className="font-bold text-white mb-3 flex items-center gap-2">
                         <BookOpen className="w-5 h-5 text-purple-400" /> Research & Academia
                       </h4>
-                      <p className="text-slate-400 leading-relaxed">
+                      <p className="text-slate-200 leading-relaxed">
                         Studying YouTube comments can also be of interest in academic research, particularly 
                         in fields like linguistics, sociology, or media studies. NLP techniques provide a way 
                         to analyze large volumes of text data, offering insights into language use, social 
@@ -1074,7 +1074,7 @@ const CapstoneProject2: React.FC = () => {
             </div>
 
             <div className="pt-8 border-t border-white/10">
-              <p className="text-sm text-slate-500 font-mono tracking-widest uppercase">
+              <p className="text-sm text-slate-400 font-mono tracking-widest uppercase">
                 © 2026 Ayush Vishwakarma. Capstone Project #2 - NLP YouTube Analysis.
               </p>
             </div>
@@ -1279,7 +1279,7 @@ const DownloadPresentation = () => {
         <Presentation className="w-6 h-6" />
       </div>
       <h4 className="font-bold text-white mb-2">Presentation Slides</h4>
-      <p className="text-slate-400 text-sm leading-relaxed mb-4">
+      <p className="text-slate-200 text-sm leading-relaxed mb-4">
         Detailed presentation on YouTube comment analysis using NLP techniques
       </p>
       <button
@@ -1305,7 +1305,7 @@ const DownloadPresentation = () => {
         )}
       </button>
       {cooldown > 0 && (
-        <p className="text-xs text-slate-500 mt-2 text-center">
+        <p className="text-xs text-slate-400 mt-2 text-center">
           Rate limited: 1 download per minute
         </p>
       )}
@@ -1346,7 +1346,7 @@ const ResourceCard = ({
         {icon}
       </div>
       <h4 className="font-bold text-white mb-2">{title}</h4>
-      <p className="text-slate-400 text-sm leading-relaxed mb-4">{description}</p>
+      <p className="text-slate-200 text-sm leading-relaxed mb-4">{description}</p>
       {!disabled ? (
         <a
           href={link}
@@ -1358,7 +1358,7 @@ const ResourceCard = ({
           <ExternalLink className="w-4 h-4 group-hover/link:translate-x-1 transition-transform" />
         </a>
       ) : (
-        <span className="inline-flex items-center gap-2 text-sm text-slate-500">
+        <span className="inline-flex items-center gap-2 text-sm text-slate-400">
           <Lock className="w-4 h-4" /> Private Resource
         </span>
       )}
