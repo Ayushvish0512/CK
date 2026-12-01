@@ -431,6 +431,16 @@ const Wakeup: React.FC = () => {
               How It's Made — TinyLLM
             </Link>
           )}
+          {config.appName === "Weather AI" && (
+            <a
+              href="https://colab.research.google.com/drive/1VPhoV6ssvRQy8AJgaEu7UW6CNg7hk8ck?usp=sharing"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="mt-3 inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-orange-500/20 border border-orange-500/30 text-orange-300 hover:text-white hover:bg-orange-500/30 transition-all text-xs font-bold font-code"
+            >
+              View Analysis Notebook →
+            </a>
+          )}
         </section>
 
         {/* Live Telemetry Cards */}
