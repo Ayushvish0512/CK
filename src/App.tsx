@@ -3,6 +3,7 @@ import { Toaster as Sonner } from "@/components/ui/sonner";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { BrowserRouter, Routes, Route } from "react-router-dom";
+import { useEffect } from "react";
 import Home from "./pages/Home";
 import NotFound from "./pages/404";
 import Index from "./pages/Index";
@@ -14,8 +15,16 @@ import Wakeup from "./pages/Wakeup";
 import AboutMe from "./pages/AboutMe";
 import TinyLLM from "./pages/TinyLLM";
 import HowItsMakeTinyLLM from "./pages/HowItsMakeTinyLLM";
+import CapstoneProject2 from "./pages/CapstoneProject2";
 
 const queryClient = new QueryClient();
+
+function ScrollToTop() {
+  useEffect(() => {
+    window.scrollTo(0, 0);
+  }, []);
+  return null;
+}
 
 const App = () => (
   <QueryClientProvider client={queryClient}>
@@ -23,6 +32,7 @@ const App = () => (
       <Toaster />
       <Sonner />
       <BrowserRouter>
+        <ScrollToTop />
         <Routes>
           <Route path="/" element={<Home />} />
           <Route path="/picktime" element={<Index />} />
@@ -32,8 +42,9 @@ const App = () => (
            <Route path="/weather" element={<Weather />} />
            <Route path="/wake/:appId" element={<Wakeup />} />
            <Route path="/tinyllm" element={<TinyLLM />} />
-           <Route path="/how-its-make-tiny-llm" element={<HowItsMakeTinyLLM />} />
-           <Route path="/aboutme" element={<AboutMe />} />
+          <Route path="/how-its-make-tiny-llm" element={<HowItsMakeTinyLLM />} />
+          <Route path="/aboutme" element={<AboutMe />} />
+          <Route path="/capstone-project-2" element={<CapstoneProject2 />} />
           {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
           <Route path="*" element={<NotFound />} />
         </Routes>

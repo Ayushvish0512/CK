@@ -13,13 +13,29 @@ import {
   Globe,
   Github,
   Linkedin,
-  Instagram
+  Instagram,
+  Search,
+  BarChart2,
 } from "lucide-react";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Link } from "react-router-dom";
 
 const projects = [
+  {
+    title: "Capstone Project #2",
+    icon: <Search className="w-8 h-8 text-indigo-400" />,
+    description: "NLP-based YouTube Comments Analysis (Deadpool & Wolverine Teaser).",
+    status: "Completed",
+    color: "from-indigo-500/20 to-purple-500/20",
+    border: "border-indigo-500/30",
+    threeWs: {
+      why: "To extract audience sentiments, topics, and engagement patterns from YouTube comments using Natural Language Processing techniques.",
+      what: "End-to-end NLP pipeline for sentiment analysis, topic extraction, key phrase identification, and community dynamics analysis on 2,800+ comments.",
+      whom: "Content creators, marketers, researchers, and analysts seeking audience insights from video engagement data."
+    },
+    link: "/capstone-project-2"
+  },
   {
     title: "SpeakBetter",
     icon: <Mic2 className="w-8 h-8 text-blue-400" />,

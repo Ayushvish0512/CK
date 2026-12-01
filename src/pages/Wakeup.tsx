@@ -1,5 +1,7 @@
 import React, { useState, useEffect, useRef } from "react";
+import { motion } from "framer-motion";
 import { useNavigate, useParams, Link } from "react-router-dom";
+import { ArrowLeft } from "lucide-react";
 
 interface Challenge {
   title: string;
@@ -267,6 +269,19 @@ const Wakeup: React.FC = () => {
 
   return (
     <>
+      {/* Floating Back Button */}
+      <motion.button
+        onClick={() => navigate(-1)}
+        initial={{ opacity: 0, x: -20 }}
+        animate={{ opacity: 1, x: 0 }}
+        whileHover={{ scale: 1.1 }}
+        whileTap={{ scale: 0.95 }}
+        className="fixed top-20 left-6 z-60 p-3 rounded-2xl bg-white/5 border border-white/10 backdrop-blur-xl text-slate-300 hover:text-white hover:bg-white/10 transition-all shadow-lg hover:shadow-xl"
+        aria-label="Go back"
+      >
+        <ArrowLeft className="w-5 h-5" />
+      </motion.button>
+
       {/* Custom typography + capsule bar + spinner keyframes (mirrors reference CSS) */}
       <style data-purpose="wake-styling">
         {`
