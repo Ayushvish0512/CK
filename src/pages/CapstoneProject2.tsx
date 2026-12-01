@@ -156,7 +156,7 @@ const CapstoneProject2: React.FC = () => {
         animate={{ opacity: 1, x: 0 }}
         whileHover={{ scale: 1.1 }}
         whileTap={{ scale: 0.95 }}
-        className="fixed top-6 left-6 z-60 p-3 rounded-2xl bg-white/5 border border-white/10 backdrop-blur-xl text-slate-300 hover:text-white hover:bg-white/10 transition-all shadow-lg hover:shadow-xl"
+        className="fixed top-6 left-6 z-[100] p-3 rounded-2xl bg-white/5 border border-white/10 backdrop-blur-xl text-slate-300 hover:text-white hover:bg-white/10 transition-all shadow-lg hover:shadow-xl pointer-events-auto"
         aria-label="Go back"
       >
         <ArrowLeft className="w-5 h-5" />
@@ -210,7 +210,7 @@ const CapstoneProject2: React.FC = () => {
                 onClick={() => scrollToSection("overview")}
                 className="px-8 py-3 rounded-full bg-indigo-600 hover:bg-indigo-500 text-white font-medium transition-all shadow-[0_0_20px_rgba(99,102,241,0.3)] flex items-center gap-2"
               >
-                Explore Analysis <ArrowRight className="w-4 h-4" />
+                Explore Documentation <ArrowRight className="w-4 h-4" />
               </button>
               <DownloadPresentationHero />
               <a

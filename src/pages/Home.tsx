@@ -203,7 +203,7 @@ const Home: React.FC = () => {
                         to={project.link}
                         className="inline-flex items-center gap-2 px-6 py-2.5 rounded-xl bg-white/10 hover:bg-white/20 text-white font-bold transition-all border border-white/10 group/btn"
                       >
-                        Launch App
+                        {project.title === "Capstone Project #2" ? "Open Project Details" : "Launch App"}
                         <ArrowRight className="w-4 h-4 group-hover/btn:translate-x-1 transition-transform" />
                       </Link>
                     )}
