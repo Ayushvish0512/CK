@@ -183,7 +183,8 @@ const PaymentOCR: React.FC = () => {
 
   const downloadIndividual = useCallback((item: OcrItem) => {
     if (!item.result) return;
-    const blob = new Blob([JSON.stringify(item.result, null, 2)], { type: "application/json" });
+    const data = item.result?.result ?? item.result;
+    const blob = new Blob([JSON.stringify(data, null, 2)], { type: "application/json" });
     const url = URL.createObjectURL(blob);
     const a = document.createElement("a");
     a.href = url;
@@ -197,7 +198,7 @@ const PaymentOCR: React.FC = () => {
       upload_id: i.uploadId,
       filename: i.file.name,
       status: i.status,
-      result: i.result ?? null,
+      result: i.result?.result ?? i.result ?? null,
       error: i.error ?? null,
     }));
     const blob = new Blob([JSON.stringify(payload, null, 2)], { type: "application/json" });
@@ -560,9 +561,9 @@ const PaymentOCR: React.FC = () => {
                                 </Card>
                               );
                             })}
-                            {Object.keys(item.result?.form ?? {}).length === 0 && (
+                            {Object.keys(item.result?.form ?? {}).length === 0 && item.result?.result && (
                               <Card className="bg-slate-800/40 border border-slate-700/50 rounded-xl p-4 col-span-full">
-                                <p className="text-xs text-slate-500 italic">No form fields returned by model.</p>
+                                <p className="text-xs text-slate-500 italic">Using /predict for complete output. See full JSON below.</p>
                               </Card>
                             )}
                           </div>
@@ -573,14 +574,14 @@ const PaymentOCR: React.FC = () => {
                                 Complete JSON Response
                               </span>
                               <button
-                                onClick={() => copyJson(item.result)}
+                                onClick={() => copyJson(item.result?.result ?? item.result)}
                                 className="text-xs text-blue-400 hover:text-blue-300 flex items-center gap-1"
                               >
                                 <Copy className="w-3 h-3" /> Copy JSON
                               </button>
                             </div>
                             <div className="p-3 bg-slate-950 rounded-lg border border-slate-800 overflow-x-auto font-mono text-[10px] text-slate-300 max-h-[200px] overflow-y-auto">
-                              {JSON.stringify(item.result, null, 2)}
+                              {JSON.stringify(item.result?.result ?? item.result, null, 2)}
                             </div>
                           </div>
                           <CardFooter>
