@@ -16,6 +16,7 @@ import {
   Instagram,
   Search,
   BarChart2,
+  CreditCard,
 } from "lucide-react";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
@@ -35,6 +36,20 @@ const projects = [
       whom: "Content creators, marketers, researchers, and analysts seeking audience insights from video engagement data."
     },
     link: "/capstone-project-2"
+  },
+  {
+    title: "Payment OCR",
+    icon: <CreditCard className="w-8 h-8 text-blue-400" />,
+    description: "Mirage Vision receipt-to-data extraction for payment records.",
+    status: "Live",
+    color: "from-blue-500/20 to-cyan-500/20",
+    border: "border-blue-500/30",
+    threeWs: {
+      why: "To eliminate manual receipt transcription by extracting merchant, amount, date, and payment method from uploaded images.",
+      what: "Frontend queues up to 10 receipt images and sends them sequentially to a FastAPI backend running Mirage Vision OCR (/extract), returning structured payment fields per receipt.",
+      whom: "Anyone digitizing expense receipts, invoices, or payment records who wants structured data without manual entry."
+    },
+    link: "/payment-ocr"
   },
   {
     title: "SpeakBetter",

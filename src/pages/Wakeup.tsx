@@ -60,7 +60,20 @@ const WAKEUP_CONFIG: Record<string, WakeupConfig> = {
       { title: "Concurrency", description: "Worker pre-loading before serving traffic." },
     ],
   },
-tinyllm: {
+  "payment-ocr": {
+    appName: "Payment OCR",
+    title: "Render Server Wake-Up",
+    description: "Mirage Vision Payment OCR · FastAPI · cactus.Mirage mirage.cact (Render free tier)",
+    healthEndpoint: "/health",
+    launchUrl: "/payment-ocr",
+    challenges: [
+      { title: "Model Loading", description: "mirage.cact weights must load into memory on boot." },
+      { title: "Cold Start Latency", description: "Container spin-up blocks the first /extract request." },
+      { title: "Memory Pressure", description: "Vision model weights plus PIL image processing on limited RAM." },
+      { title: "Sequential Throughput", description: "Frontend sends images one at a time; backend must stay warm between requests." },
+    ],
+  },
+  tinyllm: {
     appName: "TinyLLM",
     title: "Render Server Wake-Up",
     description: "Qwen1.5-0.5B Local LLM · FastAPI · Quantized GGUF (Render free tier)",

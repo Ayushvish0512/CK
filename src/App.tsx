@@ -16,6 +16,8 @@ import AboutMe from "./pages/AboutMe";
 import TinyLLM from "./pages/TinyLLM";
 import HowItsMakeTinyLLM from "./pages/HowItsMakeTinyLLM";
 import CapstoneProject2 from "./pages/CapstoneProject2";
+import PaymentOCR from "./pages/PaymentOCR";
+import HowItsMakePaymentOCR from "./pages/HowItsMakePaymentOCR";
 import FloatingChat from "./components/FloatingChat";
 
 const queryClient = new QueryClient();
@@ -47,6 +49,8 @@ const App = () => (
           <Route path="/how-its-make-tiny-llm" element={<HowItsMakeTinyLLM />} />
           <Route path="/aboutme" element={<AboutMe />} />
           <Route path="/capstone-project-2" element={<CapstoneProject2 />} />
+          <Route path="/payment-ocr" element={<PaymentOCR />} />
+          <Route path="/how-its-make-payment-ocr" element={<HowItsMakePaymentOCR />} />
           {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
           <Route path="*" element={<NotFound />} />
         </Routes>
