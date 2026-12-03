@@ -52,16 +52,8 @@ type OcrItem = {
 
 const MAX_FILES = 10;
 
-const EXTRACTION_SCHEMA = {
-  Merchant: { type: "string", description: "Merchant or business name" },
-  "Transaction ID": { type: "string", description: "Unique transaction identifier" },
-  Amount: { type: "number", description: "Transaction amount" },
-  Date: { type: "string", description: "Transaction date" },
-  Time: { type: "string", description: "Transaction time" },
-  "Payment Method": { type: "string", description: "Payment method" },
-  Location: { type: "string", description: "Transaction location" },
-  Tax: { type: "number", description: "Tax amount if visible" },
-};
+// Use /predict for complete unrestricted output
+// /extract only supports enum fields (limited by Mirage)
 
 const generateUploadId = () => {
   const ts = Date.now().toString(36);
@@ -140,8 +132,8 @@ const PaymentOCR: React.FC = () => {
     setItems((prev) => prev.map((i) => (i.uploadId === item.uploadId ? { ...i, status: "processing", error: null } : i)));
     const formData = new FormData();
     formData.append("file", item.file);
-    formData.append("form", JSON.stringify(EXTRACTION_SCHEMA));
-    const res = await fetch(`${apiUrl.replace(/\/$/, "")}/extract`, {
+    // Use /predict for complete unrestricted output (scene, objects, text, relations, reasoning)
+    const res = await fetch(`${apiUrl.replace(/\/$/, "")}/predict`, {
       method: "POST",
       body: formData,
       signal,
