@@ -17,6 +17,7 @@ import {
   Search,
   BarChart2,
   CreditCard,
+  Clock,
 } from "lucide-react";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
@@ -49,7 +50,7 @@ const projects = [
       what: "Frontend queues up to 10 receipt images and sends them sequentially to a FastAPI backend running Mirage Vision OCR (/extract), returning structured payment fields per receipt.",
       whom: "Anyone digitizing expense receipts, invoices, or payment records who wants structured data without manual entry."
     },
-    link: "/payment-ocr"
+    link: "/wake/payment-ocr"
   },
   {
     title: "SpeakBetter",
@@ -118,6 +119,20 @@ const projects = [
       whom: "Local businesses or developers needing precise, API-driven temperature forecasts for logistical or operational planning."
     },
     link: "/wake/weather"
+  },
+  {
+    title: "TimePicker UI/UX",
+    icon: <Clock className="w-8 h-8 text-fuchsia-400" />,
+    description: "Custom date & time picker component with analog clock dial.",
+    status: "Completed",
+    color: "from-fuchsia-500/20 to-purple-500/20",
+    border: "border-fuchsia-500/30",
+    threeWs: {
+      why: "To craft a polished, tactile date-and-time selection experience that feels intuitive and visually engaging rather than relying on native browser inputs.",
+      what: "A React + Tailwind UI/UX component featuring an interactive analog clock dial, AM/PM toggle, week strip, month calendar, and quick-select presets.",
+      whom: "Designers and developers building interfaces that need a refined, custom date/time picker with smooth Framer Motion interactions."
+    },
+    link: "/picktime"
   }
 ];
 

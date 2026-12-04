@@ -26,6 +26,12 @@
   status = 200
   force = true
 
+[[redirects]]
+  from = "/api/payment-ocr/*"
+  to = "https://paymnet-image-ocr.onrender.com/:splat"
+  status = 200
+  force = true
+
 [[headers]]
   for = "/api/*"
   [headers.values]

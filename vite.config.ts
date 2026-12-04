@@ -22,6 +22,11 @@ export default defineConfig(() => ({
          target: 'https://tinny-llm-latest.onrender.com',
          changeOrigin: true,
          rewrite: (path) => path.replace(/^\/api\/tinyllm/, '')
+      },
+      '/api/payment-ocr': {
+         target: 'https://paymnet-image-ocr.onrender.com',
+         changeOrigin: true,
+         rewrite: (path) => path.replace(/^\/api\/payment-ocr/, '')
       }
     }
   },

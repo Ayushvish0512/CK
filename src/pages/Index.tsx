@@ -7,15 +7,20 @@ const Index: React.FC = () => {
   const [selectedDate, setSelectedDate] = useState<Date>(new Date());
   const [selectedTime, setSelectedTime] = useState<string | null>(null);
 
-  const handleApply = (date: Date, hours: number, minutes: number, period: 'AM' | 'PM') => {
+  const handleApply = (date: Date, hours: number, minutes: number, period: 'AM' | 'PM', tzOffset: number) => {
     setSelectedDate(date);
     const displayHours = hours === 0 ? 12 : hours > 12 ? hours - 12 : hours;
     const timeString = `${displayHours.toString().padStart(2, '0')}:${minutes.toString().padStart(2, '0')} ${period}`;
+
+    const sign = tzOffset >= 0 ? '+' : '-';
+    const abs = Math.abs(tzOffset);
+    const tzLabel = `UTC${sign}${Math.floor(abs / 60).toString().padStart(2, '0')}:${(abs % 60).toString().padStart(2, '0')}`;
+
     setSelectedTime(timeString);
 
     toast({
       title: "Date & Time Selected",
-      description: `You picked ${format(date, 'EEEE, MMMM d, yyyy')} at ${timeString}`,
+      description: `You picked ${format(date, 'EEEE, MMMM d, yyyy')} at ${timeString} (${tzLabel})`,
     });
   };
 
