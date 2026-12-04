@@ -244,10 +244,10 @@ const PaymentOCR: React.FC = () => {
                 <span className="text-blue-400 font-medium">Mirage Vision</span> OCR model
                 (<span className="font-mono text-xs">cactus.Mirage · mirage.cact</span>) and the complete JSON response is returned per image.
               </p>
-              <div className="mt-4 flex items-center gap-2 text-xs text-slate-500">
+              <div className="mt-4 flex items-center gap-2 text-sm text-slate-400">
                 <span className="flex items-center gap-1">
                   <span className="w-2 h-2 rounded-full bg-green-400 animate-pulse" />
-                  Backend: <span className="text-slate-300 font-mono">{apiUrl}</span>
+                  Backend: <span className="text-slate-200 font-mono">{apiUrl}</span>
                 </span>
               </div>
             </div>
@@ -291,21 +291,27 @@ const PaymentOCR: React.FC = () => {
                       </CardDescription>
                     </CardHeader>
                     <CardContent>
-                      <div className="flex flex-col items-center justify-center min-h-[300px] rounded-2xl border-2 border-dashed border-slate-700/50 bg-slate-900/50 hover:border-blue-500/50 hover:bg-slate-800/50 transition-colors cursor-pointer relative group">
-                        <input
-                          type="file"
-                          accept="image/*,.pdf"
-                          multiple
-                          onChange={handleFileChange}
-                          className="absolute inset-0 w-full h-full opacity-0 cursor-pointer z-10"
-                        />
-                        {items.length > 0 ? (
-                          <div className="flex flex-col items-center text-center">
+                      <div className="flex flex-col items-center justify-center min-h-[300px] rounded-2xl border-2 border-dashed border-slate-700/50 bg-slate-900/50 hover:border-blue-500/50 hover:bg-slate-800/50 transition-colors relative group">
+                        {items.length === 0 ? (
+                          <>
+                            <input
+                              type="file"
+                              accept="image/*,.pdf"
+                              multiple
+                              onChange={handleFileChange}
+                              className="absolute inset-0 w-full h-full opacity-0 cursor-pointer z-10"
+                            />
+                            <Upload className="w-10 h-10 text-slate-500 group-hover:text-blue-400 transition-colors mb-4" />
+                            <p className="text-slate-300 mb-2">Click to upload receipts</p>
+                            <p className="text-sm text-slate-400">PNG, JPG, WEBP, PDF (max 10 images)</p>
+                          </>
+                        ) : (
+                          <div className="flex flex-col items-center text-center px-4 py-6">
                             <p className="text-sm text-slate-300 mb-2">{items.length} image{items.length > 1 ? "s" : ""} queued</p>
                             <Button
                               onClick={processQueue}
                               disabled={isProcessing || queuedItems.length === 0}
-                              className="mt-4 bg-blue-600 hover:bg-blue-500 text-white font-semibold shadow-[0_0_20px_rgba(59,130,246,0.35)]"
+                              className="mt-2 bg-blue-600 hover:bg-blue-500 text-white font-semibold shadow-[0_0_20px_rgba(59,130,246,0.35)]"
                             >
                               {isProcessing ? (
                                 <span>
@@ -328,26 +334,28 @@ const PaymentOCR: React.FC = () => {
                                 Stop
                               </Button>
                             )}
-                            <p className="text-xs text-slate-500 mt-4">
+                            <div className="flex items-center gap-2 mt-4">
+                              <label className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-white/5 border border-white/10 text-slate-300 hover:text-white hover:bg-white/10 transition-all text-xs font-semibold cursor-pointer">
+                                <Upload className="w-3.5 h-3.5" />
+                                Add More
+                                <input
+                                  type="file"
+                                  accept="image/*,.pdf"
+                                  multiple
+                                  onChange={handleFileChange}
+                                  className="hidden"
+                                />
+                              </label>
+                              <Button onClick={clearAll} variant="outline" className="text-xs px-3 py-1.5">
+                                Clear All
+                              </Button>
+                            </div>
+                            <p className="text-sm text-slate-400 mt-4">
                               Processing sequentially via <span className="font-mono">POST /extract</span>.
                               Backend must be running at {apiUrl}.
                             </p>
                           </div>
-                        ) : (
-                          <>
-                            <Upload className="w-10 h-10 text-slate-500 group-hover:text-blue-400 transition-colors mb-4" />
-                            <p className="text-slate-400 mb-2">Click to upload receipts</p>
-                            <p className="text-xs text-slate-500">PNG, JPG, WEBP, PDF (max 10 images)</p>
-                          </>
                         )}
-                        <Button
-                          onClick={clearAll}
-                          variant="outline"
-                          className="mt-6 text-xs px-3 py-1.5"
-                          disabled={items.length === 0}
-                        >
-                          Clear All
-                        </Button>
                       </div>
                     </CardContent>
                   </Card>
@@ -433,11 +441,11 @@ const PaymentOCR: React.FC = () => {
                                 {statusLabel(item.status)}
                               </Badge>
                             </div>
-                            <div className="flex items-center gap-1 text-[10px] text-slate-500 font-mono mb-1">
+                            <div className="flex items-center gap-1 text-xs text-slate-400 font-mono mb-1">
                               <span>{item.uploadId}</span>
                             </div>
                             {item.error && (
-                              <p className="text-[10px] text-rose-400">{item.error}</p>
+                              <p className="text-xs text-rose-300">{item.error}</p>
                             )}
                           </div>
                           <button
@@ -506,7 +514,7 @@ const PaymentOCR: React.FC = () => {
                                 <FileText className="w-4 h-4 text-blue-400" />
                                 <div>
                                   <span className="font-semibold text-white truncate max-w-[200px] block">{item.file.name}</span>
-                                  <span className="text-xs text-slate-500 font-mono block">{item.uploadId}</span>
+                                  <span className="text-xs text-slate-400 font-mono block">{item.uploadId}</span>
                                 </div>
                               </div>
                               <Badge variant="default" className="text-xs">
@@ -515,7 +523,7 @@ const PaymentOCR: React.FC = () => {
                             </div>
                             {item.result?.reasoning && (
                               <div className="mb-3 p-3 bg-slate-800/40 rounded-lg border border-slate-700/50">
-                                <span className="text-[10px] font-bold uppercase tracking-wider text-slate-400 block mb-1">
+                                <span className="text-xs font-bold uppercase tracking-wider text-slate-300 block mb-1">
                                   Reasoning
                                 </span>
                                 <p className="text-xs text-slate-300 italic">{item.result.reasoning}</p>
@@ -531,7 +539,7 @@ const PaymentOCR: React.FC = () => {
                                   key={key}
                                   className="bg-slate-800/40 border border-slate-700/50 rounded-xl p-4"
                                 >
-                                  <span className="text-[10px] font-bold uppercase tracking-wider text-slate-500 block mb-1">
+                                  <span className="text-xs font-bold uppercase tracking-wider text-slate-400 block mb-1">
                                     {key}
                                   </span>
                                   <div className="relative mb-1">
@@ -563,14 +571,14 @@ const PaymentOCR: React.FC = () => {
                             })}
                             {Object.keys(item.result?.form ?? {}).length === 0 && item.result?.result && (
                               <Card className="bg-slate-800/40 border border-slate-700/50 rounded-xl p-4 col-span-full">
-                                <p className="text-xs text-slate-500 italic">Using /predict for complete output. See full JSON below.</p>
+                                <p className="text-sm text-slate-400 italic">Using /predict for complete output. See full JSON below.</p>
                               </Card>
                             )}
                           </div>
 
                           <div className="border-t border-slate-700/50 pt-4">
                             <div className="flex items-center justify-between mb-2">
-                              <span className="text-[10px] font-bold uppercase tracking-wider text-slate-400">
+                              <span className="text-xs font-bold uppercase tracking-wider text-slate-300">
                                 Complete JSON Response
                               </span>
                               <button
@@ -580,14 +588,14 @@ const PaymentOCR: React.FC = () => {
                                 <Copy className="w-3 h-3" /> Copy JSON
                               </button>
                             </div>
-                            <div className="p-3 bg-slate-950 rounded-lg border border-slate-800 overflow-x-auto font-mono text-[10px] text-slate-300 max-h-[200px] overflow-y-auto">
+                            <div className="p-3 bg-slate-950 rounded-lg border border-slate-800 overflow-x-auto font-mono text-xs text-slate-200 max-h-[200px] overflow-y-auto">
                               {JSON.stringify(item.result?.result ?? item.result, null, 2)}
                             </div>
                           </div>
                           <CardFooter>
                             <div className="flex items-center justify-between">
-                              <span className="text-xs text-slate-500">Processed by Mirage Vision OCR</span>
-                              <span className="text-xs text-slate-500 font-mono">{item.file.name}</span>
+                              <span className="text-xs text-slate-400">Processed by Mirage Vision OCR</span>
+                              <span className="text-xs text-slate-400 font-mono">{item.file.name}</span>
                             </div>
                           </CardFooter>
                         </Card>
@@ -602,7 +610,7 @@ const PaymentOCR: React.FC = () => {
       </section>
 
       <footer className="border-t border-white/5 bg-[#030712] py-8 px-6">
-        <div className="max-w-6xl mx-auto flex flex-col md:flex-row justify-between items-center gap-4 text-xs text-slate-500">
+        <div className="max-w-6xl mx-auto flex flex-col md:flex-row justify-between items-center gap-4 text-sm text-slate-400">
           <p>
             OCR powered by <span className="text-blue-400 font-medium">Mirage Vision</span> (cactus.Mirage, mirage.cact) running on your FastAPI backend. Images are sent to {apiUrl}; results are not stored by the frontend.
           </p>
