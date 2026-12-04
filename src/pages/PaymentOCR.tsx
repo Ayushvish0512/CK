@@ -37,7 +37,7 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Switch } from "@/components/ui/switch";
 import { Label } from "@/components/ui/label";
 
-const API_BASE = (import.meta.env.VITE_API_BASE_URL as string | undefined) ?? "http://localhost:8000";
+const API_BASE = import.meta.env.DEV ? "http://localhost:8000" : "/api/payment-ocr";
 
 type OcrStatus = "queued" | "processing" | "done" | "error";
 
@@ -86,7 +86,7 @@ const PaymentOCR: React.FC = () => {
   const [isProcessing, setIsProcessing] = useState(false);
   const [showSensitive, setShowSensitive] = useState(false);
   const [activeTab, setActiveTab] = useState<string>("queue");
-  const [apiUrl, setApiUrl] = useState(API_BASE);
+  const apiUrl = API_BASE;
   const abortRef = useRef<AbortController | null>(null);
 
   const doneItems = items.filter((i) => i.status === "done");
@@ -244,12 +244,6 @@ const PaymentOCR: React.FC = () => {
                 <span className="text-blue-400 font-medium">Mirage Vision</span> OCR model
                 (<span className="font-mono text-xs">cactus.Mirage · mirage.cact</span>) and the complete JSON response is returned per image.
               </p>
-              <div className="mt-4 flex items-center gap-2 text-sm text-slate-400">
-                <span className="flex items-center gap-1">
-                  <span className="w-2 h-2 rounded-full bg-green-400 animate-pulse" />
-                  Backend: <span className="text-slate-200 font-mono">{apiUrl}</span>
-                </span>
-              </div>
             </div>
           </div>
 
@@ -352,7 +346,7 @@ const PaymentOCR: React.FC = () => {
                             </div>
                             <p className="text-sm text-slate-400 mt-4">
                               Processing sequentially via <span className="font-mono">POST /extract</span>.
-                              Backend must be running at {apiUrl}.
+                              Make sure the OCR backend is running before you start.
                             </p>
                           </div>
                         )}
@@ -400,7 +394,7 @@ const PaymentOCR: React.FC = () => {
                         <div>
                           <div className="text-sm font-bold text-white">Mirage Vision OCR</div>
                           <div className="text-xs text-slate-400">cactus.Mirage · mirage.cact</div>
-                          <div className="text-xs text-slate-500 mt-1">Backend: FastAPI · {apiUrl}</div>
+                          <div className="text-xs text-slate-500 mt-1">FastAPI backend</div>
                         </div>
                       </div>
                       <Badge variant="secondary" className="w-fit">
@@ -612,7 +606,7 @@ const PaymentOCR: React.FC = () => {
       <footer className="border-t border-white/5 bg-[#030712] py-8 px-6">
         <div className="max-w-6xl mx-auto flex flex-col md:flex-row justify-between items-center gap-4 text-sm text-slate-400">
           <p>
-            OCR powered by <span className="text-blue-400 font-medium">Mirage Vision</span> (cactus.Mirage, mirage.cact) running on your FastAPI backend. Images are sent to {apiUrl}; results are not stored by the frontend.
+            OCR powered by <span className="text-blue-400 font-medium">Mirage Vision</span> (cactus.Mirage, mirage.cact). Images are processed by the backend; results are not stored by the frontend.
           </p>
           <p>© 2026 Ayush Vishwakarma</p>
         </div>

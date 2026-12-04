@@ -8,24 +8,6 @@
 [functions]
   directory = "netlify/functions"
 
-[[redirects]]
-  from = "/api/weather/*"
-  to = "https://weather-project-k72v.onrender.com/:splat"
-  status = 200
-  force = true
-
-[[redirects]]
-  from = "/api/speakbetter/*"
-  to = "https://speakbetter-lgfr.onrender.com/:splat"
-  status = 200
-  force = true
-
-[[redirects]]
-  from = "/api/tinyllm/*"
-  to = "https://tinny-llm-latest.onrender.com/:splat"
-  status = 200
-  force = true
-
 [[headers]]
   for = "/api/*"
   [headers.values]

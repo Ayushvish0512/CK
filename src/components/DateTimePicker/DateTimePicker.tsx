@@ -181,23 +181,21 @@ interface AmPmToggleProps {
 
 const AmPmToggle: React.FC<AmPmToggleProps> = ({ period, onChange }) => {
   return (
-    <div className="flex items-center justify-between px-2 mt-6">
+    <div className="flex items-center justify-center gap-3 px-2 mt-6">
       <button
         onClick={() => onChange('AM')}
         className={`
-          px-4 py-2 text-sm font-medium rounded-lg
+          px-5 py-2.5 text-sm font-semibold rounded-xl
           clock-transition
           ${period === 'AM'
-            ? 'text-primary'
-            : 'text-muted-foreground hover:text-foreground'
+            ? 'bg-primary text-primary-foreground shadow-soft-md'
+            : 'bg-secondary text-secondary-foreground hover:bg-secondary/80'
           }
         `}
       >
         AM
       </button>
-      
-      <div className="flex-1" />
-      
+
       <button
         onClick={() => onChange('PM')}
         className={`
@@ -211,6 +209,75 @@ const AmPmToggle: React.FC<AmPmToggleProps> = ({ period, onChange }) => {
       >
         PM
       </button>
+    </div>
+  );
+};
+
+// ============= TimezoneSelector Component =============
+interface TimezoneSelectorProps {
+  offsetMinutes: number;
+  onChange: (offsetMinutes: number) => void;
+}
+
+const TZ_PRESETS: { label: string; offset: number }[] = [
+  { label: 'UTC', offset: 0 },
+  { label: 'GMT', offset: 0 },
+  { label: 'IST', offset: 330 },
+  { label: 'EST', offset: -300 },
+  { label: 'PST', offset: -480 },
+];
+
+const formatOffset = (mins: number) => {
+  const sign = mins >= 0 ? '+' : '-';
+  const abs = Math.abs(mins);
+  const h = Math.floor(abs / 60);
+  const m = abs % 60;
+  return `UTC${sign}${h.toString().padStart(2, '0')}:${m.toString().padStart(2, '0')}`;
+};
+
+const TimezoneSelector: React.FC<TimezoneSelectorProps> = ({ offsetMinutes, onChange }) => {
+  return (
+    <div className="px-2 mt-5">
+      <span className="text-[10px] font-bold uppercase tracking-wider text-muted-foreground block mb-2 text-center">
+        Timezone
+      </span>
+      <div className="flex flex-wrap items-center justify-center gap-2">
+        {TZ_PRESETS.map((tz) => (
+          <button
+            key={tz.label}
+            onClick={() => onChange(tz.offset)}
+            className={`
+              px-3 py-1.5 text-xs font-semibold rounded-lg
+              clock-transition
+              ${offsetMinutes === tz.offset
+                ? 'bg-primary text-primary-foreground shadow-soft-md'
+                : 'bg-secondary text-secondary-foreground hover:bg-secondary/80'
+              }
+            `}
+          >
+            {tz.label}
+          </button>
+        ))}
+      </div>
+      <div className="flex items-center justify-center gap-2 mt-3">
+        <button
+          onClick={() => onChange(offsetMinutes - 60)}
+          className="px-3 py-1.5 text-sm font-bold rounded-lg bg-secondary text-secondary-foreground hover:bg-secondary/80 clock-transition"
+          aria-label="Subtract one hour"
+        >
+          −
+        </button>
+        <span className="text-xs font-mono text-foreground min-w-[110px] text-center">
+          {formatOffset(offsetMinutes)}
+        </span>
+        <button
+          onClick={() => onChange(offsetMinutes + 60)}
+          className="px-3 py-1.5 text-sm font-bold rounded-lg bg-secondary text-secondary-foreground hover:bg-secondary/80 clock-transition"
+          aria-label="Add one hour"
+        >
+          +
+        </button>
+      </div>
     </div>
   );
 };
@@ -423,7 +490,7 @@ interface DateTimePickerProps {
   initialHours?: number;
   initialMinutes?: number;
   initialPeriod?: 'AM' | 'PM';
-  onApply?: (date: Date, hours: number, minutes: number, period: 'AM' | 'PM') => void;
+  onApply?: (date: Date, hours: number, minutes: number, period: 'AM' | 'PM', timezoneOffsetMinutes: number) => void;
   onCancel?: () => void;
 }
 
@@ -454,6 +521,7 @@ const DateTimePicker: React.FC<DateTimePickerProps> = ({
   const [minutes, setMinutes] = useState<number>(initialMinutes);
   const [period, setPeriod] = useState<'AM' | 'PM'>(initialPeriod);
   const [mode, setMode] = useState<'hours' | 'minutes'>('hours');
+  const [tzOffset, setTzOffset] = useState<number>(0);
 
   const weekStartDate = useMemo(() => {
     return startOfWeek(selectedDate, { weekStartsOn: 0 });
@@ -542,7 +610,7 @@ const DateTimePicker: React.FC<DateTimePickerProps> = ({
 
   const handleApply = () => {
     if (onApply) {
-      onApply(selectedDate, hours, minutes, period);
+      onApply(selectedDate, hours, minutes, period, tzOffset);
     }
   };
 
@@ -715,18 +783,21 @@ const DateTimePicker: React.FC<DateTimePickerProps> = ({
               {/* Time display - same position as date display */}
               <div className="px-6 py-4">
                 <div className="flex items-baseline justify-between">
-                  <button 
-                    onClick={() => setStep('date')}
-                    className="flex items-center gap-2 group cursor-pointer"
-                  >
-                    <ChevronLeft className="w-5 h-5 text-muted-foreground group-hover:text-primary clock-transition" />
+                  <div className="flex items-center gap-2">
+                    <button
+                      onClick={() => setStep('date')}
+                      title="Back to date"
+                      className="p-1 rounded-lg hover:bg-secondary text-muted-foreground hover:text-primary clock-transition"
+                    >
+                      <ChevronLeft className="w-5 h-5" />
+                    </button>
                     <TimeDisplay
                       hours={hours}
                       minutes={minutes}
                       mode={mode}
                       onModeChange={setMode}
                     />
-                  </button>
+                  </div>
                   <span className="text-4xl font-bold text-muted-foreground/50">
                     {period}
                   </span>
@@ -744,6 +815,11 @@ const DateTimePicker: React.FC<DateTimePickerProps> = ({
                 <AmPmToggle
                   period={period}
                   onChange={setPeriod}
+                />
+
+                <TimezoneSelector
+                  offsetMinutes={tzOffset}
+                  onChange={setTzOffset}
                 />
 
                 {/* Action buttons */}
