@@ -64,7 +64,7 @@ const WAKEUP_CONFIG: Record<string, WakeupConfig> = {
     appName: "Payment OCR",
     title: "Render Server Wake-Up",
     description: "Mirage Vision Payment OCR · FastAPI · cactus.Mirage mirage.cact (Render free tier)",
-    healthEndpoint: import.meta.env.DEV ? "http://localhost:8000/health" : "/api/payment-ocr/health",
+    healthEndpoint: "/api/payment-ocr/health",
     launchUrl: "/payment-ocr",
     challenges: [
       { title: "Model Loading", description: "mirage.cact weights must load into memory on boot." },

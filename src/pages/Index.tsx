@@ -18,10 +18,6 @@ const Index: React.FC = () => {
 
     setSelectedTime(timeString);
 
-    const sign = tzOffset >= 0 ? '+' : '-';
-    const abs = Math.abs(tzOffset);
-    const tzLabel = `UTC${sign}${Math.floor(abs / 60).toString().padStart(2, '0')}:${(abs % 60).toString().padStart(2, '0')}`;
-
     toast({
       title: "Date & Time Selected",
       description: `You picked ${format(date, 'EEEE, MMMM d, yyyy')} at ${timeString} (${tzLabel})`,

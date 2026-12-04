@@ -45,7 +45,9 @@ import { Progress } from "@/components/ui/progress";
 import { Separator } from "@/components/ui/separator";
 
 const API_BASE = "/api/payment-ocr";
-const WS_BASE = import.meta.env.DEV ? "/api/payment-ocr" : "";
+// WebSocket must connect directly to Render: Netlify redirects and the Vite
+// proxy do not support WebSocket upgrades. CORS is "*" on the backend.
+const WS_BASE = "wss://paymnet-image-ocr.onrender.com";
 
 const MAX_FILES = 10;
 
@@ -82,6 +84,58 @@ type JobData = {
   createdAt: string;
   startedAt: string | null;
   completedAt: string | null;
+};
+
+// ─── IndexedDB persistence (files can't go in localStorage) ──────────────
+const DB_NAME = "payment-ocr";
+const STORE = "state";
+const DB_KEY = "current";
+
+function openDB(): Promise<IDBDatabase> {
+  return new Promise((resolve, reject) => {
+    const req = indexedDB.open(DB_NAME, 1);
+    req.onupgradeneeded = () => {
+      req.result.createObjectStore(STORE);
+    };
+    req.onsuccess = () => resolve(req.result);
+    req.onerror = () => reject(req.error);
+  });
+}
+
+async function idbSave(state: unknown): Promise<void> {
+  const db = await openDB();
+  return new Promise((resolve, reject) => {
+    const tx = db.transaction(STORE, "readwrite");
+    tx.objectStore(STORE).put(state, DB_KEY);
+    tx.oncomplete = () => { db.close(); resolve(); };
+    tx.onerror = () => { db.close(); reject(tx.error); };
+  });
+}
+
+async function idbLoad(): Promise<any | null> {
+  const db = await openDB();
+  return new Promise((resolve, reject) => {
+    const tx = db.transaction(STORE, "readonly");
+    const req = tx.objectStore(STORE).get(DB_KEY);
+    req.onsuccess = () => { db.close(); resolve(req.result ?? null); };
+    req.onerror = () => { db.close(); reject(req.error); };
+  });
+}
+
+async function idbClear(): Promise<void> {
+  const db = await openDB();
+  return new Promise((resolve, reject) => {
+    const tx = db.transaction(STORE, "readwrite");
+    tx.objectStore(STORE).delete(DB_KEY);
+    tx.oncomplete = () => { db.close(); resolve(); };
+    tx.onerror = () => { db.close(); reject(tx.error); };
+  });
+}
+
+const generateBatchId = () => {
+  const ts = Date.now().toString(36);
+  const rand = Math.random().toString(36).slice(2, 8);
+  return `BATCH-${ts}-${rand}`;
 };
 
 const generateUploadId = () => {
@@ -129,9 +183,11 @@ const PaymentOCR: React.FC = () => {
   const [jobData, setJobData] = useState<JobData | null>(null);
   const [wsConnected, setWsConnected] = useState(false);
   const [wsError, setWsError] = useState<string | null>(null);
+  const [hydrated, setHydrated] = useState(false);
   const abortRef = useRef<AbortController | null>(null);
   const wsRef = useRef<WebSocket | null>(null);
   const pollIntervalRef = useRef<ReturnType<typeof setInterval>>();
+  const heartbeatIntervalRef = useRef<ReturnType<typeof setInterval>>();
   const reconnectTimeoutRef = useRef<ReturnType<typeof setTimeout>>();
   const reconnectAttempts = useRef(0);
 
@@ -151,6 +207,10 @@ const PaymentOCR: React.FC = () => {
     if (pollIntervalRef.current) {
       clearInterval(pollIntervalRef.current);
       pollIntervalRef.current = null;
+    }
+    if (heartbeatIntervalRef.current) {
+      clearInterval(heartbeatIntervalRef.current);
+      heartbeatIntervalRef.current = null;
     }
     if (reconnectTimeoutRef.current) {
       clearTimeout(reconnectTimeoutRef.current);
@@ -173,6 +233,18 @@ const PaymentOCR: React.FC = () => {
       setWsConnected(true);
       setWsError(null);
       reconnectAttempts.current = 0;
+      // Stop polling if WebSocket connects
+      if (pollIntervalRef.current) {
+        clearInterval(pollIntervalRef.current);
+        pollIntervalRef.current = null;
+      }
+      // Start heartbeat
+      wsRef.current = ws;
+      heartbeatIntervalRef.current = setInterval(() => {
+        if (ws.readyState === WebSocket.OPEN) {
+          ws.send(JSON.stringify({ type: "ping" }));
+        }
+      }, 15000);
     };
 
     ws.onmessage = (event) => {
@@ -194,6 +266,10 @@ const PaymentOCR: React.FC = () => {
       console.log("[WS] Closed:", event.code, event.reason);
       setWsConnected(false);
       wsRef.current = null;
+      if (heartbeatIntervalRef.current) {
+        clearInterval(heartbeatIntervalRef.current);
+        heartbeatIntervalRef.current = null;
+      }
       
       if (jobData?.status === "processing" || jobData?.status === "queued") {
         scheduleReconnect(jobId);
@@ -299,6 +375,7 @@ const PaymentOCR: React.FC = () => {
     setJobData(null);
     cleanup();
     abortRef.current = null;
+    idbClear().catch((e) => console.error("[IDB] Clear failed:", e));
   }, [items, cleanup]);
 
   const createJob = useCallback(async () => {
@@ -306,7 +383,8 @@ const PaymentOCR: React.FC = () => {
     if (queue.length === 0) return;
 
     const formData = new FormData();
-    const uploadIds = queue.map((i) => i.uploadId);
+    const batchId = generateBatchId();
+    const uploadIds = [batchId, ...queue.map((i) => i.uploadId)];
     
     queue.forEach((item) => {
       formData.append("files", item.file);
@@ -330,13 +408,14 @@ const PaymentOCR: React.FC = () => {
       setItems((prev) => prev.map((item) => {
         const idx = queue.findIndex((q) => q.uploadId === item.uploadId);
         if (idx >= 0) {
-          return { ...item, backendItemId: uploadIds[idx] };
+          return { ...item, backendItemId: uploadIds[idx + 1] };
         }
         return item;
       }));
       
       connectWebSocket(data.job_id);
-      startPolling(data.job_id);
+      // Only start polling as fallback after WebSocket fails to connect
+      // connectWebSocket will call startPolling if needed
       
     } catch (err) {
       console.error("[Job] Create failed:", err);
@@ -406,6 +485,66 @@ const PaymentOCR: React.FC = () => {
   const copyJson = useCallback((json: any) => {
     navigator.clipboard.writeText(JSON.stringify(json, null, 2));
   }, []);
+
+  // Load persisted state on mount (files survive refresh via IndexedDB)
+  useEffect(() => {
+    let cancelled = false;
+    (async () => {
+      try {
+        const saved = await idbLoad();
+        if (cancelled || !saved) { setHydrated(true); return; }
+        const restoredItems: OcrItem[] = (saved.items ?? []).map((it: any) => ({
+          ...it,
+          file: it.file,
+          previewUrl: it.file ? URL.createObjectURL(it.file) : "",
+        }));
+        setItems(restoredItems);
+        if (saved.jobData) {
+          setJobData(saved.jobData);
+          const active = saved.jobData.status === "processing" || saved.jobData.status === "queued";
+          if (active) {
+            setIsProcessing(true);
+            connectWebSocket(saved.jobData.jobId);
+            startPolling(saved.jobData.jobId);
+          }
+        }
+      } catch (e) {
+        console.error("[IDB] Load failed:", e);
+      } finally {
+        if (!cancelled) setHydrated(true);
+      }
+    })();
+    return () => { cancelled = true; };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+
+  // Persist state whenever it changes (after hydration)
+  useEffect(() => {
+    if (!hydrated) return;
+    const persist = () => {
+      const serializable = items.map(({ previewUrl, ...rest }) => rest);
+      idbSave({ items: serializable, jobData }).catch((e) =>
+        console.error("[IDB] Save failed:", e)
+      );
+    };
+    persist();
+    return () => {
+      // revoke recreated preview URLs on unmount handled by cleanup effect
+    };
+  }, [items, jobData, hydrated]);
+
+  // Keep-alive: prevent Render free tier from sleeping during long jobs.
+  // Render spins down after ~15 min of no inbound traffic; a single blocking
+  // inference can stall WS/poll, so ping /health on a timer while a job is active.
+  useEffect(() => {
+    if (!isProcessing) return;
+    const ping = () => {
+      fetch(`${API_BASE}/health`, { cache: "no-store" }).catch(() => {});
+    };
+    const id = setInterval(ping, 4 * 60 * 1000);
+    ping();
+    return () => clearInterval(id);
+  }, [isProcessing]);
 
   useEffect(() => {
     return () => {
@@ -580,7 +719,7 @@ const PaymentOCR: React.FC = () => {
                             </div>
                             
                             <div className="flex items-center gap-3 mt-4 text-sm">
-                              <span className={wsConnected ? "text-emerald-400" : "text-rose-400"} className="flex items-center gap-1">
+                              <span className={`${wsConnected ? "text-emerald-400" : "text-rose-400"} flex items-center gap-1`}>
                                 {wsConnected ? <Wifi className="w-3.5 h-3.5" /> : <WifiOff className="w-3.5 h-3.5" />}
                                 {wsConnected ? "WebSocket Connected" : "WebSocket Disconnected"}
                               </span>
