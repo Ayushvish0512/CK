@@ -1,6 +1,6 @@
-import React, { useState, useCallback, useRef } from "react";
+import React, { useState, useCallback, useRef, useEffect } from "react";
 import { motion } from "framer-motion";
-import { useNavigate, Link } from "react-router-dom";
+import { useNavigate } from "react-router-dom";
 import {
   ArrowLeft,
   CreditCard,
@@ -21,6 +21,11 @@ import {
   ArrowRight,
   Sparkles,
   Loader2,
+  Wifi,
+  WifiOff,
+  CheckCircle,
+  XCircle,
+  RotateCcw,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import {
@@ -36,24 +41,48 @@ import { ScrollArea } from "@/components/ui/scroll-area";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Switch } from "@/components/ui/switch";
 import { Label } from "@/components/ui/label";
+import { Progress } from "@/components/ui/progress";
+import { Separator } from "@/components/ui/separator";
 
 const API_BASE = "/api/payment-ocr";
+const WS_BASE = import.meta.env.DEV ? "/api/payment-ocr" : "";
 
-type OcrStatus = "queued" | "processing" | "done" | "error";
+const MAX_FILES = 10;
+
+type ItemStatus = "queued" | "processing" | "done" | "error";
 
 type OcrItem = {
   uploadId: string;
+  backendItemId: string | null;
   file: File;
   previewUrl: string;
-  status: OcrStatus;
+  status: ItemStatus;
+  progress: number;
   result: any | null;
   error: string | null;
 };
 
-const MAX_FILES = 10;
+type JobStatus = "pending" | "queued" | "processing" | "completed" | "failed";
 
-// Use /predict for complete unrestricted output
-// /extract only supports enum fields (limited by Mirage)
+type JobData = {
+  jobId: string;
+  status: JobStatus;
+  total: number;
+  completed: number;
+  failed: number;
+  progressPercent: number;
+  items: Array<{
+    id: string;
+    filename: string;
+    status: string;
+    progress: number;
+    error: string | null;
+    result?: any;
+  }>;
+  createdAt: string;
+  startedAt: string | null;
+  completedAt: string | null;
+};
 
 const generateUploadId = () => {
   const ts = Date.now().toString(36);
@@ -61,7 +90,7 @@ const generateUploadId = () => {
   return `UP-${ts}-${rand}`;
 };
 
-const statusLabel = (s: OcrStatus) => {
+const statusLabel = (s: ItemStatus) => {
   switch (s) {
     case "queued": return "Queued";
     case "processing": return "Processing";
@@ -71,12 +100,23 @@ const statusLabel = (s: OcrStatus) => {
   }
 };
 
-const statusVariant = (s: OcrStatus) => {
+const statusVariant = (s: ItemStatus) => {
   switch (s) {
     case "done": return "default";
     case "error": return "destructive";
     case "processing": return "secondary";
     default: return "outline";
+  }
+};
+
+const jobStatusLabel = (s: JobStatus) => {
+  switch (s) {
+    case "pending": return "Pending";
+    case "queued": return "Queued";
+    case "processing": return "Processing";
+    case "completed": return "Completed";
+    case "failed": return "Failed";
+    default: return s;
   }
 };
 
@@ -86,8 +126,14 @@ const PaymentOCR: React.FC = () => {
   const [isProcessing, setIsProcessing] = useState(false);
   const [showSensitive, setShowSensitive] = useState(false);
   const [activeTab, setActiveTab] = useState<string>("queue");
-  const [apiUrl, setApiUrl] = useState(API_BASE);
+  const [jobData, setJobData] = useState<JobData | null>(null);
+  const [wsConnected, setWsConnected] = useState(false);
+  const [wsError, setWsError] = useState<string | null>(null);
   const abortRef = useRef<AbortController | null>(null);
+  const wsRef = useRef<WebSocket | null>(null);
+  const pollIntervalRef = useRef<ReturnType<typeof setInterval>>();
+  const reconnectTimeoutRef = useRef<ReturnType<typeof setTimeout>>();
+  const reconnectAttempts = useRef(0);
 
   const doneItems = items.filter((i) => i.status === "done");
   const processingItems = items.filter((i) => i.status === "processing");
@@ -96,19 +142,144 @@ const PaymentOCR: React.FC = () => {
   const total = items.length;
   const completedCount = doneItems.length + errorItems.length;
 
+  const cleanup = useCallback(() => {
+    if (wsRef.current) {
+      wsRef.current.onclose = null;
+      wsRef.current.close();
+      wsRef.current = null;
+    }
+    if (pollIntervalRef.current) {
+      clearInterval(pollIntervalRef.current);
+      pollIntervalRef.current = null;
+    }
+    if (reconnectTimeoutRef.current) {
+      clearTimeout(reconnectTimeoutRef.current);
+      reconnectTimeoutRef.current = null;
+    }
+    setWsConnected(false);
+  }, []);
+
+  const connectWebSocket = useCallback((jobId: string) => {
+    if (wsRef.current?.readyState === WebSocket.OPEN) return;
+
+    const wsUrl = `${WS_BASE}/ws/${jobId}`;
+    console.log("[WS] Connecting to", wsUrl);
+    
+    const ws = new WebSocket(wsUrl);
+    wsRef.current = ws;
+
+    ws.onopen = () => {
+      console.log("[WS] Connected");
+      setWsConnected(true);
+      setWsError(null);
+      reconnectAttempts.current = 0;
+    };
+
+    ws.onmessage = (event) => {
+      try {
+        const data: JobData = JSON.parse(event.data);
+        setJobData(data);
+        updateItemsFromJob(data);
+      } catch (e) {
+        console.error("[WS] Parse error:", e);
+      }
+    };
+
+    ws.onerror = (err) => {
+      console.error("[WS] Error:", err);
+      setWsError("WebSocket connection failed");
+    };
+
+    ws.onclose = (event) => {
+      console.log("[WS] Closed:", event.code, event.reason);
+      setWsConnected(false);
+      wsRef.current = null;
+      
+      if (jobData?.status === "processing" || jobData?.status === "queued") {
+        scheduleReconnect(jobId);
+      }
+    };
+  }, [jobData?.status]);
+
+  const scheduleReconnect = useCallback((jobId: string) => {
+    if (reconnectAttempts.current >= 5) {
+      setWsError("Max reconnection attempts reached. Using HTTP polling.");
+      startPolling(jobId);
+      return;
+    }
+    
+    const delay = Math.min(1000 * Math.pow(2, reconnectAttempts.current), 30000);
+    reconnectAttempts.current++;
+    console.log(`[WS] Reconnecting in ${delay}ms (attempt ${reconnectAttempts.current})`);
+    
+    reconnectTimeoutRef.current = setTimeout(() => {
+      connectWebSocket(jobId);
+    }, delay);
+  }, [connectWebSocket]);
+
+  const startPolling = useCallback((jobId: string) => {
+    if (pollIntervalRef.current) return;
+    
+    const poll = async () => {
+      try {
+        const res = await fetch(`${API_BASE}/jobs/${jobId}`);
+        if (res.ok) {
+          const data: JobData = await res.json();
+          setJobData(data);
+          updateItemsFromJob(data);
+          
+          if (data.status === "completed" || data.status === "failed") {
+            if (pollIntervalRef.current) {
+              clearInterval(pollIntervalRef.current);
+              pollIntervalRef.current = null;
+            }
+          }
+        }
+      } catch (e) {
+        console.error("[Poll] Error:", e);
+      }
+    };
+    
+    poll();
+    pollIntervalRef.current = setInterval(poll, 2000);
+  }, []);
+
+  const updateItemsFromJob = useCallback((job: JobData) => {
+    setItems((prev) => prev.map((item) => {
+      const jobItem = job.items.find((ji) => ji.id === item.backendItemId);
+      if (!jobItem) return item;
+      
+      const newStatus: ItemStatus = 
+        jobItem.status === "done" ? "done" :
+        jobItem.status === "error" ? "error" :
+        jobItem.status === "processing" ? "processing" : "queued";
+      
+      return {
+        ...item,
+        status: newStatus,
+        progress: jobItem.progress,
+        result: jobItem.result ?? item.result,
+        error: jobItem.error ?? item.error,
+      };
+    }));
+  }, []);
+
   const handleFileChange = useCallback((e: React.ChangeEvent<HTMLInputElement>) => {
     const files = Array.from(e.target.files ?? []).slice(0, MAX_FILES);
     if (files.length === 0) return;
     const next: OcrItem[] = files.map((file) => ({
       uploadId: generateUploadId(),
+      backendItemId: null,
       file,
       previewUrl: URL.createObjectURL(file),
       status: "queued",
+      progress: 0,
       result: null,
       error: null,
     }));
     setItems((prev) => [...prev, ...next]);
     setActiveTab("queue");
+    e.target.value = "";
   }, []);
 
   const removeItem = useCallback((uploadId: string) => {
@@ -125,61 +296,83 @@ const PaymentOCR: React.FC = () => {
     });
     setItems([]);
     setIsProcessing(false);
+    setJobData(null);
+    cleanup();
     abortRef.current = null;
-  }, [items]);
+  }, [items, cleanup]);
 
-  const runOcr = useCallback(async (item: OcrItem, signal: AbortSignal) => {
-    setItems((prev) => prev.map((i) => (i.uploadId === item.uploadId ? { ...i, status: "processing", error: null } : i)));
+  const createJob = useCallback(async () => {
+    const queue = items.filter((i) => i.status === "queued");
+    if (queue.length === 0) return;
+
     const formData = new FormData();
-    formData.append("file", item.file);
-    // Use /predict for complete unrestricted output (scene, objects, text, relations, reasoning)
-    const res = await fetch(`${apiUrl.replace(/\/$/, "")}/predict`, {
-      method: "POST",
-      body: formData,
-      signal,
+    const uploadIds = queue.map((i) => i.uploadId);
+    
+    queue.forEach((item) => {
+      formData.append("files", item.file);
     });
-    if (!res.ok) {
-      let detail = `HTTP ${res.status}`;
-      try {
-        const err = await res.json();
-        detail = err.detail ?? detail;
-      } catch {}
-      throw new Error(detail);
+    formData.append("upload_ids", JSON.stringify(uploadIds));
+
+    try {
+      const res = await fetch(`${API_BASE}/jobs`, {
+        method: "POST",
+        body: formData,
+      });
+      
+      if (!res.ok) {
+        const err = await res.json().catch(() => ({ detail: `HTTP ${res.status}` }));
+        throw new Error(err.detail ?? `HTTP ${res.status}`);
+      }
+      
+      const data = await res.json();
+      console.log("[Job] Created:", data.job_id);
+      
+      setItems((prev) => prev.map((item) => {
+        const idx = queue.findIndex((q) => q.uploadId === item.uploadId);
+        if (idx >= 0) {
+          return { ...item, backendItemId: uploadIds[idx] };
+        }
+        return item;
+      }));
+      
+      connectWebSocket(data.job_id);
+      startPolling(data.job_id);
+      
+    } catch (err) {
+      console.error("[Job] Create failed:", err);
+      setItems((prev) => prev.map((item) => 
+        queue.some((q) => q.uploadId === item.uploadId)
+          ? { ...item, status: "error", error: err instanceof Error ? err.message : "Failed to create job" }
+          : item
+      ));
     }
-    const data = await res.json();
-    setItems((prev) => prev.map((i) => (i.uploadId === item.uploadId ? { ...i, status: "done", result: data, error: null } : i)));
-  }, [apiUrl]);
+  }, [items, connectWebSocket, startPolling]);
 
   const processQueue = useCallback(async () => {
     if (isProcessing) return;
     const queue = items.filter((i) => i.status === "queued");
     if (queue.length === 0) return;
+    
     setIsProcessing(true);
     abortRef.current = new AbortController();
-    try {
-      for (const item of queue) {
-        if (abortRef.current?.signal.aborted) break;
-        await runOcr(item, abortRef.current.signal);
-      }
-    } catch (err) {
-      if (err instanceof DOMException && err.name === "AbortError") return;
-      const currentlyProcessing = items.find((i) => i.status === "processing");
-      if (currentlyProcessing) {
-        setItems((prev) => prev.map((i) => (i.uploadId === currentlyProcessing.uploadId
-          ? { ...i, status: "error", error: err instanceof Error ? err.message : "Processing failed" }
-          : i)));
-      }
-    } finally {
-      setIsProcessing(false);
-      abortRef.current = null;
-    }
-  }, [items, isProcessing, runOcr]);
+    await createJob();
+  }, [isProcessing, items, createJob]);
 
   const stopProcessing = useCallback(() => {
     abortRef.current?.abort();
+    cleanup();
     setIsProcessing(false);
     setItems((prev) => prev.map((i) => i.status === "processing" ? { ...i, status: "queued", error: null } : i));
-  }, []);
+  }, [cleanup]);
+
+  const retryFailed = useCallback(() => {
+    const failed = items.filter((i) => i.status === "error");
+    if (failed.length === 0) return;
+    
+    setItems((prev) => prev.map((i) => 
+      i.status === "error" ? { ...i, status: "queued", error: null, progress: 0 } : i
+    ));
+  }, [items]);
 
   const downloadIndividual = useCallback((item: OcrItem) => {
     if (!item.result) return;
@@ -214,6 +407,18 @@ const PaymentOCR: React.FC = () => {
     navigator.clipboard.writeText(JSON.stringify(json, null, 2));
   }, []);
 
+  useEffect(() => {
+    return () => {
+      cleanup();
+      items.forEach((i) => {
+        if (i.previewUrl) URL.revokeObjectURL(i.previewUrl);
+      });
+    };
+  }, [cleanup]);
+
+  const jobProgress = jobData ? jobData.progressPercent : (total > 0 ? Math.round((completedCount / total) * 100) : 0);
+  const isJobActive = jobData ? (jobData.status === "processing" || jobData.status === "queued") : isProcessing;
+
   return (
     <div className="min-h-screen bg-[#030712] text-slate-200 selection:bg-blue-500/30">
       <motion.button
@@ -240,24 +445,13 @@ const PaymentOCR: React.FC = () => {
                 Payment Receipt OCR
               </h1>
               <p className="text-slate-400 text-lg max-w-xl">
-                Upload up to {MAX_FILES} payment images at a time. Each is processed sequentially by the
-                <span className="text-blue-400 font-medium">Mirage Vision</span> OCR model
-                (<span className="font-mono text-xs">cactus.Mirage · mirage.cact</span>) and the complete JSON response is returned per image.
+                Upload up to {MAX_FILES} payment images. Processed asynchronously via
+                <span className="text-blue-400 font-medium"> /jobs </span> with real-time WebSocket progress.
               </p>
-              <div className="mt-4 flex items-center gap-2 text-sm text-slate-400">
-                <span className="flex items-center gap-1">
-                  <span className="w-2 h-2 rounded-full bg-green-400 animate-pulse" />
-                  Backend: <span className="text-slate-200 font-mono">{apiUrl}</span>
-                </span>
-              </div>
             </div>
           </div>
 
-          <Tabs
-            defaultValue="queue"
-            onValueChange={(value) => setActiveTab(value)}
-            className="w-full"
-          >
+          <Tabs defaultValue="queue" onValueChange={(value) => setActiveTab(value)} className="w-full">
             <div className="mb-8">
               <TabsList className="flex gap-2 bg-slate-900/50 border border-slate-800 rounded-2xl p-2">
                 <TabsTrigger
@@ -306,34 +500,68 @@ const PaymentOCR: React.FC = () => {
                             <p className="text-sm text-slate-400">PNG, JPG, WEBP, PDF (max 10 images)</p>
                           </>
                         ) : (
-                          <div className="flex flex-col items-center text-center px-4 py-6">
-                            <p className="text-sm text-slate-300 mb-2">{items.length} image{items.length > 1 ? "s" : ""} queued</p>
-                            <Button
-                              onClick={processQueue}
-                              disabled={isProcessing || queuedItems.length === 0}
-                              className="mt-2 bg-blue-600 hover:bg-blue-500 text-white font-semibold shadow-[0_0_20px_rgba(59,130,246,0.35)]"
-                            >
-                              {isProcessing ? (
-                                <span>
-                                  <Loader2 className="w-4 h-4 mr-2 animate-spin" />
-                                  Processing...
-                                </span>
-                              ) : (
-                                <span>
-                                  <Search className="w-4 h-4 mr-2" />
-                                  Start OCR Processing
-                                </span>
-                              )}
-                            </Button>
-                            {isProcessing && (
-                              <Button
-                                onClick={stopProcessing}
-                                variant="outline"
-                                className="mt-3"
-                              >
-                                Stop
-                              </Button>
+                          <div className="flex flex-col items-center text-center px-4 py-6 w-full">
+                            <p className="text-sm text-slate-300 mb-4">{items.length} image{items.length > 1 ? "s" : ""} queued</p>
+                            
+                            {isJobActive && jobData && (
+                              <div className="w-full max-w-md mb-6">
+                                <div className="flex items-center justify-between text-sm mb-2">
+                                  <span className="text-slate-300">{jobStatusLabel(jobData.status)}</span>
+                                  <span className="font-mono text-blue-400">{jobData.progressPercent}%</span>
+                                </div>
+                                <Progress value={jobData.progressPercent} className="h-3" />
+                                <p className="text-xs text-slate-400 mt-2 text-right">
+                                  {jobData.completed}/{jobData.total} completed
+                                  {jobData.failed > 0 && <span className="text-rose-400 ml-2">· {jobData.failed} failed</span>}
+                                </p>
+                              </div>
                             )}
+
+                            <div className="flex flex-wrap items-center justify-center gap-3">
+                              <Button
+                                onClick={processQueue}
+                                disabled={isProcessing || queuedItems.length === 0}
+                                className="bg-blue-600 hover:bg-blue-500 text-white font-semibold shadow-[0_0_20px_rgba(59,130,246,0.35)]"
+                              >
+                                {isProcessing ? (
+                                  <>
+                                    <Loader2 className="w-4 h-4 mr-2 animate-spin" />
+                                    Submitting Job...
+                                  </>
+                                ) : isJobActive ? (
+                                  <>
+                                    <Loader2 className="w-4 h-4 mr-2 animate-spin" />
+                                    Processing...
+                                  </>
+                                ) : (
+                                  <>
+                                    <Search className="w-4 h-4 mr-2" />
+                                    Start OCR Processing
+                                  </>
+                                )}
+                              </Button>
+
+                              {isJobActive && (
+                                <Button
+                                  onClick={stopProcessing}
+                                  variant="outline"
+                                >
+                                  <RotateCcw className="w-4 h-4 mr-2" />
+                                  Stop
+                                </Button>
+                              )}
+
+                              {errorItems.length > 0 && !isJobActive && (
+                                <Button
+                                  onClick={retryFailed}
+                                  variant="outline"
+                                >
+                                  <RotateCcw className="w-4 h-4 mr-2" />
+                                  Retry Failed ({errorItems.length})
+                                </Button>
+                              )}
+                            </div>
+
                             <div className="flex items-center gap-2 mt-4">
                               <label className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-white/5 border border-white/10 text-slate-300 hover:text-white hover:bg-white/10 transition-all text-xs font-semibold cursor-pointer">
                                 <Upload className="w-3.5 h-3.5" />
@@ -350,10 +578,16 @@ const PaymentOCR: React.FC = () => {
                                 Clear All
                               </Button>
                             </div>
-                            <p className="text-sm text-slate-400 mt-4">
-                              Processing sequentially via <span className="font-mono">POST /extract</span>.
-                              Backend must be running at {apiUrl}.
-                            </p>
+                            
+                            <div className="flex items-center gap-3 mt-4 text-sm">
+                              <span className={wsConnected ? "text-emerald-400" : "text-rose-400"} className="flex items-center gap-1">
+                                {wsConnected ? <Wifi className="w-3.5 h-3.5" /> : <WifiOff className="w-3.5 h-3.5" />}
+                                {wsConnected ? "WebSocket Connected" : "WebSocket Disconnected"}
+                              </span>
+                              {wsError && (
+                                <span className="text-rose-400 text-xs">{wsError}</span>
+                              )}
+                            </div>
                           </div>
                         )}
                       </div>
@@ -400,18 +634,13 @@ const PaymentOCR: React.FC = () => {
                         <div>
                           <div className="text-sm font-bold text-white">Mirage Vision OCR</div>
                           <div className="text-xs text-slate-400">cactus.Mirage · mirage.cact</div>
-                          <div className="text-xs text-slate-500 mt-1">Backend: FastAPI · {apiUrl}</div>
+                          <div className="text-xs text-slate-500 mt-1">FastAPI backend · Async /jobs</div>
                         </div>
                       </div>
-                      <Badge variant="secondary" className="w-fit">
-                        Sequential processing
-                      </Badge>
-                      <Badge variant="outline" className="w-fit">
-                        Max {MAX_FILES} images
-                      </Badge>
-                      <Badge variant="outline" className="w-fit">
-                        Upload ID per image
-                      </Badge>
+                      <Badge variant="secondary" className="w-fit">Async Job Queue</Badge>
+                      <Badge variant="outline" className="w-fit">Max {MAX_FILES} images</Badge>
+                      <Badge variant="outline" className="w-fit">Upload ID per image</Badge>
+                      <Badge variant="outline" className="w-fit">WebSocket Progress</Badge>
                     </CardContent>
                   </Card>
                 </div>
@@ -443,9 +672,15 @@ const PaymentOCR: React.FC = () => {
                             </div>
                             <div className="flex items-center gap-1 text-xs text-slate-400 font-mono mb-1">
                               <span>{item.uploadId}</span>
+                              {item.backendItemId && (
+                                <> · <span className="text-blue-400">{item.backendItemId}</span></>
+                              )}
                             </div>
+                            {item.status === "processing" && (
+                              <Progress value={item.progress} className="h-1.5 w-full max-w-xs mt-1" />
+                            )}
                             {item.error && (
-                              <p className="text-xs text-rose-300">{item.error}</p>
+                              <p className="text-xs text-rose-300 mt-1">{item.error}</p>
                             )}
                           </div>
                           <button
@@ -523,7 +758,7 @@ const PaymentOCR: React.FC = () => {
                             </div>
                             {item.result?.reasoning && (
                               <div className="mb-3 p-3 bg-slate-800/40 rounded-lg border border-slate-700/50">
-                                <span className="text-xs font-bold uppercase tracking-wider text-slate-300 block mb-1">
+                                <span className="text-xs font-bold uppercase tracking-wider text-slate-400 block mb-1">
                                   Reasoning
                                 </span>
                                 <p className="text-xs text-slate-300 italic">{item.result.reasoning}</p>
@@ -612,7 +847,7 @@ const PaymentOCR: React.FC = () => {
       <footer className="border-t border-white/5 bg-[#030712] py-8 px-6">
         <div className="max-w-6xl mx-auto flex flex-col md:flex-row justify-between items-center gap-4 text-sm text-slate-400">
           <p>
-            OCR powered by <span className="text-blue-400 font-medium">Mirage Vision</span> (cactus.Mirage, mirage.cact) running on your FastAPI backend. Images are sent to {apiUrl}; results are not stored by the frontend.
+            OCR powered by <span className="text-blue-400 font-medium">Mirage Vision</span> (cactus.Mirage, mirage.cact). Images processed via async job queue with WebSocket progress.
           </p>
           <p>© 2026 Ayush Vishwakarma</p>
         </div>

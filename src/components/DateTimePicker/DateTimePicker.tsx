@@ -820,6 +820,7 @@ const DateTimePicker: React.FC<DateTimePickerProps> = ({
                   offsetMinutes={tzOffset}
                   onChange={setTzOffset}
                 />
+
                 {/* Action buttons */}
                 <div className="flex items-center justify-between px-2 mt-6">
                   <button
