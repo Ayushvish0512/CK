@@ -86,6 +86,21 @@ type JobData = {
   completedAt: string | null;
 };
 
+// Backend sends snake_case (job_id, progress_percent, created_at...).
+// Normalize to the camelCase shape the UI expects.
+const normalizeJob = (raw: any): JobData => ({
+  jobId: raw.jobId ?? raw.job_id,
+  status: raw.status,
+  total: raw.total ?? 0,
+  completed: raw.completed ?? 0,
+  failed: raw.failed ?? 0,
+  progressPercent: raw.progressPercent ?? raw.progress_percent ?? 0,
+  items: raw.items ?? [],
+  createdAt: raw.createdAt ?? raw.created_at ?? "",
+  startedAt: raw.startedAt ?? raw.started_at ?? null,
+  completedAt: raw.completedAt ?? raw.completed_at ?? null,
+});
+
 // ─── IndexedDB persistence (files can't go in localStorage) ──────────────
 const DB_NAME = "payment-ocr";
 const STORE = "state";
@@ -249,7 +264,7 @@ const PaymentOCR: React.FC = () => {
 
     ws.onmessage = (event) => {
       try {
-        const data: JobData = JSON.parse(event.data);
+        const data: JobData = normalizeJob(JSON.parse(event.data));
         setJobData(data);
         updateItemsFromJob(data);
       } catch (e) {
@@ -300,7 +315,7 @@ const PaymentOCR: React.FC = () => {
       try {
         const res = await fetch(`${API_BASE}/jobs/${jobId}`);
         if (res.ok) {
-          const data: JobData = await res.json();
+          const data: JobData = normalizeJob(await res.json());
           setJobData(data);
           updateItemsFromJob(data);
           
@@ -404,6 +419,8 @@ const PaymentOCR: React.FC = () => {
       
       const data = await res.json();
       console.log("[Job] Created:", data.job_id);
+      // Seed jobData immediately so jobId is defined for WS/reconnect.
+      setJobData(normalizeJob({ ...data, status: data.status ?? "queued", total: data.total ?? queue.length }));
       
       setItems((prev) => prev.map((item) => {
         const idx = queue.findIndex((q) => q.uploadId === item.uploadId);
