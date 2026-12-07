@@ -199,6 +199,7 @@ const PaymentOCR: React.FC = () => {
   const [wsConnected, setWsConnected] = useState(false);
   const [wsError, setWsError] = useState<string | null>(null);
   const [hydrated, setHydrated] = useState(false);
+  const submittingRef = useRef(false);
   const abortRef = useRef<AbortController | null>(null);
   const wsRef = useRef<WebSocket | null>(null);
   const pollIntervalRef = useRef<ReturnType<typeof setInterval>>();
@@ -337,14 +338,18 @@ const PaymentOCR: React.FC = () => {
 
   const updateItemsFromJob = useCallback((job: JobData) => {
     setItems((prev) => prev.map((item) => {
-      const jobItem = job.items.find((ji) => ji.id === item.backendItemId);
+      // Match by backend id first; fall back to filename so results still
+      // map even if the id scheme ever mismatches between server and client.
+      const jobItem =
+        job.items.find((ji) => ji.id === item.backendItemId) ??
+        job.items.find((ji) => ji.filename === item.file.name);
       if (!jobItem) return item;
-      
-      const newStatus: ItemStatus = 
+
+      const newStatus: ItemStatus =
         jobItem.status === "done" ? "done" :
         jobItem.status === "error" ? "error" :
         jobItem.status === "processing" ? "processing" : "queued";
-      
+
       return {
         ...item,
         status: newStatus,
@@ -445,17 +450,25 @@ const PaymentOCR: React.FC = () => {
   }, [items, connectWebSocket, startPolling]);
 
   const processQueue = useCallback(async () => {
-    if (isProcessing) return;
+    // Synchronous guard: prevents double-submit (state is async, two rapid
+    // clicks would both pass an isProcessing check and create two jobs).
+    if (submittingRef.current) return;
     const queue = items.filter((i) => i.status === "queued");
     if (queue.length === 0) return;
-    
+
+    submittingRef.current = true;
     setIsProcessing(true);
     abortRef.current = new AbortController();
-    await createJob();
-  }, [isProcessing, items, createJob]);
+    try {
+      await createJob();
+    } finally {
+      submittingRef.current = false;
+    }
+  }, [items, createJob]);
 
   const stopProcessing = useCallback(() => {
     abortRef.current?.abort();
+    submittingRef.current = false;
     cleanup();
     setIsProcessing(false);
     setItems((prev) => prev.map((i) => i.status === "processing" ? { ...i, status: "queued", error: null } : i));
