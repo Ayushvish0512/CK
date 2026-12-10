@@ -27,6 +27,7 @@ import {
   CheckCircle,
   XCircle,
   RotateCcw,
+  LogOut,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import {
@@ -192,7 +193,7 @@ const jobStatusLabel = (s: JobStatus) => {
 
 const PaymentOCR: React.FC = () => {
   const navigate = useNavigate();
-  const { user, token } = useAuth();
+  const { user, logout } = useAuth();
   const [items, setItems] = useState<OcrItem[]>([]);
   const [isProcessing, setIsProcessing] = useState(false);
   const [showSensitive, setShowSensitive] = useState(false);
@@ -331,7 +332,7 @@ const PaymentOCR: React.FC = () => {
     const poll = async () => {
       try {
         const res = await fetch(`${API_BASE}/jobs/${jobId}`, {
-          headers: token ? { 'Authorization': `Bearer ${token}` } : {},
+          credentials: 'include',
         });
         if (res.ok) {
           const data: JobData = normalizeJob(await res.json());
@@ -441,7 +442,7 @@ const PaymentOCR: React.FC = () => {
       const res = await fetch(`${API_BASE}/jobs`, {
         method: "POST",
         body: formData,
-        headers: token ? { 'Authorization': `Bearer ${token}` } : {},
+        credentials: 'include',
       });
       
       if (!res.ok) {
@@ -594,12 +595,12 @@ const PaymentOCR: React.FC = () => {
 
   // Fetch user credits when authenticated
   useEffect(() => {
-    if (!token || !user) { setCredits(null); return; }
+    if (!user) { setCredits(null); return; }
     let cancelled = false;
     const fetchCredits = async () => {
       try {
         const res = await fetch(`${API_BASE}/credits/me`, {
-          headers: { 'Authorization': `Bearer ${token}` },
+          credentials: 'include',
         });
         if (res.ok) {
           const data = await res.json();
@@ -611,7 +612,7 @@ const PaymentOCR: React.FC = () => {
     };
     fetchCredits();
     return () => { cancelled = true; };
-  }, [token, user]);
+  }, [user]);
 
   // Keep-alive: prevent Render free tier from sleeping during long jobs.
   // Render spins down after ~15 min of no inbound traffic; a single blocking
@@ -621,7 +622,7 @@ const PaymentOCR: React.FC = () => {
     const ping = () => {
       fetch(`${API_BASE}/health`, { 
         cache: "no-store",
-        headers: token ? { 'Authorization': `Bearer ${token}` } : {},
+        credentials: 'include',
       }).catch(() => {});
     };
     const id = setInterval(ping, 4 * 60 * 1000);
@@ -688,6 +689,15 @@ const PaymentOCR: React.FC = () => {
                     {user.full_name.charAt(0).toUpperCase()}
                   </span>
                 </div>
+                <Button
+                  variant="ghost"
+                  size="icon"
+                  onClick={logout}
+                  className="text-slate-400 hover:text-red-400 hover:bg-red-500/10 transition-colors"
+                  title="Logout"
+                >
+                  <LogOut className="w-4 h-4" />
+                </Button>
               </div>
             )}
           </div>

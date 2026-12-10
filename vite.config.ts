@@ -7,8 +7,9 @@ export default defineConfig(({ mode }) => {
   const env = loadEnv(mode, process.cwd(), '');
   // Derive Vite-injected vars from OCR_API_URL (single source of truth).
   // Frontend needs VITE_ prefix to access in browser.
-  // Default to Render backend URL for WebSocket (Netlify proxy can't upgrade WebSocket)
-  const apiBase = env.OCR_API_URL || 'https://paymnet-image-ocr.onrender.com';
+  // Default to LOCAL backend for dev (cookie domain matches), Render for prod
+  const isDev = mode === 'development';
+  const apiBase = env.OCR_API_URL || (isDev ? 'http://localhost:8000' : 'https://paymnet-image-ocr.onrender.com');
   const wsBase = apiBase.replace(/^https?:/, 'wss:');
   return {
     define: {
@@ -37,6 +38,8 @@ export default defineConfig(({ mode }) => {
         '/api/payment-ocr': {
            target: apiBase,
            changeOrigin: true,
+           // Rewrite cookie domain from backend (e.g., onrender.com) to local dev domain
+           cookieDomainRewrite: isDev ? '172.19.144.1' : undefined,
            rewrite: (path) => path.replace(/^\/api\/payment-ocr/, '')
         }
       }

@@ -12,11 +12,10 @@ interface User {
 
 interface AuthContextType {
   user: User | null;
-  token: string | null;
   loading: boolean;
   login: (email: string, password: string) => Promise<void>;
   register: (email: string, password: string, full_name: string) => Promise<void>;
-  logout: () => void;
+  logout: () => Promise<void>;
   refreshUser: () => Promise<void>;
 }
 
@@ -26,53 +25,41 @@ const API_BASE = '/api/payment-ocr';
 
 export const AuthProvider: React.FC<{ children: ReactNode }> = ({ children }) => {
   const [user, setUser] = useState<User | null>(null);
-  const [token, setToken] = useState<string | null>(() => localStorage.getItem('ocr_token'));
   const [loading, setLoading] = useState(true);
 
-  // Load user on mount if token exists
+  // Load user on mount (cookie is sent automatically)
   useEffect(() => {
-    if (token) {
-      refreshUser();
-    } else {
-      setLoading(false);
-    }
-  }, [token]);
+    refreshUser();
+  }, []);
 
   const refreshUser = useCallback(async () => {
-    if (!token) { setLoading(false); return; }
     try {
       const res = await fetch(`${API_BASE}/auth/me`, {
-        headers: { 'Authorization': `Bearer ${token}` },
+        credentials: 'include', // Include cookies
       });
       if (res.ok) {
         const userData = await res.json();
         setUser(userData);
       } else {
-        // Token invalid/expired
-        localStorage.removeItem('ocr_token');
-        setToken(null);
         setUser(null);
       }
     } catch (err) {
       console.error('Auth refresh failed:', err);
-      localStorage.removeItem('ocr_token');
-      setToken(null);
       setUser(null);
     } finally {
       setLoading(false);
     }
-  }, [token]);
+  }, []);
 
   const login = async (email: string, password: string) => {
     const res = await fetch(`${API_BASE}/auth/login`, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ email, password }),
+      credentials: 'include',
     });
     const data = await res.json();
     if (!res.ok) throw new Error(data.detail || 'Login failed');
-    localStorage.setItem('ocr_token', data.access_token);
-    setToken(data.access_token);
     await refreshUser();
   };
 
@@ -81,23 +68,28 @@ export const AuthProvider: React.FC<{ children: ReactNode }> = ({ children }) =>
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ email, password, full_name }),
+      credentials: 'include',
     });
     const data = await res.json();
     if (!res.ok) throw new Error(data.detail || 'Registration failed');
-    localStorage.setItem('ocr_token', data.access_token);
-    setToken(data.access_token);
     await refreshUser();
   };
 
-  const logout = () => {
-    localStorage.removeItem('ocr_token');
-    setToken(null);
+  const logout = async () => {
+    try {
+      await fetch(`${API_BASE}/auth/logout`, {
+        method: 'POST',
+        credentials: 'include',
+      });
+    } catch (err) {
+      console.error('Logout failed:', err);
+    }
     setUser(null);
     window.location.href = '/login';
   };
 
   return (
-    <AuthContext.Provider value={{ user, token, loading, login, register, logout, refreshUser }}>
+    <AuthContext.Provider value={{ user, loading, login, register, logout, refreshUser }}>
       {children}
     </AuthContext.Provider>
   );
