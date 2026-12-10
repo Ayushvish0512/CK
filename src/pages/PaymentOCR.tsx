@@ -45,9 +45,9 @@ import { Progress } from "@/components/ui/progress";
 import { Separator } from "@/components/ui/separator";
 
 const API_BASE = "/api/payment-ocr";
-// WebSocket must connect directly to Render: Netlify redirects and the Vite
-// proxy do not support WebSocket upgrades. CORS is "*" on the backend.
-const WS_BASE = "wss://paymnet-image-ocr.onrender.com";
+// WebSocket base URL from Vite env (set in vite.config.ts via VITE_WS_BASE_URL).
+// Falls back to Render in production, localhost:8000 in dev if not set.
+const WS_BASE = import.meta.env.VITE_WS_BASE_URL;
 
 const MAX_FILES = 10;
 

@@ -1,39 +1,50 @@
-import { defineConfig } from "vite";
+import { defineConfig, loadEnv } from "vite";
 import react from "@vitejs/plugin-react-swc";
 import path from "path";
 
 // https://vitejs.dev/config/
-export default defineConfig(() => ({
-  server: {
-    host: "::",
-    port: 8080,
-    proxy: {
-      '/api/weather': {
-         target: 'https://weather-project-k72v.onrender.com',
-         changeOrigin: true,
-         rewrite: (path) => path.replace(/^\/api\/weather/, '')
-      },
-      '/api/speakbetter': {
-         target: 'https://speakbetter-lgfr.onrender.com',
-         changeOrigin: true,
-         rewrite: (path) => path.replace(/^\/api\/speakbetter/, '')
-      },
-      '/api/tinyllm': {
-         target: 'https://tinny-llm-latest.onrender.com',
-         changeOrigin: true,
-         rewrite: (path) => path.replace(/^\/api\/tinyllm/, '')
-      },
-      '/api/payment-ocr': {
-         target: 'https://paymnet-image-ocr.onrender.com',
-         changeOrigin: true,
-         rewrite: (path) => path.replace(/^\/api\/payment-ocr/, '')
-      }
-    }
-  },
-  plugins: [react()],
-  resolve: {
-    alias: {
-      "@": path.resolve(__dirname, "./src"),
+export default defineConfig(({ mode }) => {
+  const env = loadEnv(mode, process.cwd(), '');
+  // Derive Vite-injected vars from OCR_API_URL (single source of truth).
+  // Frontend needs VITE_ prefix to access in browser.
+  const apiBase = env.OCR_API_URL || 'https://paymnet-image-ocr.com';
+  const wsBase = apiBase.replace(/^https?:/, 'wss:') || 'wss://paymnet-image-ocr.onrender.com';
+  return {
+    define: {
+      'import.meta.env.VITE_API_BASE_URL': JSON.stringify(apiBase),
+      'import.meta.env.VITE_WS_BASE_URL': JSON.stringify(wsBase),
     },
-  },
-}));
+    server: {
+      host: "::",
+      port: 8080,
+      proxy: {
+        '/api/weather': {
+           target: env.WEATHER_API_URL || 'https://weather-project-k72v.com',
+           changeOrigin: true,
+           rewrite: (path) => path.replace(/^\/api\/weather/, '')
+        },
+        '/api/speakbetter': {
+           target: env.SPEAKBETTER_API_URL || 'https://speakbetter-lgfr.com',
+           changeOrigin: true,
+           rewrite: (path) => path.replace(/^\/api\/speakbetter/, '')
+        },
+        '/api/tinyllm': {
+           target: env.TINYLLM_API_URL || 'https://tinny-llm-latest.com',
+           changeOrigin: true,
+           rewrite: (path) => path.replace(/^\/api\/tinyllm/, '')
+        },
+        '/api/payment-ocr': {
+           target: apiBase,
+           changeOrigin: true,
+           rewrite: (path) => path.replace(/^\/api\/payment-ocr/, '')
+        }
+      }
+    },
+    plugins: [react()],
+    resolve: {
+      alias: {
+        "@": path.resolve(__dirname, "./src"),
+      },
+    },
+  };
+});
