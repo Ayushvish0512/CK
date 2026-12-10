@@ -206,6 +206,7 @@ const PaymentOCR: React.FC = () => {
   const heartbeatIntervalRef = useRef<ReturnType<typeof setInterval>>();
   const reconnectTimeoutRef = useRef<ReturnType<typeof setTimeout>>();
   const reconnectAttempts = useRef(0);
+  const jobStatusRef = useRef<JobStatus | null>(null);
 
   const doneItems = items.filter((i) => i.status === "done");
   const processingItems = items.filter((i) => i.status === "processing");
@@ -213,6 +214,12 @@ const PaymentOCR: React.FC = () => {
   const errorItems = items.filter((i) => i.status === "error");
   const total = items.length;
   const completedCount = doneItems.length + errorItems.length;
+
+  // Keep a ref mirror of job status for use inside WebSocket handlers,
+  // whose closures capture stale state from connection time.
+  useEffect(() => {
+    jobStatusRef.current = jobData?.status ?? null;
+  }, [jobData?.status]);
 
   const cleanup = useCallback(() => {
     if (wsRef.current) {
@@ -236,7 +243,8 @@ const PaymentOCR: React.FC = () => {
   }, []);
 
   const connectWebSocket = useCallback((jobId: string) => {
-    if (wsRef.current?.readyState === WebSocket.OPEN) return;
+    if (wsRef.current?.readyState === WebSocket.OPEN || wsRef.current?.readyState === WebSocket.CONNECTING) return;
+    if (!WS_BASE) { startPolling(jobId); return; }
 
     const wsUrl = `${WS_BASE}/ws/${jobId}`;
     console.log("[WS] Connecting to", wsUrl);
@@ -249,11 +257,9 @@ const PaymentOCR: React.FC = () => {
       setWsConnected(true);
       setWsError(null);
       reconnectAttempts.current = 0;
-      // Stop polling if WebSocket connects
-      if (pollIntervalRef.current) {
-        clearInterval(pollIntervalRef.current);
-        pollIntervalRef.current = null;
-      }
+      // Polling intentionally keeps running as a safety net: Render's
+      // proxy often drops idle WebSockets after ~100s, and polling
+      // through the HTTP proxy always recovers progress + results.
       // Start heartbeat
       wsRef.current = ws;
       heartbeatIntervalRef.current = setInterval(() => {
@@ -268,6 +274,10 @@ const PaymentOCR: React.FC = () => {
         const data: JobData = normalizeJob(JSON.parse(event.data));
         setJobData(data);
         updateItemsFromJob(data);
+        if (data.status === "completed" || data.status === "failed") {
+          setIsProcessing(false);
+          cleanup();
+        }
       } catch (e) {
         console.error("[WS] Parse error:", e);
       }
@@ -287,7 +297,10 @@ const PaymentOCR: React.FC = () => {
         heartbeatIntervalRef.current = null;
       }
       
-      if (jobData?.status === "processing" || jobData?.status === "queued") {
+      // Use the ref, not the `jobData` closure: this handler was created
+      // before the first job update arrived, so `jobData` here is stale
+      // (usually null) and the old check silently skipped reconnection.
+      if (jobStatusRef.current !== "completed" && jobStatusRef.current !== "failed") {
         scheduleReconnect(jobId);
       }
     };
@@ -321,11 +334,19 @@ const PaymentOCR: React.FC = () => {
           updateItemsFromJob(data);
           
           if (data.status === "completed" || data.status === "failed") {
-            if (pollIntervalRef.current) {
-              clearInterval(pollIntervalRef.current);
-              pollIntervalRef.current = null;
-            }
+            setIsProcessing(false);
+            cleanup();
           }
+        } else if (res.status === 404) {
+          // Backend jobs are in-memory: a Render restart loses them.
+          setWsError("Job not found on server (it may have restarted). Please retry.");
+          setIsProcessing(false);
+          cleanup();
+          setItems((prev) => prev.map((i) =>
+            i.status === "processing"
+              ? { ...i, status: "error", error: "Job lost on server (restart). Please retry." }
+              : i
+          ));
         }
       } catch (e) {
         console.error("[Poll] Error:", e);
@@ -436,8 +457,10 @@ const PaymentOCR: React.FC = () => {
       }));
       
       connectWebSocket(data.job_id);
-      // Only start polling as fallback after WebSocket fails to connect
-      // connectWebSocket will call startPolling if needed
+      // Always poll in parallel with the WebSocket: if the socket drops
+      // (Render proxy timeouts are common), polling still delivers
+      // progress and the final results through the HTTP proxy.
+      startPolling(data.job_id);
       
     } catch (err) {
       console.error("[Job] Create failed:", err);
@@ -931,6 +954,18 @@ const PaymentOCR: React.FC = () => {
                                   Reasoning
                                 </span>
                                 <p className="text-xs text-slate-300 italic">{item.result.reasoning}</p>
+                              </div>
+                            )}
+                            {/* Compute metrics */}
+                            {(item.chars_out > 0 || item.tokens_est > 0) && (
+                              <div className="mb-3 p-3 bg-slate-800/40 rounded-lg border border-slate-700/50 flex flex-wrap items-center gap-4 text-xs">
+                                <span className="font-bold uppercase tracking-wider text-slate-400">Compute Used</span>
+                                <span className="font-mono text-emerald-400">
+                                  {item.chars_out.toLocaleString()} chars
+                                </span>
+                                <span className="font-mono text-blue-400">
+                                  ~{item.tokens_est.toLocaleString()} tokens
+                                </span>
                               </div>
                             )}
                           </CardHeader>
