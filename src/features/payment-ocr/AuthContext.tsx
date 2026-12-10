@@ -1,5 +1,4 @@
 import React, { createContext, useContext, useState, useEffect, useCallback, ReactNode } from 'react';
-import { useNavigate } from 'react-router-dom';
 
 interface User {
   userid: string;
@@ -26,7 +25,6 @@ const AuthContext = createContext<AuthContextType | null>(null);
 const API_BASE = '/api/payment-ocr';
 
 export const AuthProvider: React.FC<{ children: ReactNode }> = ({ children }) => {
-  const navigate = useNavigate();
   const [user, setUser] = useState<User | null>(null);
   const [token, setToken] = useState<string | null>(() => localStorage.getItem('ocr_token'));
   const [loading, setLoading] = useState(true);
@@ -95,7 +93,7 @@ export const AuthProvider: React.FC<{ children: ReactNode }> = ({ children }) =>
     localStorage.removeItem('ocr_token');
     setToken(null);
     setUser(null);
-    navigate('/login');
+    window.location.href = '/login';
   };
 
   return (

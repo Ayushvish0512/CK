@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { motion } from 'framer-motion';
 import { Link, useNavigate } from 'react-router-dom';
 import { Mail, Lock, Eye, EyeOff, User, AlertCircle } from 'lucide-react';
@@ -6,12 +6,12 @@ import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
-import { useAuth } from '@/context/AuthContext';
+import { useAuth } from './AuthContext';
 import { toast } from 'sonner';
 
 const Login: React.FC = () => {
   const navigate = useNavigate();
-  const { login, register } = useAuth();
+  const { login, register, user } = useAuth();
   const [isRegister, setIsRegister] = useState(false);
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
@@ -19,6 +19,15 @@ const Login: React.FC = () => {
   const [showPassword, setShowPassword] = useState(false);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState('');
+  const [shouldNavigate, setShouldNavigate] = useState(false);
+
+  // Navigate when user is available after successful auth
+  useEffect(() => {
+    if (shouldNavigate && user) {
+      navigate('/payment-ocr');
+      setShouldNavigate(false);
+    }
+  }, [user, shouldNavigate, navigate]);
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -32,7 +41,7 @@ const Login: React.FC = () => {
         await login(email, password);
         toast.success('Welcome back!');
       }
-      navigate('/payment-ocr');
+      setShouldNavigate(true);
     } catch (err) {
       setError(err instanceof Error ? err.message : 'Something went wrong');
     } finally {
@@ -81,7 +90,8 @@ const Login: React.FC = () => {
             </CardDescription>
           </CardHeader>
           <CardContent className="space-y-5">
-            {error && (
+            <form onSubmit={handleSubmit}>
+              {error && (
               <div className="flex items-center gap-2 p-3 bg-rose-500/10 border border-rose-500/30 rounded-lg text-rose-400 text-sm">
                 <AlertCircle className="w-4 h-4 flex-shrink-0" />
                 <span>{error}</span>
@@ -99,7 +109,7 @@ const Login: React.FC = () => {
                     placeholder="John Doe"
                     value={name}
                     onChange={(e) => setName(e.target.value)}
-                    className="pl-10 bg-slate-800/50 border-slate-700"
+                    className="pl-10 bg-slate-800/50 border-slate-700 text-white placeholder-slate-500"
                     required
                     autoComplete="name"
                     disabled={loading}
@@ -118,7 +128,7 @@ const Login: React.FC = () => {
                   placeholder="you@example.com"
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
-                  className="pl-10 bg-slate-800/50 border-slate-700"
+                  className="pl-10 bg-slate-800/50 border-slate-700 text-white placeholder-slate-500"
                   required
                   autoComplete="email"
                   disabled={loading}
@@ -139,7 +149,7 @@ const Login: React.FC = () => {
                   placeholder="••••••••"
                   value={password}
                   onChange={(e) => setPassword(e.target.value)}
-                  className="pl-10 pr-10 bg-slate-800/50 border-slate-700"
+                  className="pl-10 pr-10 bg-slate-800/50 border-slate-700 text-white placeholder-slate-500"
                   required
                   autoComplete={isRegister ? 'new-password' : 'current-password'}
                   disabled={loading}
@@ -172,6 +182,7 @@ const Login: React.FC = () => {
                 isRegister ? 'Create Account' : 'Sign In'
               )}
             </Button>
+            </form>
           </CardContent>
         </Card>
 

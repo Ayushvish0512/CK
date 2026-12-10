@@ -7,8 +7,9 @@ export default defineConfig(({ mode }) => {
   const env = loadEnv(mode, process.cwd(), '');
   // Derive Vite-injected vars from OCR_API_URL (single source of truth).
   // Frontend needs VITE_ prefix to access in browser.
-  const apiBase = env.OCR_API_URL || 'https://paymnet-image-ocr.com';
-  const wsBase = apiBase.replace(/^https?:/, 'wss:') || 'wss://paymnet-image-ocr.onrender.com';
+  // Default to Render backend URL for WebSocket (Netlify proxy can't upgrade WebSocket)
+  const apiBase = env.OCR_API_URL || 'https://paymnet-image-ocr.onrender.com';
+  const wsBase = apiBase.replace(/^https?:/, 'wss:');
   return {
     define: {
       'import.meta.env.VITE_API_BASE_URL': JSON.stringify(apiBase),

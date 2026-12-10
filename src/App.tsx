@@ -2,9 +2,9 @@ import { Toaster } from "@/components/ui/toaster";
 import { Toaster as Sonner } from "@/components/ui/sonner";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
-import { BrowserRouter, Routes, Route, Navigate } from "react-router-dom";
+import { BrowserRouter, Routes, Route, Navigate, useLocation } from "react-router-dom";
 import { useEffect } from "react";
-import { useAuth } from "./context/AuthContext";
+import { useAuth } from "./features/payment-ocr/AuthContext";
 import Home from "./pages/Home";
 import NotFound from "./pages/404";
 import Index from "./pages/Index";
@@ -17,11 +17,11 @@ import AboutMe from "./pages/AboutMe";
 import TinyLLM from "./pages/TinyLLM";
 import HowItsMakeTinyLLM from "./pages/HowItsMakeTinyLLM";
 import CapstoneProject2 from "./pages/CapstoneProject2";
-import PaymentOCR from "./pages/PaymentOCR";
+import PaymentOCR from "./features/payment-ocr/PaymentOCR";
 import HowItsMakePaymentOCR from "./pages/HowItsMakePaymentOCR";
-import Login from "./pages/Login";
+import Login from "./features/payment-ocr/Login";
 import FloatingChat from "./components/FloatingChat";
-import { AuthProvider } from "./context/AuthContext";
+import { AuthProvider } from "./features/payment-ocr/AuthContext";
 
 const queryClient = new QueryClient();
 
@@ -49,8 +49,8 @@ const App = () => (
     <TooltipProvider>
       <Toaster />
       <Sonner />
-      <AuthProvider>
-        <BrowserRouter>
+      <BrowserRouter>
+        <AuthProvider>
           <ScrollToTop />
           <Routes>
             <Route path="/" element={<Home />} />
@@ -78,8 +78,8 @@ const App = () => (
             <Route path="*" element={<NotFound />} />
           </Routes>
           <FloatingChat />
-        </BrowserRouter>
-      </AuthProvider>
+        </AuthProvider>
+      </BrowserRouter>
     </TooltipProvider>
   </QueryClientProvider>
 );

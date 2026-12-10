@@ -1,6 +1,7 @@
 import React, { useState, useCallback, useRef, useEffect } from "react";
 import { motion } from "framer-motion";
 import { useNavigate } from "react-router-dom";
+import { useAuth } from "./AuthContext";
 import {
   ArrowLeft,
   CreditCard,
@@ -191,6 +192,7 @@ const jobStatusLabel = (s: JobStatus) => {
 
 const PaymentOCR: React.FC = () => {
   const navigate = useNavigate();
+  const { user, token } = useAuth();
   const [items, setItems] = useState<OcrItem[]>([]);
   const [isProcessing, setIsProcessing] = useState(false);
   const [showSensitive, setShowSensitive] = useState(false);
@@ -199,6 +201,7 @@ const PaymentOCR: React.FC = () => {
   const [wsConnected, setWsConnected] = useState(false);
   const [wsError, setWsError] = useState<string | null>(null);
   const [hydrated, setHydrated] = useState(false);
+  const [credits, setCredits] = useState<number | null>(null);
   const submittingRef = useRef(false);
   const abortRef = useRef<AbortController | null>(null);
   const wsRef = useRef<WebSocket | null>(null);
@@ -327,7 +330,9 @@ const PaymentOCR: React.FC = () => {
     
     const poll = async () => {
       try {
-        const res = await fetch(`${API_BASE}/jobs/${jobId}`);
+        const res = await fetch(`${API_BASE}/jobs/${jobId}`, {
+          headers: token ? { 'Authorization': `Bearer ${token}` } : {},
+        });
         if (res.ok) {
           const data: JobData = normalizeJob(await res.json());
           setJobData(data);
@@ -436,6 +441,7 @@ const PaymentOCR: React.FC = () => {
       const res = await fetch(`${API_BASE}/jobs`, {
         method: "POST",
         body: formData,
+        headers: token ? { 'Authorization': `Bearer ${token}` } : {},
       });
       
       if (!res.ok) {
@@ -586,13 +592,37 @@ const PaymentOCR: React.FC = () => {
     };
   }, [items, jobData, hydrated]);
 
+  // Fetch user credits when authenticated
+  useEffect(() => {
+    if (!token || !user) { setCredits(null); return; }
+    let cancelled = false;
+    const fetchCredits = async () => {
+      try {
+        const res = await fetch(`${API_BASE}/credits/me`, {
+          headers: { 'Authorization': `Bearer ${token}` },
+        });
+        if (res.ok) {
+          const data = await res.json();
+          if (!cancelled) setCredits(data.current_balance ?? 0);
+        }
+      } catch (e) {
+        console.error("[Credits] Fetch failed:", e);
+      }
+    };
+    fetchCredits();
+    return () => { cancelled = true; };
+  }, [token, user]);
+
   // Keep-alive: prevent Render free tier from sleeping during long jobs.
   // Render spins down after ~15 min of no inbound traffic; a single blocking
   // inference can stall WS/poll, so ping /health on a timer while a job is active.
   useEffect(() => {
     if (!isProcessing) return;
     const ping = () => {
-      fetch(`${API_BASE}/health`, { cache: "no-store" }).catch(() => {});
+      fetch(`${API_BASE}/health`, { 
+        cache: "no-store",
+        headers: token ? { 'Authorization': `Bearer ${token}` } : {},
+      }).catch(() => {});
     };
     const id = setInterval(ping, 4 * 60 * 1000);
     ping();
@@ -641,6 +671,25 @@ const PaymentOCR: React.FC = () => {
                 <span className="text-blue-400 font-medium"> /jobs </span> with real-time WebSocket progress.
               </p>
             </div>
+            {/* User info & credits */}
+            {user && (
+              <div className="flex items-center gap-4 ml-auto">
+                <div className="hidden sm:flex items-center gap-3 px-4 py-2 bg-slate-900/50 border border-slate-800 rounded-xl">
+                  <div className="flex items-center gap-2 text-slate-300">
+                    <span className="text-xs font-medium text-slate-400">Credits:</span>
+                    <span className="font-bold text-emerald-400 text-lg">
+                      {credits !== null ? credits : '—'}
+                    </span>
+                  </div>
+                </div>
+                <div className="flex items-center gap-2 px-3 py-2 bg-slate-900/50 border border-slate-800 rounded-xl">
+                  <span className="text-sm font-medium text-white">{user.full_name}</span>
+                  <span className="w-8 h-8 rounded-full bg-gradient-to-r from-blue-500 to-purple-600 flex items-center justify-center text-white font-semibold text-sm">
+                    {user.full_name.charAt(0).toUpperCase()}
+                  </span>
+                </div>
+              </div>
+            )}
           </div>
 
           <Tabs defaultValue="queue" onValueChange={(value) => setActiveTab(value)} className="w-full">
