@@ -46,6 +46,7 @@ const App = () => (
         <AuthProvider>
           <ScrollToTop />
           <Routes>
+            <Route path="/" element={<Navigate to="/homepage" replace />} />
             <Route path="/portfolio" element={<Home />} />
             <Route path="/picktime" element={<Index />} />
             <Route path="/login" element={<Login />} />
