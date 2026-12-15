@@ -1,31 +1,10 @@
 import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
 
-<>
-  <meta charSet="utf-8" />
-  <meta content="width=device-width, initial-scale=1.0" name="viewport" />
-  <title>Contact &amp; Systems Review</title>
-  <link href="https://fonts.googleapis.com" rel="preconnect" />
-  <link crossOrigin="" href="https://fonts.gstatic.com" rel="preconnect" />
-  <link
-    href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,100..1000;1,9..40,100..1000&family=JetBrains+Mono:ital,wght@0,100..800;1,100..800&display=swap"
-    rel="stylesheet"
-  />
-  <link
-    href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap"
-    rel="stylesheet"
-  />
-  <link
-    href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap"
-    rel="stylesheet"
-  />
-  <style
-    dangerouslySetInnerHTML={{
-      __html:
-        "\n    .soft-sm {\n      box-shadow: 0 1px 3px rgba(43, 48, 58, 0.05);\n    }\n    .soft-md {\n      box-shadow: 0 4px 12px rgba(43, 48, 58, 0.07);\n    }\n    .accent-gradient {\n      background: linear-gradient(135deg, hsl(320 70% 65%), hsl(280 60% 70%), hsl(260 50% 75%));\n    }\n  "
-    }}
-  />
-  <Header activePath="/contact" ctaHref="#review-form" ctaLabel="Discuss your project" />
+const Contact: React.FC = () => {
+  return (
+    <>
+      <Header activePath="/contact" ctaHref="#review-form" ctaLabel="Discuss your project" />
   {/* Main Content */}
   <main className="flex-1 w-full max-w-7xl mx-auto px-6 md:px-12 py-12 md:py-16">
     {/* Page Header */}
@@ -285,4 +264,8 @@ import { Footer } from "@/components/layout/Footer";
     </section>
   </main>
   <Footer />
-</>
+    </>
+  );
+};
+
+export default Contact;

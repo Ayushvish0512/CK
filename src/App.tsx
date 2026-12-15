@@ -20,6 +20,8 @@ import CapstoneProject2 from "./pages/CapstoneProject2";
 import PaymentOCR from "./features/payment-ocr/PaymentOCR";
 import AccountPage from "./pages/AccountPage";
 import CreditsPurchasePage from "./pages/CreditsPurchasePage";
+import Homepage from "./pages/homepage";
+import Contact from "./pages/contact";
 import HowItsMakePaymentOCR from "./pages/HowItsMakePaymentOCR";
 import Login from "./features/payment-ocr/Login";
 import FloatingChat from "./components/FloatingChat";
@@ -97,6 +99,8 @@ const App = () => (
               } 
             />
             <Route path="/how-its-make-payment-ocr" element={<HowItsMakePaymentOCR />} />
+            <Route path="/homepage" element={<Homepage />} />
+            <Route path="/contact" element={<Contact />} />
             {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
             <Route path="*" element={<NotFound />} />
           </Routes>

@@ -1,31 +1,10 @@
 import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
 
-<>
-  <meta charSet="utf-8" />
-  <meta content="width=device-width, initial-scale=1.0" name="viewport" />
-  <title>Business Systems &amp; Operations Agency</title>
-  <link href="https://fonts.googleapis.com" rel="preconnect" />
-  <link crossOrigin="" href="https://fonts.gstatic.com" rel="preconnect" />
-  <link
-    href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400..700;1,9..40,400..700&family=JetBrains+Mono:wght@400;500;600&display=swap"
-    rel="stylesheet"
-  />
-  <link
-    href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap"
-    rel="stylesheet"
-  />
-  <link
-    href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap"
-    rel="stylesheet"
-  />
-  <style
-    dangerouslySetInnerHTML={{
-      __html:
-        "\n    body {\n      font-family: 'DM Sans', sans-serif;\n    }\n    .material-symbols-outlined {\n      font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;\n    }\n    .accent-gradient {\n      background: linear-gradient(135deg, hsl(320 70% 65%), hsl(280 60% 70%), hsl(260 50% 75%));\n    }\n    .soft-sm {\n      box-shadow: 0 1px 3px rgba(43, 48, 58, 0.05);\n    }\n    .soft-md {\n      box-shadow: 0 4px 12px rgba(43, 48, 58, 0.07);\n    }\n    .soft-lg {\n      box-shadow: 0 12px 28px rgba(43, 48, 58, 0.09);\n    }\n  "
-    }}
-  />
-  <Header activePath="/" />
+const Homepage: React.FC = () => {
+  return (
+    <>
+      <Header activePath="/" />
   <main>
     {/* 1. HERO */}
     <section className="relative overflow-hidden bg-surface pt-16 pb-20 md:pt-24 md:pb-28">
@@ -1127,4 +1106,8 @@ import { Footer } from "@/components/layout/Footer";
     </section>
   </main>
   <Footer />
-</>
+    </>
+  );
+};
+
+export default Homepage;
