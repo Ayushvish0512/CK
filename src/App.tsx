@@ -4,7 +4,7 @@ import { TooltipProvider } from "@/components/ui/tooltip";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { BrowserRouter, Routes, Route, Navigate, useLocation } from "react-router-dom";
 import { useEffect } from "react";
-import { useAuth } from "./features/payment-ocr/AuthContext";
+import { useAuth, ProtectedRoute } from "./features/payment-ocr/AuthContext";
 import Home from "./pages/Home";
 import NotFound from "./pages/404";
 import Index from "./pages/Index";
@@ -36,22 +36,6 @@ function ScrollToTop() {
   }, [location.pathname]);
   return null;
 }
-
-// Protected route wrapper
-const ProtectedRoute = ({ children }: { children: React.ReactNode }) => {
-  const { user, loading } = useAuth();
-  console.log('[ProtectedRoute] loading:', loading, 'user:', user ? user.email : null);
-  if (loading) return (
-    <div className="min-h-screen bg-[#030712] flex items-center justify-center">
-      <div className="animate-spin rounded-full h-12 w-12 border-t-2 border-b-2 border-blue-500" />
-    </div>
-  );
-  if (!user) {
-    console.log('[ProtectedRoute] No user, redirecting to /login');
-    return <Navigate to="/login" replace />;
-  }
-  return <>{children}</>;
-};
 
 const App = () => (
   <QueryClientProvider client={queryClient}>

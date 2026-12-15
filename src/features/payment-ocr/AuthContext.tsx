@@ -1,4 +1,5 @@
 import React, { createContext, useContext, useState, useEffect, useCallback, ReactNode } from 'react';
+import { Navigate } from 'react-router-dom';
 
 interface User {
   userid: string;
@@ -17,6 +18,7 @@ interface AuthContextType {
   register: (email: string, password: string, full_name: string) => Promise<void>;
   logout: () => Promise<void>;
   refreshUser: () => Promise<void>;
+  ensureAuthLoaded: () => Promise<void>;
 }
 
 const AuthContext = createContext<AuthContextType | null>(null);
@@ -25,14 +27,10 @@ const API_BASE = '/api/payment-ocr';
 
 export const AuthProvider: React.FC<{ children: ReactNode }> = ({ children }) => {
   const [user, setUser] = useState<User | null>(null);
-  const [loading, setLoading] = useState(true);
-
-  // Load user on mount (cookie is sent automatically)
-  useEffect(() => {
-    refreshUser();
-  }, []);
+  const [loading, setLoading] = useState(false);
 
   const refreshUser = useCallback(async () => {
+    setLoading(true);
     try {
       const res = await fetch(`${API_BASE}/auth/me`, {
         credentials: 'include',
@@ -45,19 +43,22 @@ export const AuthProvider: React.FC<{ children: ReactNode }> = ({ children }) =>
       } else {
         const text = await res.text();
         console.log('[Auth] Auth failed:', res.status, text);
-        // Don't setUser(null) immediately - let the session persist
-        // Only clear if it's a real auth error, not a network issue
         if (res.status === 401) {
           setUser(null);
         }
       }
     } catch (err) {
       console.error('Auth refresh failed:', err);
-      // Don't clear user on network errors
     } finally {
       setLoading(false);
     }
   }, []);
+
+  const ensureAuthLoaded = useCallback(async () => {
+    if (!user && !loading) {
+      await refreshUser();
+    }
+  }, [user, loading, refreshUser]);
 
   const login = async (email: string, password: string) => {
     const res = await fetch(`${API_BASE}/auth/login`, {
@@ -81,7 +82,6 @@ export const AuthProvider: React.FC<{ children: ReactNode }> = ({ children }) =>
     const data = await res.json();
     if (!res.ok) throw new Error(data.detail || 'Registration failed');
     await refreshUser();
-    // Grant 5 welcome credits to new user
     try {
       await fetch('/api/grant-welcome-credits', {
         method: 'POST',
@@ -107,7 +107,7 @@ export const AuthProvider: React.FC<{ children: ReactNode }> = ({ children }) =>
   };
 
   return (
-    <AuthContext.Provider value={{ user, loading, login, register, logout, refreshUser }}>
+    <AuthContext.Provider value={{ user, loading, login, register, logout, refreshUser, ensureAuthLoaded }}>
       {children}
     </AuthContext.Provider>
   );
@@ -119,14 +119,21 @@ export const useAuth = () => {
   return ctx;
 };
 
-// HOC to protect routes
 export const ProtectedRoute: React.FC<{ children: ReactNode }> = ({ children }) => {
-  const { user, loading } = useAuth();
+  const { user, loading, ensureAuthLoaded } = useAuth();
+
+  useEffect(() => {
+    ensureAuthLoaded();
+  }, [ensureAuthLoaded]);
+
   if (loading) return (
     <div className="min-h-screen bg-[#030712] flex items-center justify-center">
       <div className="animate-spin rounded-full h-12 w-12 border-t-2 border-b-2 border-blue-500" />
     </div>
   );
-  if (!user) return null; // Will be handled by redirect in wrapper
+  if (!user) {
+    console.log('[ProtectedRoute] No user, redirecting to /login');
+    return <Navigate to="/login" replace />;
+  }
   return <>{children}</>;
 };
