@@ -281,6 +281,7 @@ const PaymentOCR: React.FC = () => {
         if (data.status === "completed" || data.status === "failed") {
           setIsProcessing(false);
           cleanup();
+          fetchCredits(); // Refresh credits after job completes
         }
       } catch (e) {
         console.error("[WS] Parse error:", e);
@@ -342,6 +343,7 @@ const PaymentOCR: React.FC = () => {
           if (data.status === "completed" || data.status === "failed") {
             setIsProcessing(false);
             cleanup();
+            fetchCredits(); // Refresh credits after job completes
           }
         } else if (res.status === 404) {
           // Backend jobs are in-memory: a Render restart loses them.
@@ -468,6 +470,8 @@ const PaymentOCR: React.FC = () => {
       // (Render proxy timeouts are common), polling still delivers
       // progress and the final results through the HTTP proxy.
       startPolling(data.job_id);
+      // Credits deducted at job start on backend; refresh immediately
+      fetchCredits();
       
     } catch (err) {
       console.error("[Job] Create failed:", err);
@@ -594,25 +598,25 @@ const PaymentOCR: React.FC = () => {
   }, [items, jobData, hydrated]);
 
   // Fetch user credits when authenticated
-  useEffect(() => {
+  const fetchCredits = useCallback(async () => {
     if (!user) { setCredits(null); return; }
-    let cancelled = false;
-    const fetchCredits = async () => {
-      try {
-        const res = await fetch(`${API_BASE}/credits/me`, {
-          credentials: 'include',
-        });
-        if (res.ok) {
-          const data = await res.json();
-          if (!cancelled) setCredits(data.current_balance ?? 0);
-        }
-      } catch (e) {
-        console.error("[Credits] Fetch failed:", e);
+    try {
+      const res = await fetch(`${API_BASE}/credits/me`, {
+        credentials: 'include',
+      });
+      if (res.ok) {
+        const data = await res.json();
+        setCredits(data.current_balance ?? 0);
       }
-    };
-    fetchCredits();
-    return () => { cancelled = true; };
+    } catch (e) {
+      console.error("[Credits] Fetch failed:", e);
+    }
   }, [user]);
+
+  // Fetch user credits when authenticated
+  useEffect(() => {
+    fetchCredits();
+  }, [fetchCredits]);
 
   // Keep-alive: prevent Render free tier from sleeping during long jobs.
   // Render spins down after ~15 min of no inbound traffic; a single blocking
@@ -675,12 +679,15 @@ const PaymentOCR: React.FC = () => {
             {/* User info & credits */}
             {user && (
               <div className="flex items-center gap-4 ml-auto">
-                <div className="hidden sm:flex items-center gap-3 px-4 py-2 bg-slate-900/50 border border-slate-800 rounded-xl">
+                <div className="flex items-center gap-3 px-4 py-2 bg-slate-900/50 border border-slate-800 rounded-xl cursor-pointer hover:border-blue-500/50 hover:bg-blue-500/10 transition-all"
+                     onClick={(e) => { e.preventDefault(); e.stopPropagation(); console.log('[PaymentOCR] Navigating to /credits'); navigate('/credits'); }}
+                     title="Click to purchase credits">
                   <div className="flex items-center gap-2 text-slate-300">
                     <span className="text-xs font-medium text-slate-400">Credits:</span>
                     <span className="font-bold text-emerald-400 text-lg">
                       {credits !== null ? credits : '—'}
                     </span>
+                    <CreditCard className="w-4 h-4 text-blue-400 opacity-50 hover:opacity-100 transition-opacity" />
                   </div>
                 </div>
                 <div className="flex items-center gap-2 px-3 py-2 bg-slate-900/50 border border-slate-800 rounded-xl">

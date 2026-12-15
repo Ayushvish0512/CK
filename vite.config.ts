@@ -9,7 +9,7 @@ export default defineConfig(({ mode }) => {
   // Frontend needs VITE_ prefix to access in browser.
   // Default to LOCAL backend for dev (cookie domain matches), Render for prod
   const isDev = mode === 'development';
-  const apiBase = env.OCR_API_URL || (isDev ? 'http://localhost:8000' : 'https://paymnet-image-ocr.onrender.com');
+  const apiBase = env.OCR_API_URL || (isDev ? 'http://localhost:8000' : 'https://paymnet-image-ocr.com');
   const wsBase = apiBase.replace(/^https?:/, 'wss:');
   return {
     define: {
@@ -38,7 +38,8 @@ export default defineConfig(({ mode }) => {
         '/api/payment-ocr': {
            target: apiBase,
            changeOrigin: true,
-           // Rewrite cookie domain from backend (e.g., onrender.com) to local dev domain
+           credentials: true,
+           // Rewrite cookie domain from backend to local dev domain
            cookieDomainRewrite: isDev ? '172.19.144.1' : undefined,
            rewrite: (path) => path.replace(/^\/api\/payment-ocr/, '')
         }

@@ -18,6 +18,8 @@ import TinyLLM from "./pages/TinyLLM";
 import HowItsMakeTinyLLM from "./pages/HowItsMakeTinyLLM";
 import CapstoneProject2 from "./pages/CapstoneProject2";
 import PaymentOCR from "./features/payment-ocr/PaymentOCR";
+import AccountPage from "./pages/AccountPage";
+import CreditsPurchasePage from "./pages/CreditsPurchasePage";
 import HowItsMakePaymentOCR from "./pages/HowItsMakePaymentOCR";
 import Login from "./features/payment-ocr/Login";
 import FloatingChat from "./components/FloatingChat";
@@ -36,12 +38,17 @@ function ScrollToTop() {
 // Protected route wrapper
 const ProtectedRoute = ({ children }: { children: React.ReactNode }) => {
   const { user, loading } = useAuth();
+  console.log('[ProtectedRoute] loading:', loading, 'user:', user ? user.email : null);
   if (loading) return (
     <div className="min-h-screen bg-[#030712] flex items-center justify-center">
       <div className="animate-spin rounded-full h-12 w-12 border-t-2 border-b-2 border-blue-500" />
     </div>
   );
-  return user ? <>{children}</> : <Navigate to="/login" replace />;
+  if (!user) {
+    console.log('[ProtectedRoute] No user, redirecting to /login');
+    return <Navigate to="/login" replace />;
+  }
+  return <>{children}</>;
 };
 
 const App = () => (
@@ -70,6 +77,22 @@ const App = () => (
               element={
                 <ProtectedRoute>
                   <PaymentOCR />
+                </ProtectedRoute>
+              } 
+            />
+            <Route 
+              path="/account" 
+              element={
+                <ProtectedRoute>
+                  <AccountPage />
+                </ProtectedRoute>
+              } 
+            />
+            <Route 
+              path="/credits" 
+              element={
+                <ProtectedRoute>
+                  <CreditsPurchasePage />
                 </ProtectedRoute>
               } 
             />

@@ -35,17 +35,25 @@ export const AuthProvider: React.FC<{ children: ReactNode }> = ({ children }) =>
   const refreshUser = useCallback(async () => {
     try {
       const res = await fetch(`${API_BASE}/auth/me`, {
-        credentials: 'include', // Include cookies
+        credentials: 'include',
       });
+      console.log('[Auth] refreshUser response:', res.status, res.ok);
       if (res.ok) {
         const userData = await res.json();
+        console.log('[Auth] User data:', userData);
         setUser(userData);
       } else {
-        setUser(null);
+        const text = await res.text();
+        console.log('[Auth] Auth failed:', res.status, text);
+        // Don't setUser(null) immediately - let the session persist
+        // Only clear if it's a real auth error, not a network issue
+        if (res.status === 401) {
+          setUser(null);
+        }
       }
     } catch (err) {
       console.error('Auth refresh failed:', err);
-      setUser(null);
+      // Don't clear user on network errors
     } finally {
       setLoading(false);
     }
@@ -73,6 +81,16 @@ export const AuthProvider: React.FC<{ children: ReactNode }> = ({ children }) =>
     const data = await res.json();
     if (!res.ok) throw new Error(data.detail || 'Registration failed');
     await refreshUser();
+    // Grant 5 welcome credits to new user
+    try {
+      await fetch('/api/grant-welcome-credits', {
+        method: 'POST',
+        credentials: 'include',
+        headers: { 'Authorization': `Bearer ${data.access_token || ''}` },
+      });
+    } catch (e) {
+      console.error('Welcome credits grant failed:', e);
+    }
   };
 
   const logout = async () => {

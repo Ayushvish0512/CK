@@ -9,6 +9,9 @@ export default async (request, context) => {
   const incoming = new URL(request.url);
   const seg = incoming.pathname.split("/")[2];
 
+  console.log('[Proxy] Request:', request.method, incoming.pathname);
+  console.log('[Proxy] Cookie header:', request.headers.get('cookie')?.substring(0, 100));
+
   if (seg === "download-resume") {
     return new Response(JSON.stringify({ detail: "Not found" }), {
       status: 404,
@@ -41,19 +44,33 @@ export default async (request, context) => {
       headers,
       body: hasBody ? request.body : undefined,
       duplex: "half",
+      credentials: "include", // Forward cookies
     });
   } catch (err) {
+    console.error('[Proxy] Backend unreachable:', err);
     return new Response(
       JSON.stringify({ detail: `Backend /api/${seg} unreachable`, error: String(err) }),
       { status: 502, headers: { "Content-Type": "application/json" } }
     );
   }
 
+  console.log('[Proxy] Backend response:', upstream.status);
+  console.log('[Proxy] Set-Cookie headers:', upstream.headers.getSetCookie());
+
   const buf = await upstream.arrayBuffer();
   const outHeaders = new Headers(upstream.headers);
   outHeaders.delete("content-encoding");
   outHeaders.delete("content-length");
   outHeaders.delete("transfer-encoding");
+  
+  // Forward set-cookie headers from backend
+  const setCookieHeaders = upstream.headers.getSetCookie();
+  if (setCookieHeaders.length > 0) {
+    outHeaders.delete("set-cookie");
+    for (const cookie of setCookieHeaders) {
+      outHeaders.append("set-cookie", cookie);
+    }
+  }
 
   return new Response(buf, {
     status: upstream.status,
