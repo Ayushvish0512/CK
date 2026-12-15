@@ -1,7 +1,7 @@
 import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
 import { useState } from "react";
-import { ArrowLeft, Send, Sparkles, Target, TrendingUp, BarChart2, Users, Award, Zap, Globe, Lock, RefreshCw, ChevronRight, CheckCircle2, Eye, Crown, Activity, Gauge, Link2, Hash, Layers, TrendingDown, ArrowUpRight, ArrowDownRight, Star, Film, Play, Calendar, Clock, PieChart, Code2, Download, Github, Linkedin, Mail, Shield, MessageSquare, Heart, BookOpen, ExternalLink } from "lucide-react";
+import { ArrowLeft, ArrowRight, Send, Sparkles, Target, TrendingUp, BarChart2, Users, Award, Zap, Globe, Lock, RefreshCw, ChevronRight, CheckCircle2, Eye, Crown, Activity, Gauge, Link2, Hash, Layers, TrendingDown, ArrowUpRight, ArrowDownRight, Star, Film, Play, Calendar, Clock, PieChart, Code2, Download, Github, Linkedin, Mail, Shield, MessageSquare, Heart, BookOpen, ExternalLink } from "lucide-react";
 import { motion } from "framer-motion";
 import { Link } from "react-router-dom";
 
@@ -15,15 +15,6 @@ const Homepage: React.FC = () => {
 
   return (
     <div className="min-h-screen bg-[#030712] text-slate-200 selection:bg-blue-500/30">
-      {/* Floating Back Button */}
-      <Link
-        to="/"
-        className="fixed top-6 left-6 z-[100] p-3 rounded-2xl bg-white/5 border border-white/10 backdrop-blur-xl text-slate-200 hover:text-white hover:bg-white/10 transition-all shadow-lg hover:shadow-xl"
-        aria-label="Go back"
-      >
-        <ArrowLeft className="w-5 h-5" />
-      </Link>
-
       <Header activePath="/" />
       <main>
         {/* 1. HERO */}
