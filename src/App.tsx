@@ -62,7 +62,7 @@ const App = () => (
         <AuthProvider>
           <ScrollToTop />
           <Routes>
-            <Route path="/" element={<Home />} />
+            <Route path="/portfolio" element={<Home />} />
             <Route path="/picktime" element={<Index />} />
             <Route path="/login" element={<Login />} />
             <Route path="/profile" element={<Profile />} />
@@ -101,6 +101,7 @@ const App = () => (
             <Route path="/how-its-make-payment-ocr" element={<HowItsMakePaymentOCR />} />
             <Route path="/homepage" element={<Homepage />} />
             <Route path="/contact" element={<Contact />} />
+            <Route path="/portfolio" element={<Home />} />
             {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
             <Route path="*" element={<NotFound />} />
           </Routes>

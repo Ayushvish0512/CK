@@ -2,7 +2,7 @@
 
 ## 1. Identity (non-negotiable positioning)
 
-You are building landing pages for a **Business Systems & Operations Agency**, NOT a freelancer who knows tools.
+You are building landing pages for a **Business Systems Agency**, NOT a freelancer who knows tools.
 
 **Core identity:** Someone who understands how a business works and can identify, build, and implement the systems that make it work better.
 

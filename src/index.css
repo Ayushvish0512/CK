@@ -7,35 +7,49 @@
 
 @layer base {
   :root {
-    --background: 0 0% 100%;
-    --foreground: 220 15% 20%;
+    --background: 240 100% 98%;
+    --foreground: 220 25% 13%;
 
     --card: 0 0% 100%;
-    --card-foreground: 220 15% 20%;
+    --card-foreground: 220 25% 13%;
 
     --popover: 0 0% 100%;
-    --popover-foreground: 220 15% 20%;
+    --popover-foreground: 220 25% 13%;
 
-    --primary: 217 91% 60%;
+    --primary: 204 100% 37%;
     --primary-foreground: 0 0% 100%;
 
-    --secondary: 220 14% 96%;
-    --secondary-foreground: 220 15% 40%;
+    --secondary: 230 100% 95%;
+    --secondary-foreground: 220 13% 30%;
 
-    --muted: 220 14% 96%;
-    --muted-foreground: 220 10% 55%;
+    --muted: 230 100% 93%;
+    --muted-foreground: 220 13% 30%;
 
-    --accent: 217 91% 60%;
+    --accent: 204 100% 37%;
     --accent-foreground: 0 0% 100%;
 
     --destructive: 0 84.2% 60.2%;
     --destructive-foreground: 210 40% 98%;
 
-    --border: 220 13% 91%;
-    --input: 220 13% 91%;
-    --ring: 217 91% 60%;
+    --border: 225 15% 83%;
+    --input: 225 15% 83%;
+    --ring: 204 100% 37%;
 
     --radius: 0.75rem;
+
+    /* HTML matching color tokens */
+    --surface: 240 100% 98%;
+    --on-surface: 220 25% 13%;
+    --surface-container-lowest: 0 0% 100%;
+    --surface-container-low: 230 100% 95%;
+    --surface-container: 230 100% 93%;
+    --surface-variant: 230 30% 90%;
+    --on-surface-variant: 220 13% 30%;
+    --outline-variant: 225 15% 83%;
+    --primary-fixed: 230 100% 92%;
+    --on-primary-fixed: 214 100% 13%;
+    --primary-container: 218 91% 64%;
+    --on-primary-container: 280 100% 99%;
 
     /* Custom time picker tokens */
     --clock-bg: 220 20% 94%;
@@ -56,9 +70,9 @@
     --date-active-glow: 340 80% 60%;
 
     /* Shadows */
-    --shadow-sm: 0 1px 2px 0 hsl(220 15% 20% / 0.05);
-    --shadow-md: 0 4px 6px -1px hsl(220 15% 20% / 0.08), 0 2px 4px -2px hsl(220 15% 20% / 0.06);
-    --shadow-lg: 0 10px 15px -3px hsl(220 15% 20% / 0.08), 0 4px 6px -4px hsl(220 15% 20% / 0.05);
+    --shadow-sm: 0 1px 3px rgba(43, 48, 58, 0.05);
+    --shadow-md: 0 4px 12px rgba(43, 48, 58, 0.07);
+    --shadow-lg: 0 12px 28px rgba(43, 48, 58, 0.09);
     --shadow-xl: 0 20px 25px -5px hsl(220 15% 20% / 0.1), 0 8px 10px -6px hsl(220 15% 20% / 0.08);
     --shadow-glass: 0 8px 32px 0 hsl(220 15% 20% / 0.15);
 
