@@ -986,10 +986,10 @@ const Homepage: React.FC = () => {
                   </svg>
                 </span>
                 <h3 className="text-xl font-bold text-white mb-2 group-hover:text-blue-400 transition-colors">
-                  Agency Homepage
+                  Builder Homepage
                 </h3>
                 <p className="text-sm text-slate-400">
-                  Business systems and operations agency landing page.
+                  Business systems and operations builder landing page.
                 </p>
                 <span className="mt-4 inline-flex items-center gap-1 text-blue-400 font-medium">
                   Open project

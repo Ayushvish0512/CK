@@ -15,10 +15,10 @@ export function Footer({ className }: FooterProps = {}) {
             href="#"
             className="text-title-lg font-title-lg font-bold text-on-surface"
           >
-            Business Systems Agency
+            Business Systems Builder
           </a>
           <p className="text-body-sm font-body-sm text-on-surface-variant">
-            © 2025 Business Systems Agency.
+            © 2025 Business Systems Builder.
           </p>
         </div>
         <nav className="flex flex-wrap items-center gap-6">

@@ -36,7 +36,7 @@ export function Header({
           className="text-title-lg font-title-lg font-bold text-on-surface tracking-tight flex items-center gap-2"
         >
           <span className="w-2.5 h-2.5 rounded-full bg-primary inline-block" />
-          <span>Business Systems Agency</span>
+          <span>Business Systems Builder</span>
         </Link>
 
         <nav className="hidden md:flex items-center gap-8">

@@ -1,0 +1,335 @@
+
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Contact &amp; Systems Review — [AGENCY NAME]</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,100..1000;1,9..40,100..1000&amp;family=JetBrains+Mono:ital,wght@0,100..800;1,100..800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "surface-tint": "#005ac2",
+            "outline-variant": "#c2c6d6",
+            "on-primary-fixed-variant": "#004395",
+            "surface": "#f9f9ff",
+            "primary": "#0058be",
+            "on-error": "#ffffff",
+            "secondary-fixed": "#e1e2e4",
+            "on-primary-container": "#fefcff",
+            "surface-variant": "#dee2f0",
+            "surface-container-low": "#f0f3ff",
+            "surface-dim": "#d6dae7",
+            "primary-fixed-dim": "#adc6ff",
+            "on-error-container": "#93000a",
+            "surface-container-highest": "#dee2f0",
+            "surface-container-lowest": "#ffffff",
+            "primary-fixed": "#d8e2ff",
+            "tertiary": "#924700",
+            "on-secondary-fixed": "#191c1e",
+            "secondary-fixed-dim": "#c5c6c8",
+            "inverse-on-surface": "#ecf0fe",
+            "error-container": "#ffdad6",
+            "on-tertiary-container": "#fffbff",
+            "on-secondary-fixed-variant": "#444749",
+            "error": "#ba1a1a",
+            "on-surface": "#171c25",
+            "surface-bright": "#f9f9ff",
+            "on-tertiary-fixed": "#311400",
+            "on-secondary": "#ffffff",
+            "secondary-container": "#dee0e2",
+            "inverse-surface": "#2b303b",
+            "inverse-primary": "#adc6ff",
+            "on-tertiary-fixed-variant": "#723600",
+            "outline": "#727785",
+            "primary-container": "#2170e4",
+            "tertiary-fixed": "#ffdcc6",
+            "tertiary-container": "#b75b00",
+            "on-background": "#171c25",
+            "surface-container-high": "#e4e8f5",
+            "background": "#f9f9ff",
+            "on-primary": "#ffffff",
+            "on-primary-fixed": "#001a42",
+            "secondary": "#5c5f60",
+            "on-secondary-container": "#606365",
+            "on-surface-variant": "#424754",
+            "surface-container": "#eaeefb",
+            "on-tertiary": "#ffffff",
+            "tertiary-fixed-dim": "#ffb786"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.25rem",
+            "lg": "0.5rem",
+            "xl": "0.75rem",
+            "full": "9999px"
+          },
+          "spacing": {
+            "margin-desktop": "3rem",
+            "space-xl": "2.5rem",
+            "gutter": "1.5rem",
+            "space-xs": "0.25rem",
+            "margin": "1.5rem",
+            "space-sm": "0.5rem",
+            "space-lg": "1.5rem",
+            "space-md": "1rem"
+          },
+          "fontFamily": {
+            "headline-lg-mobile": ["DM Sans"],
+            "headline-md": ["DM Sans"],
+            "body-sm": ["DM Sans"],
+            "body-md": ["DM Sans"],
+            "title-lg": ["DM Sans"],
+            "body-lg": ["DM Sans"],
+            "headline-md-mobile": ["DM Sans"],
+            "label-sm": ["JetBrains Mono"],
+            "headline-sm": ["DM Sans"],
+            "headline-lg": ["DM Sans"],
+            "label-lg": ["JetBrains Mono"],
+            "label-md": ["JetBrains Mono"]
+          },
+          "fontSize": {
+            "headline-lg-mobile": ["32px", { "lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+            "headline-md": ["36px", { "lineHeight": "44px", "letterSpacing": "-0.015em", "fontWeight": "600" }],
+            "body-sm": ["14px", { "lineHeight": "20px", "fontWeight": "400" }],
+            "body-md": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+            "title-lg": ["20px", { "lineHeight": "28px", "fontWeight": "600" }],
+            "body-lg": ["18px", { "lineHeight": "28px", "fontWeight": "400" }],
+            "headline-md-mobile": ["26px", { "lineHeight": "34px", "letterSpacing": "-0.015em", "fontWeight": "600" }],
+            "label-sm": ["11px", { "lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "500" }],
+            "headline-sm": ["24px", { "lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+            "headline-lg": ["48px", { "lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+            "label-lg": ["14px", { "lineHeight": "20px", "letterSpacing": "0.02em", "fontWeight": "500" }],
+            "label-md": ["12px", { "lineHeight": "16px", "letterSpacing": "0.04em", "fontWeight": "500" }]
+          }
+        }
+      }
+    }
+  </script>
+<style>
+    .soft-sm {
+      box-shadow: 0 1px 3px rgba(43, 48, 58, 0.05);
+    }
+    .soft-md {
+      box-shadow: 0 4px 12px rgba(43, 48, 58, 0.07);
+    }
+    .accent-gradient {
+      background: linear-gradient(135deg, hsl(320 70% 65%), hsl(280 60% 70%), hsl(260 50% 75%));
+    }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body-md antialiased min-h-screen flex flex-col">
+<!-- TopNavBar -->
+<header class="sticky top-0 z-50 w-full bg-surface-container-lowest dark:bg-inverse-surface shadow-sm dark:shadow-none">
+<div class="w-full flex justify-between items-center max-w-7xl mx-auto px-6 md:px-12 py-4">
+<a class="text-title-lg font-title-lg font-bold tracking-tight text-on-surface dark:text-inverse-on-surface" href="#">
+        [AGENCY NAME]
+      </a>
+<nav aria-label="Primary Navigation" class="hidden md:flex items-center gap-8">
+<a class="text-body-md font-body-md text-on-surface-variant dark:text-surface-variant hover:text-primary dark:hover:text-inverse-primary transition-colors duration-200" href="#services">Services</a>
+<a class="text-body-md font-body-md text-on-surface-variant dark:text-surface-variant hover:text-primary dark:hover:text-inverse-primary transition-colors duration-200" href="#solutions">Solutions</a>
+<a class="text-body-md font-body-md text-on-surface-variant dark:text-surface-variant hover:text-primary dark:hover:text-inverse-primary transition-colors duration-200" href="#about">About</a>
+<a class="text-body-md font-body-md text-primary dark:text-inverse-primary font-semibold border-b-2 border-primary dark:border-inverse-primary pb-1 transition-colors duration-200" href="#contact">Contact</a>
+</nav>
+<div class="flex items-center gap-4">
+<a class="hidden sm:inline-flex items-center justify-center bg-primary text-on-primary font-body-md text-body-sm font-medium px-4 py-2.5 rounded-lg soft-sm hover:bg-primary-container active:scale-[0.98] transition-all duration-200" href="#review-form">
+          Discuss your project
+        </a>
+<button aria-label="Toggle navigation menu" class="md:hidden p-2 rounded-lg text-on-surface-variant hover:bg-surface-container-low transition-colors" id="mobile-menu-btn" type="button">
+<span class="material-symbols-outlined">menu</span>
+</button>
+</div>
+</div>
+<!-- Mobile Navigation Drawer -->
+<div class="hidden md:hidden bg-surface-container-lowest px-6 pb-6 pt-2 space-y-3 shadow-sm" id="mobile-menu">
+<a class="block py-2 text-body-md font-body-md text-on-surface-variant hover:text-primary transition-colors" href="#services">Services</a>
+<a class="block py-2 text-body-md font-body-md text-on-surface-variant hover:text-primary transition-colors" href="#solutions">Solutions</a>
+<a class="block py-2 text-body-md font-body-md text-on-surface-variant hover:text-primary transition-colors" href="#about">About</a>
+<a class="block py-2 text-body-md font-body-md text-primary font-semibold" href="#contact">Contact</a>
+<a class="mt-2 w-full inline-flex items-center justify-center bg-primary text-on-primary font-body-md text-body-sm font-medium px-4 py-2.5 rounded-lg" href="#review-form">
+        Discuss your project
+      </a>
+</div>
+</header>
+<!-- Main Content -->
+<main class="flex-1 w-full max-w-7xl mx-auto px-6 md:px-12 py-12 md:py-16">
+<!-- Page Header -->
+<section class="max-w-3xl mb-12 md:mb-16">
+<div class="inline-flex items-center gap-2 mb-4">
+<span class="w-2 h-2 rounded-full accent-gradient"></span>
+<span class="font-label-md text-label-md text-on-surface-variant tracking-wider">SYSTEMS REVIEW</span>
+</div>
+<h1 class="font-headline-lg-mobile text-headline-lg-mobile md:font-headline-lg md:text-headline-lg text-on-surface mb-5">
+        Have a business problem slowing you down?
+      </h1>
+<p class="font-body-lg text-body-lg text-on-surface-variant max-w-2xl">
+        Tell us what's eating your time. We'll review your current operations and map out the right system to fix it — no software pitch, just operational clarity.
+      </p>
+</section>
+<!-- Two-Column Main Section -->
+<section class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start" id="review-form">
+<!-- Left Column: Enquiry Form Card -->
+<div class="lg:col-span-7 bg-surface-container-lowest border border-outline-variant rounded-xl p-6 md:p-8 soft-sm">
+<form class="space-y-6" id="systems-review-form">
+<div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+<div>
+<label class="block font-label-md text-label-md text-on-surface mb-2" for="name">Name</label>
+<input class="w-full bg-surface-container-lowest border border-outline-variant rounded-lg px-4 py-3 font-body-md text-body-md text-on-surface placeholder:text-outline focus:outline-none focus:ring-2 focus:ring-primary focus:border-primary transition-colors" id="name" name="name" placeholder="Alex Morgan" required="" type="text"/>
+</div>
+<div>
+<label class="block font-label-md text-label-md text-on-surface mb-2" for="business-name">Business Name</label>
+<input class="w-full bg-surface-container-lowest border border-outline-variant rounded-lg px-4 py-3 font-body-md text-body-md text-on-surface placeholder:text-outline focus:outline-none focus:ring-2 focus:ring-primary focus:border-primary transition-colors" id="business-name" name="business_name" placeholder="Northstar Logistics" required="" type="text"/>
+</div>
+</div>
+<div>
+<label class="block font-label-md text-label-md text-on-surface mb-2" for="email">Email</label>
+<input class="w-full bg-surface-container-lowest border border-outline-variant rounded-lg px-4 py-3 font-body-md text-body-md text-on-surface placeholder:text-outline focus:outline-none focus:ring-2 focus:ring-primary focus:border-primary transition-colors" id="email" name="email" placeholder="alex@northstar.io" required="" type="email"/>
+</div>
+<div>
+<label class="block font-label-md text-label-md text-on-surface mb-2" for="main-problem">Main problem</label>
+<textarea class="w-full bg-surface-container-lowest border border-outline-variant rounded-lg px-4 py-3 font-body-md text-body-md text-on-surface placeholder:text-outline focus:outline-none focus:ring-2 focus:ring-primary focus:border-primary transition-colors resize-y" id="main-problem" name="main_problem" placeholder="Describe the operational bottleneck, manual work, or visibility gap you want to solve" required="" rows="4"></textarea>
+</div>
+<div>
+<label class="block font-label-md text-label-md text-on-surface mb-2" for="budget-timeline">Budget / Timeline <span class="text-outline font-normal">(optional)</span></label>
+<select class="w-full bg-surface-container-lowest border border-outline-variant rounded-lg px-4 py-3 font-body-md text-body-md text-on-surface focus:outline-none focus:ring-2 focus:ring-primary focus:border-primary transition-colors" id="budget-timeline" name="budget_timeline">
+<option value="">Select a range or timeline</option>
+<option value="immediate-sprint">Immediate / 2–4 weeks</option>
+<option value="quarter-project">This quarter / $5k – $15k</option>
+<option value="ongoing-ops">Ongoing systems management</option>
+<option value="exploring">Just exploring options</option>
+</select>
+</div>
+<div class="pt-2">
+<button class="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-primary text-on-primary font-body-md text-body-md font-medium px-6 py-3.5 rounded-lg soft-sm hover:bg-primary-container active:scale-[0.98] transition-all duration-200" type="submit">
+<span>Request a systems review</span>
+<span class="material-symbols-outlined text-[18px]">arrow_forward</span>
+</button>
+</div>
+</form>
+<!-- Form Success State -->
+<div class="hidden py-8 text-center space-y-4" id="form-success">
+<div class="w-12 h-12 rounded-full bg-surface-container-low text-primary flex items-center justify-center mx-auto">
+<span class="material-symbols-outlined text-[24px]">check_circle</span>
+</div>
+<h3 class="font-headline-sm text-headline-sm text-on-surface">Systems review requested</h3>
+<p class="font-body-md text-body-md text-on-surface-variant max-w-md mx-auto">
+            We've received your operational brief. Our team will review your notes and follow up within one business day to schedule your call.
+          </p>
+</div>
+</div>
+<!-- Right Column: What happens next & Engagement Models -->
+<div class="lg:col-span-5 space-y-6">
+<!-- What happens on the call -->
+<div class="bg-surface-container-lowest border border-outline-variant rounded-xl p-6 md:p-8 soft-sm">
+<h2 class="font-title-lg text-title-lg text-on-surface mb-6">What happens on the call</h2>
+<ol class="space-y-6">
+<li class="flex items-start gap-4">
+<span class="font-label-sm text-label-sm text-primary bg-surface-container-low border border-outline-variant rounded-full px-2.5 py-1 shrink-0 mt-0.5">01</span>
+<div>
+<h3 class="font-body-md text-body-md font-semibold text-on-surface">Understand your business problem</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-1">We map out where manual work, disconnected tools, or reporting delays are costing you time.</p>
+</div>
+</li>
+<li class="flex items-start gap-4">
+<span class="font-label-sm text-label-sm text-primary bg-surface-container-low border border-outline-variant rounded-full px-2.5 py-1 shrink-0 mt-0.5">02</span>
+<div>
+<h3 class="font-body-md text-body-md font-semibold text-on-surface">Identify the right system to build</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-1">We determine the simplest, most reliable architecture to eliminate the bottleneck.</p>
+</div>
+</li>
+<li class="flex items-start gap-4">
+<span class="font-label-sm text-label-sm text-primary bg-surface-container-low border border-outline-variant rounded-full px-2.5 py-1 shrink-0 mt-0.5">03</span>
+<div>
+<h3 class="font-body-md text-body-md font-semibold text-on-surface">Clear scope &amp; implementation plan</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-1">You leave with a concrete roadmap, timeline, and transparent engagement options.</p>
+</div>
+</li>
+</ol>
+</div>
+<!-- Engagement Models Summary Card -->
+<div class="bg-surface-container-low border border-outline-variant rounded-xl p-6 md:p-8">
+<div class="flex items-center justify-between mb-5">
+<h2 class="font-title-lg text-title-lg text-on-surface">Engagement Models</h2>
+<span class="font-label-sm text-label-sm text-on-surface-variant bg-surface-container-lowest border border-outline-variant rounded-full px-3 py-1">FLEXIBLE</span>
+</div>
+<div class="divide-y divide-outline-variant">
+<div class="py-3.5 first:pt-0 flex items-center justify-between gap-4">
+<div>
+<p class="font-body-md text-body-md font-medium text-on-surface">One-time implementation</p>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Scoped system architecture &amp; build</p>
+</div>
+<span class="font-label-sm text-label-sm text-primary bg-surface-container-lowest border border-outline-variant rounded-full px-3 py-1 shrink-0">Build</span>
+</div>
+<div class="py-3.5 flex items-center justify-between gap-4">
+<div>
+<p class="font-body-md text-body-md font-medium text-on-surface">Monthly management</p>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Monitoring, maintenance &amp; reliability</p>
+</div>
+<span class="font-label-sm text-label-sm text-on-surface-variant bg-surface-container-lowest border border-outline-variant rounded-full px-3 py-1 shrink-0">Keep running</span>
+</div>
+<div class="py-3.5 last:pb-0 flex items-center justify-between gap-4">
+<div>
+<p class="font-body-md text-body-md font-medium text-on-surface">Advisory engagement</p>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Ongoing operational strategy &amp; iteration</p>
+</div>
+<span class="font-label-sm text-label-sm text-on-surface-variant bg-surface-container-lowest border border-outline-variant rounded-full px-3 py-1 shrink-0">Continuously improve</span>
+</div>
+</div>
+</div>
+<!-- Trust Note -->
+<div class="flex items-start gap-3 px-2">
+<span class="material-symbols-outlined text-primary text-[20px] shrink-0 mt-0.5">verified_user</span>
+<p class="font-body-sm text-body-sm text-on-surface-variant">
+            Every engagement starts with a business problem, not a tool.
+          </p>
+</div>
+</div>
+</section>
+</main>
+<!-- Footer -->
+<footer class="w-full bg-surface-container-low dark:bg-inverse-surface border-t border-outline-variant dark:border-outline mt-auto">
+<div class="w-full max-w-7xl mx-auto px-6 md:px-12 py-12 flex flex-col md:flex-row justify-between items-start md:items-center gap-8">
+<div class="space-y-2">
+<a class="text-title-lg font-title-lg font-bold text-on-surface dark:text-inverse-on-surface" href="#">
+          [AGENCY NAME]
+        </a>
+<p class="font-body-sm text-body-sm text-on-surface-variant dark:text-surface-variant">
+          © 2025 [AGENCY NAME]. Business Systems &amp; Operations Agency.
+        </p>
+</div>
+<nav aria-label="Footer Navigation" class="flex flex-wrap items-center gap-6">
+<a class="font-label-sm text-label-sm text-on-surface-variant dark:text-surface-variant hover:text-primary dark:hover:text-inverse-primary transition-colors duration-200" href="#services">Services</a>
+<a class="font-label-sm text-label-sm text-on-surface-variant dark:text-surface-variant hover:text-primary dark:hover:text-inverse-primary transition-colors duration-200" href="#solutions">Solutions</a>
+<a class="font-label-sm text-label-sm text-on-surface-variant dark:text-surface-variant hover:text-primary dark:hover:text-inverse-primary transition-colors duration-200" href="#about">About</a>
+<a class="font-label-sm text-label-sm text-primary dark:text-inverse-primary font-semibold transition-colors duration-200" href="#contact">Contact</a>
+<a class="font-label-sm text-label-sm text-on-surface-variant dark:text-surface-variant hover:text-primary dark:hover:text-inverse-primary transition-colors duration-200" href="#review-form">Discuss your project</a>
+</nav>
+</div>
+</footer>
+<script>
+    const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+    const mobileMenu = document.getElementById('mobile-menu');
+    if (mobileMenuBtn && mobileMenu) {
+      mobileMenuBtn.addEventListener('click', () => {
+        mobileMenu.classList.toggle('hidden');
+      });
+    }
+
+    const form = document.getElementById('systems-review-form');
+    const successState = document.getElementById('form-success');
+    if (form && successState) {
+      form.addEventListener('submit', (e) => {
+        e.preventDefault();
+        form.classList.add('hidden');
+        successState.classList.remove('hidden');
+      });
+    }
+  </script>
+</body></html>

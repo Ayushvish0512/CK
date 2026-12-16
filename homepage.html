@@ -1,0 +1,802 @@
+<!DOCTYPE html>
+
+<html class="scroll-smooth" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>[AGENCY NAME] — Business Systems &amp; Operations Agency</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400..700;1,9..40,400..700&amp;family=JetBrains+Mono:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "surface-tint": "#005ac2",
+            "outline-variant": "#c2c6d6",
+            "on-primary-fixed-variant": "#004395",
+            "surface": "#f9f9ff",
+            "primary": "#0058be",
+            "on-error": "#ffffff",
+            "secondary-fixed": "#e1e2e4",
+            "on-primary-container": "#fefcff",
+            "surface-variant": "#dee2f0",
+            "surface-container-low": "#f0f3ff",
+            "surface-dim": "#d6dae7",
+            "primary-fixed-dim": "#adc6ff",
+            "on-error-container": "#93000a",
+            "surface-container-highest": "#dee2f0",
+            "surface-container-lowest": "#ffffff",
+            "primary-fixed": "#d8e2ff",
+            "tertiary": "#924700",
+            "on-secondary-fixed": "#191c1e",
+            "secondary-fixed-dim": "#c5c6c8",
+            "inverse-on-surface": "#ecf0fe",
+            "error-container": "#ffdad6",
+            "on-tertiary-container": "#fffbff",
+            "on-secondary-fixed-variant": "#444749",
+            "error": "#ba1a1a",
+            "on-surface": "#171c25",
+            "surface-bright": "#f9f9ff",
+            "on-tertiary-fixed": "#311400",
+            "on-secondary": "#ffffff",
+            "secondary-container": "#dee0e2",
+            "inverse-surface": "#2b303b",
+            "inverse-primary": "#adc6ff",
+            "on-tertiary-fixed-variant": "#723600",
+            "outline": "#727785",
+            "primary-container": "#2170e4",
+            "tertiary-fixed": "#ffdcc6",
+            "tertiary-container": "#b75b00",
+            "on-background": "#171c25",
+            "surface-container-high": "#e4e8f5",
+            "background": "#f9f9ff",
+            "on-primary": "#ffffff",
+            "on-primary-fixed": "#001a42",
+            "secondary": "#5c5f60",
+            "on-secondary-container": "#606365",
+            "on-surface-variant": "#424754",
+            "surface-container": "#eaeefb",
+            "on-tertiary": "#ffffff",
+            "tertiary-fixed-dim": "#ffb786"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.25rem",
+            "lg": "0.5rem",
+            "xl": "0.75rem",
+            "full": "9999px"
+          },
+          "spacing": {
+            "margin-desktop": "3rem",
+            "space-xl": "2.5rem",
+            "gutter": "1.5rem",
+            "space-xs": "0.25rem",
+            "margin": "1.5rem",
+            "space-sm": "0.5rem",
+            "space-lg": "1.5rem",
+            "space-md": "1rem"
+          },
+          "fontFamily": {
+            "headline-lg-mobile": ["DM Sans"],
+            "headline-md": ["DM Sans"],
+            "body-sm": ["DM Sans"],
+            "body-md": ["DM Sans"],
+            "title-lg": ["DM Sans"],
+            "body-lg": ["DM Sans"],
+            "headline-md-mobile": ["DM Sans"],
+            "label-sm": ["JetBrains Mono"],
+            "headline-sm": ["DM Sans"],
+            "headline-lg": ["DM Sans"],
+            "label-lg": ["JetBrains Mono"],
+            "label-md": ["JetBrains Mono"]
+          },
+          "fontSize": {
+            "headline-lg-mobile": ["32px", { "lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+            "headline-md": ["36px", { "lineHeight": "44px", "letterSpacing": "-0.015em", "fontWeight": "600" }],
+            "body-sm": ["14px", { "lineHeight": "20px", "fontWeight": "400" }],
+            "body-md": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+            "title-lg": ["20px", { "lineHeight": "28px", "fontWeight": "600" }],
+            "body-lg": ["18px", { "lineHeight": "28px", "fontWeight": "400" }],
+            "headline-md-mobile": ["26px", { "lineHeight": "34px", "letterSpacing": "-0.015em", "fontWeight": "600" }],
+            "label-sm": ["11px", { "lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "500" }],
+            "headline-sm": ["24px", { "lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+            "headline-lg": ["48px", { "lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+            "label-lg": ["14px", { "lineHeight": "20px", "letterSpacing": "0.02em", "fontWeight": "500" }],
+            "label-md": ["12px", { "lineHeight": "16px", "letterSpacing": "0.04em", "fontWeight": "500" }]
+          }
+        }
+      }
+    }
+  </script>
+<style>
+    body {
+      font-family: 'DM Sans', sans-serif;
+    }
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+    }
+    .accent-gradient {
+      background: linear-gradient(135deg, hsl(320 70% 65%), hsl(280 60% 70%), hsl(260 50% 75%));
+    }
+    .soft-sm {
+      box-shadow: 0 1px 3px rgba(43, 48, 58, 0.05);
+    }
+    .soft-md {
+      box-shadow: 0 4px 12px rgba(43, 48, 58, 0.07);
+    }
+    .soft-lg {
+      box-shadow: 0 12px 28px rgba(43, 48, 58, 0.09);
+    }
+  </style>
+</head>
+<body class="bg-surface text-on-surface antialiased selection:bg-primary-fixed selection:text-on-primary-fixed">
+<!-- TopNavBar -->
+<header class="sticky top-0 z-50 w-full bg-surface-container-lowest shadow-sm">
+<div class="w-full flex justify-between items-center max-w-7xl mx-auto px-6 md:px-12 py-4">
+<a class="text-title-lg font-title-lg font-bold text-on-surface tracking-tight flex items-center gap-2" href="#">
+<span class="w-2.5 h-2.5 rounded-full bg-primary inline-block"></span>
+<span>[AGENCY NAME]</span>
+</a>
+<!-- Desktop Navigation -->
+<nav class="hidden md:flex items-center gap-8">
+<a class="text-body-md font-body-md text-on-surface-variant hover:text-primary transition-colors duration-200" href="#services">Services</a>
+<a class="text-body-md font-body-md text-on-surface-variant hover:text-primary transition-colors duration-200" href="#solutions">Solutions</a>
+<a class="text-body-md font-body-md text-on-surface-variant hover:text-primary transition-colors duration-200" href="#about">About</a>
+<a class="text-body-md font-body-md text-on-surface-variant hover:text-primary transition-colors duration-200" href="#contact">Contact</a>
+</nav>
+<div class="flex items-center gap-3">
+<a class="hidden sm:inline-flex items-center justify-center px-4 py-2 rounded-lg bg-primary text-on-primary text-label-lg font-label-lg hover:bg-primary-container transition-all duration-200 active:scale-[0.98] soft-sm" href="#contact">
+          Discuss your project
+        </a>
+<button aria-label="Toggle navigation" class="md:hidden p-2 rounded-lg text-on-surface-variant hover:bg-surface-container-low transition-colors" id="mobile-menu-btn" type="button">
+<span class="material-symbols-outlined">menu</span>
+</button>
+</div>
+</div>
+<!-- Mobile Navigation Drawer -->
+<div class="hidden md:hidden bg-surface-container-lowest px-6 pb-6 pt-2 space-y-3 border-t border-outline-variant" id="mobile-menu">
+<a class="block py-2 text-body-md font-body-md text-on-surface-variant hover:text-primary" href="#services">Services</a>
+<a class="block py-2 text-body-md font-body-md text-on-surface-variant hover:text-primary" href="#solutions">Solutions</a>
+<a class="block py-2 text-body-md font-body-md text-on-surface-variant hover:text-primary" href="#about">About</a>
+<a class="block py-2 text-body-md font-body-md text-on-surface-variant hover:text-primary" href="#contact">Contact</a>
+<a class="block w-full text-center px-4 py-2.5 rounded-lg bg-primary text-on-primary text-label-lg font-label-lg" href="#contact">
+        Discuss your project
+      </a>
+</div>
+</header>
+<main>
+<!-- 1. HERO -->
+<section class="relative overflow-hidden bg-surface pt-16 pb-20 md:pt-24 md:pb-28">
+<div class="max-w-7xl mx-auto px-6 md:px-12">
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+<div class="lg:col-span-7 space-y-6">
+<div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-surface-container-low border border-outline-variant">
+<span class="w-2 h-2 rounded-full accent-gradient"></span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">From manual reconciliation to automated MIS in weeks.</span>
+</div>
+<h1 class="font-headline-lg-mobile text-headline-lg-mobile md:font-headline-lg md:text-headline-lg text-on-surface">
+              Business systems that run themselves — so your business runs better.
+            </h1>
+<p class="font-body-lg text-body-lg text-on-surface-variant max-w-2xl">
+              We identify the operational problems eating your time, then build and implement the systems that solve them — daily reconciliation, measurement, CRM, websites, infrastructure, and SOPs.
+            </p>
+<div class="flex flex-col sm:flex-row gap-4 pt-2">
+<a class="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-lg bg-primary text-on-primary font-label-lg text-label-lg hover:bg-primary-container transition-all duration-200 active:scale-[0.98] soft-sm" href="#contact">
+<span>Book a systems review</span>
+<span class="material-symbols-outlined text-[18px]">arrow_forward</span>
+</a>
+<a class="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-lg bg-surface-container-lowest text-on-surface border border-outline-variant font-label-lg text-label-lg hover:bg-surface-container-low transition-all duration-200 active:scale-[0.98]" href="#solutions">
+<span>View solutions</span>
+</a>
+</div>
+</div>
+<!-- Operational Architecture Bento Preview -->
+<div class="lg:col-span-5">
+<div class="bg-surface-container-lowest border border-outline-variant rounded-xl p-6 soft-md space-y-5">
+<div class="flex items-center justify-between border-b border-outline-variant pb-4">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-primary text-[20px]">hub</span>
+<span class="font-label-md text-label-md text-on-surface">OPERATIONAL_STATUS // LIVE</span>
+</div>
+<span class="px-2.5 py-0.5 rounded-full bg-primary-fixed text-on-primary-fixed font-label-sm text-label-sm">AUTOMATED</span>
+</div>
+<div class="grid grid-cols-2 gap-4">
+<div class="p-4 rounded-lg bg-surface-container-low border border-outline-variant">
+<span class="font-label-sm text-label-sm text-on-surface-variant block">RECONCILIATION</span>
+<span class="font-headline-sm text-headline-sm text-on-surface mt-1 block">99.8%</span>
+<span class="font-label-sm text-label-sm text-primary mt-1 block">0 manual hours</span>
+</div>
+<div class="p-4 rounded-lg bg-surface-container-low border border-outline-variant">
+<span class="font-label-sm text-label-sm text-on-surface-variant block">ATTRIBUTION</span>
+<span class="font-headline-sm text-headline-sm text-on-surface mt-1 block">Real-time</span>
+<span class="font-label-sm text-label-sm text-primary mt-1 block">Campaign-to-ROI</span>
+</div>
+</div>
+<div class="space-y-3 pt-1">
+<div class="flex items-center justify-between text-body-sm font-body-sm py-2 px-3 rounded-lg bg-surface border border-outline-variant">
+<span class="text-on-surface-variant flex items-center gap-2">
+<span class="material-symbols-outlined text-[18px] text-primary">check_circle</span>
+                    Daily Sales vs Bank Sync
+                  </span>
+<span class="font-label-sm text-label-sm text-on-surface">06:00 AM</span>
+</div>
+<div class="flex items-center justify-between text-body-sm font-body-sm py-2 px-3 rounded-lg bg-surface border border-outline-variant">
+<span class="text-on-surface-variant flex items-center gap-2">
+<span class="material-symbols-outlined text-[18px] text-primary">check_circle</span>
+                    CRM Lead Auto-Assignment
+                  </span>
+<span class="font-label-sm text-label-sm text-on-surface">&lt; 30 sec</span>
+</div>
+<div class="flex items-center justify-between text-body-sm font-body-sm py-2 px-3 rounded-lg bg-surface border border-outline-variant">
+<span class="text-on-surface-variant flex items-center gap-2">
+<span class="material-symbols-outlined text-[18px] text-primary">check_circle</span>
+                    Private Stack Backup
+                  </span>
+<span class="font-label-sm text-label-sm text-on-surface">Verified</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- 2. THE PROBLEM (Why now) -->
+<section class="py-20 bg-surface-container-low border-y border-outline-variant">
+<div class="max-w-7xl mx-auto px-6 md:px-12">
+<div class="max-w-2xl mb-12">
+<span class="font-label-md text-label-md text-primary block mb-2">01 // THE PROBLEM (WHY NOW)</span>
+<h2 class="font-headline-md-mobile text-headline-md-mobile md:font-headline-md md:text-headline-md text-on-surface">
+            Operational friction compounds quietly until it stalls growth.
+          </h2>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+<div class="bg-surface-container-lowest border border-outline-variant rounded-xl p-6 soft-sm flex flex-col justify-between gap-4">
+<div class="flex items-center justify-between">
+<span class="font-label-sm text-label-sm text-on-surface-variant">01 / RECONCILIATION</span>
+<span class="material-symbols-outlined text-primary">receipt_long</span>
+</div>
+<p class="font-body-lg text-body-lg text-on-surface">
+              You spend hours every day reconciling sales, payments, and bank data by hand.
+            </p>
+</div>
+<div class="bg-surface-container-lowest border border-outline-variant rounded-xl p-6 soft-sm flex flex-col justify-between gap-4">
+<div class="flex items-center justify-between">
+<span class="font-label-sm text-label-sm text-on-surface-variant">02 / ATTRIBUTION</span>
+<span class="material-symbols-outlined text-primary">campaign</span>
+</div>
+<p class="font-body-lg text-body-lg text-on-surface">
+              You spend money on ads but don't know which campaign brings actual customers.
+            </p>
+</div>
+<div class="bg-surface-container-lowest border border-outline-variant rounded-xl p-6 soft-sm flex flex-col justify-between gap-4">
+<div class="flex items-center justify-between">
+<span class="font-label-sm text-label-sm text-on-surface-variant">03 / VISIBILITY</span>
+<span class="material-symbols-outlined text-primary">analytics</span>
+</div>
+<p class="font-body-lg text-body-lg text-on-surface">
+              You have no consolidated view of profitability, team performance, or operations.
+            </p>
+</div>
+<div class="bg-surface-container-lowest border border-outline-variant rounded-xl p-6 soft-sm flex flex-col justify-between gap-4">
+<div class="flex items-center justify-between">
+<span class="font-label-sm text-label-sm text-on-surface-variant">04 / DOCUMENTATION</span>
+<span class="material-symbols-outlined text-primary">content_copy</span>
+</div>
+<p class="font-body-lg text-body-lg text-on-surface">
+              Your team repeats the same manual work because nothing is documented.
+            </p>
+</div>
+<div class="bg-surface-container-lowest border border-outline-variant rounded-xl p-6 soft-sm flex flex-col justify-between gap-4 md:col-span-2 lg:col-span-2">
+<div class="flex items-center justify-between">
+<span class="font-label-sm text-label-sm text-on-surface-variant">05 / OWNERSHIP</span>
+<span class="material-symbols-outlined text-primary">lock</span>
+</div>
+<p class="font-body-lg text-body-lg text-on-surface">
+              You rely on SaaS tools you don't own and can't customize.
+            </p>
+</div>
+</div>
+</div>
+</section>
+<!-- 3. WHAT WE SOLVE FOR YOUR BUSINESS (8 capabilities) -->
+<section class="py-20 bg-surface" id="services">
+<div class="max-w-7xl mx-auto px-6 md:px-12">
+<div class="max-w-3xl mb-14">
+<span class="font-label-md text-label-md text-primary block mb-2">02 // WHAT WE SOLVE FOR YOUR BUSINESS</span>
+<h2 class="font-headline-md-mobile text-headline-md-mobile md:font-headline-md md:text-headline-md text-on-surface">
+            Eight core operational capabilities engineered for measurable outcomes.
+          </h2>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+<!-- Capability 1 -->
+<div class="bg-surface-container-lowest border border-outline-variant rounded-xl p-6 soft-sm flex flex-col justify-between space-y-5">
+<div>
+<div class="flex items-center justify-between mb-3">
+<span class="font-label-sm text-label-sm text-primary">CAPABILITY 01</span>
+<span class="material-symbols-outlined text-on-surface-variant">autorenew</span>
+</div>
+<h3 class="font-title-lg text-title-lg text-on-surface mb-1">Business Process Automation</h3>
+<p class="font-body-md text-body-md text-on-surface-variant mb-4">Repetitive daily operations run automatically.</p>
+<ul class="space-y-1.5 text-body-sm font-body-sm text-on-surface-variant list-disc list-inside">
+<li>Daily sales/payment reconciliation</li>
+<li>Monthly closing &amp; invoice chasing</li>
+<li>Expense approvals &amp; task follow-ups</li>
+</ul>
+</div>
+<div class="pt-4 border-t border-outline-variant">
+<span class="font-label-sm text-label-sm text-on-surface-variant block mb-1">Solutions we can build for you</span>
+<p class="font-body-sm text-body-sm text-on-surface font-medium">Daily Reconciliation Engine — sales vs collection mismatch detector with exception reports.</p>
+</div>
+</div>
+<!-- Capability 2 -->
+<div class="bg-surface-container-lowest border border-outline-variant rounded-xl p-6 soft-sm flex flex-col justify-between space-y-5">
+<div>
+<div class="flex items-center justify-between mb-3">
+<span class="font-label-sm text-label-sm text-primary">CAPABILITY 02</span>
+<span class="material-symbols-outlined text-on-surface-variant">monitoring</span>
+</div>
+<h3 class="font-title-lg text-title-lg text-on-surface mb-1">Business Intelligence &amp; Analytics</h3>
+<p class="font-body-md text-body-md text-on-surface-variant mb-4">Decisions from data, not spreadsheets.</p>
+<ul class="space-y-1.5 text-body-sm font-body-sm text-on-surface-variant list-disc list-inside">
+<li>No CEO dashboard or consolidated view</li>
+<li>Hidden margins &amp; weak sales visibility</li>
+<li>No customer retention view</li>
+</ul>
+</div>
+<div class="pt-4 border-t border-outline-variant">
+<span class="font-label-sm text-label-sm text-on-surface-variant block mb-1">Solutions we can build for you</span>
+<p class="font-body-sm text-body-sm text-on-surface font-medium">CEO Command Center — consolidated business health dashboard.</p>
+</div>
+</div>
+<!-- Capability 3 -->
+<div class="bg-surface-container-lowest border border-outline-variant rounded-xl p-6 soft-sm flex flex-col justify-between space-y-5">
+<div>
+<div class="flex items-center justify-between mb-3">
+<span class="font-label-sm text-label-sm text-primary">CAPABILITY 03</span>
+<span class="material-symbols-outlined text-on-surface-variant">ads_click</span>
+</div>
+<h3 class="font-title-lg text-title-lg text-on-surface mb-1">Digital Measurement &amp; Marketing Intelligence</h3>
+<p class="font-body-md text-body-md text-on-surface-variant mb-4">Know what marketing actually returns.</p>
+<ul class="space-y-1.5 text-body-sm font-body-sm text-on-surface-variant list-disc list-inside">
+<li>Unknown campaign ROI &amp; lead source mystery</li>
+<li>No UTM governance</li>
+<li>Broken event tracking</li>
+</ul>
+</div>
+<div class="pt-4 border-t border-outline-variant">
+<span class="font-label-sm text-label-sm text-on-surface-variant block mb-1">Solutions we can build for you</span>
+<p class="font-body-sm text-body-sm text-on-surface font-medium">Marketing Attribution System — campaign-to-revenue reporting.</p>
+</div>
+</div>
+<!-- Capability 4 -->
+<div class="bg-surface-container-lowest border border-outline-variant rounded-xl p-6 soft-sm flex flex-col justify-between space-y-5">
+<div>
+<div class="flex items-center justify-between mb-3">
+<span class="font-label-sm text-label-sm text-primary">CAPABILITY 04</span>
+<span class="material-symbols-outlined text-on-surface-variant">language</span>
+</div>
+<h3 class="font-title-lg text-title-lg text-on-surface mb-1">Websites &amp; Digital Infrastructure</h3>
+<p class="font-body-md text-body-md text-on-surface-variant mb-4">On-demand digital foundation.</p>
+<ul class="space-y-1.5 text-body-sm font-body-sm text-on-surface-variant list-disc list-inside">
+<li>No website or slow legacy site</li>
+<li>No lead capture or CRM connection</li>
+<li>Expensive SaaS website lock-in</li>
+</ul>
+</div>
+<div class="pt-4 border-t border-outline-variant">
+<span class="font-label-sm text-label-sm text-on-surface-variant block mb-1">Solutions we can build for you</span>
+<p class="font-body-sm text-body-sm text-on-surface font-medium">Website in 48–72 hours (simple landing/lead-gen), custom business sites, CRM-connected sites.</p>
+</div>
+</div>
+<!-- Capability 5 -->
+<div class="bg-surface-container-lowest border border-outline-variant rounded-xl p-6 soft-sm flex flex-col justify-between space-y-5">
+<div>
+<div class="flex items-center justify-between mb-3">
+<span class="font-label-sm text-label-sm text-primary">CAPABILITY 05</span>
+<span class="material-symbols-outlined text-on-surface-variant">group_add</span>
+</div>
+<h3 class="font-title-lg text-title-lg text-on-surface mb-1">CRM &amp; Lead Management</h3>
+<p class="font-body-md text-body-md text-on-surface-variant mb-4">Never lose an enquiry.</p>
+<ul class="space-y-1.5 text-body-sm font-body-sm text-on-surface-variant list-disc list-inside">
+<li>Leads fall through cracks</li>
+<li>No structured follow-up system</li>
+<li>No pipeline visibility</li>
+</ul>
+</div>
+<div class="pt-4 border-t border-outline-variant">
+<span class="font-label-sm text-label-sm text-on-surface-variant block mb-1">Solutions we can build for you</span>
+<p class="font-body-sm text-body-sm text-on-surface font-medium">Smart Sales Pipeline — lead capture, auto-assignment, follow-up reminders, conversion reporting.</p>
+</div>
+</div>
+<!-- Capability 6 -->
+<div class="bg-surface-container-lowest border border-outline-variant rounded-xl p-6 soft-sm flex flex-col justify-between space-y-5">
+<div>
+<div class="flex items-center justify-between mb-3">
+<span class="font-label-sm text-label-sm text-primary">CAPABILITY 06</span>
+<span class="material-symbols-outlined text-on-surface-variant">dns</span>
+</div>
+<h3 class="font-title-lg text-title-lg text-on-surface mb-1">Private Infrastructure &amp; Technology</h3>
+<p class="font-body-md text-body-md text-on-surface-variant mb-4">Technology the client owns.</p>
+<ul class="space-y-1.5 text-body-sm font-body-sm text-on-surface-variant list-disc list-inside">
+<li>Locked into SaaS with no data control</li>
+<li>No dedicated internal tools</li>
+<li>Costly monthly per-seat subscriptions</li>
+</ul>
+</div>
+<div class="pt-4 border-t border-outline-variant">
+<span class="font-label-sm text-label-sm text-on-surface-variant block mb-1">Solutions we can build for you</span>
+<p class="font-body-sm text-body-sm text-on-surface font-medium">Private Business Stack — self-hosted CRM, internal dashboard, private VPS on client machine, backups, remote access.</p>
+</div>
+</div>
+<!-- Capability 7 -->
+<div class="bg-surface-container-lowest border border-outline-variant rounded-xl p-6 soft-sm flex flex-col justify-between space-y-5">
+<div>
+<div class="flex items-center justify-between mb-3">
+<span class="font-label-sm text-label-sm text-primary">CAPABILITY 07</span>
+<span class="material-symbols-outlined text-on-surface-variant">public</span>
+</div>
+<h3 class="font-title-lg text-title-lg text-on-surface mb-1">Digital Presence &amp; Social Media</h3>
+<p class="font-body-md text-body-md text-on-surface-variant mb-4">Consistent visibility without the noise.</p>
+<ul class="space-y-1.5 text-body-sm font-body-sm text-on-surface-variant list-disc list-inside">
+<li>No structured content plan</li>
+<li>Inactive social profiles</li>
+<li>Missing local Google presence</li>
+</ul>
+</div>
+<div class="pt-4 border-t border-outline-variant">
+<span class="font-label-sm text-label-sm text-on-surface-variant block mb-1">Solutions we can build for you</span>
+<p class="font-body-sm text-body-sm text-on-surface font-medium">Monthly Digital Presence Plan — content calendar, posting, reporting.</p>
+</div>
+</div>
+<!-- Capability 8 -->
+<div class="bg-surface-container-lowest border border-outline-variant rounded-xl p-6 soft-sm flex flex-col justify-between space-y-5">
+<div>
+<div class="flex items-center justify-between mb-3">
+<span class="font-label-sm text-label-sm text-primary">CAPABILITY 08</span>
+<span class="material-symbols-outlined text-on-surface-variant">fact_check</span>
+</div>
+<h3 class="font-title-lg text-title-lg text-on-surface mb-1">Business Excellence &amp; Operational Advisory</h3>
+<p class="font-body-md text-body-md text-on-surface-variant mb-4">How the business operates, not just the software.</p>
+<ul class="space-y-1.5 text-body-sm font-body-sm text-on-surface-variant list-disc list-inside">
+<li>Undocumented work &amp; no SOPs</li>
+<li>Unclear team KPIs</li>
+<li>Recurring operational bottlenecks</li>
+</ul>
+</div>
+<div class="pt-4 border-t border-outline-variant">
+<span class="font-label-sm text-label-sm text-on-surface-variant block mb-1">Solutions we can build for you</span>
+<p class="font-body-sm text-body-sm text-on-surface font-medium">Process Transformation — SOP library, BRD/FRD documents, KPI framework, automation roadmap.</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- 4. PRODUCTIZED SOLUTIONS -->
+<section class="py-20 bg-surface-container-low border-y border-outline-variant" id="solutions">
+<div class="max-w-7xl mx-auto px-6 md:px-12">
+<div class="max-w-3xl mb-14">
+<span class="font-label-md text-label-md text-primary block mb-2">03 // PRODUCTIZED SOLUTIONS</span>
+<h2 class="font-headline-md-mobile text-headline-md-mobile md:font-headline-md md:text-headline-md text-on-surface">
+            Solutions we can build for you
+          </h2>
+<p class="font-body-lg text-body-lg text-on-surface-variant mt-3">
+            Ready-to-deploy operational packages tailored to your exact workflow.
+          </p>
+</div>
+<div class="space-y-6">
+<!-- Solution 1 -->
+<div class="bg-surface-container-lowest border border-outline-variant rounded-xl p-6 md:p-8 soft-sm">
+<div class="flex flex-wrap items-center justify-between gap-4 mb-6">
+<h3 class="font-headline-sm text-headline-sm text-on-surface">Business Operations Control Center</h3>
+<span class="px-3 py-1 rounded-full bg-surface-container-low border border-outline-variant font-label-sm text-label-sm text-on-surface-variant">
+                IDEAL FOR: SMEs, distributors, agencies
+              </span>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+<div class="p-4 rounded-lg bg-surface border border-outline-variant">
+<span class="font-label-sm text-label-sm text-on-surface-variant block mb-2">01 / PROBLEM</span>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Fragmented spreadsheets for daily sales, expenses, and manual approvals.</p>
+</div>
+<div class="p-4 rounded-lg bg-surface border border-outline-variant">
+<span class="font-label-sm text-label-sm text-primary block mb-2">02 / SOLUTION</span>
+<p class="font-body-sm text-body-sm text-on-surface">Centralized view of daily ops: sales, expenses, reconciliation, approvals, KPIs, alerts.</p>
+</div>
+<div class="p-4 rounded-lg bg-primary-fixed border border-outline-variant">
+<span class="font-label-sm text-label-sm text-on-primary-fixed block mb-2">03 / OUTCOME</span>
+<p class="font-body-sm text-body-sm text-on-primary-fixed font-medium">Real-time operational clarity and exception-based management.</p>
+</div>
+</div>
+</div>
+<!-- Solution 2 -->
+<div class="bg-surface-container-lowest border border-outline-variant rounded-xl p-6 md:p-8 soft-sm">
+<div class="flex flex-wrap items-center justify-between gap-4 mb-6">
+<h3 class="font-headline-sm text-headline-sm text-on-surface">Marketing Intelligence System</h3>
+<span class="px-3 py-1 rounded-full bg-surface-container-low border border-outline-variant font-label-sm text-label-sm text-on-surface-variant">
+                IDEAL FOR: D2C brands, service businesses
+              </span>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+<div class="p-4 rounded-lg bg-surface border border-outline-variant">
+<span class="font-label-sm text-label-sm text-on-surface-variant block mb-2">01 / PROBLEM</span>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Ad spend without clear attribution or broken conversion tracking.</p>
+</div>
+<div class="p-4 rounded-lg bg-surface border border-outline-variant">
+<span class="font-label-sm text-label-sm text-primary block mb-2">02 / SOLUTION</span>
+<p class="font-body-sm text-body-sm text-on-surface">GA4/GTM setup, UTM governance, pixel/conversion tracking, lead-to-revenue attribution.</p>
+</div>
+<div class="p-4 rounded-lg bg-primary-fixed border border-outline-variant">
+<span class="font-label-sm text-label-sm text-on-primary-fixed block mb-2">03 / OUTCOME</span>
+<p class="font-body-sm text-body-sm text-on-primary-fixed font-medium">Verified ROI per campaign and confident budget allocation.</p>
+</div>
+</div>
+</div>
+<!-- Solution 3 -->
+<div class="bg-surface-container-lowest border border-outline-variant rounded-xl p-6 md:p-8 soft-sm">
+<div class="flex flex-wrap items-center justify-between gap-4 mb-6">
+<h3 class="font-headline-sm text-headline-sm text-on-surface">Smart CRM &amp; Sales Pipeline</h3>
+<span class="px-3 py-1 rounded-full bg-surface-container-low border border-outline-variant font-label-sm text-label-sm text-on-surface-variant">
+                IDEAL FOR: Real estate, education, healthcare admin, services
+              </span>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+<div class="p-4 rounded-lg bg-surface border border-outline-variant">
+<span class="font-label-sm text-label-sm text-on-surface-variant block mb-2">01 / PROBLEM</span>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Missed enquiries, inconsistent follow-ups, and zero pipeline visibility.</p>
+</div>
+<div class="p-4 rounded-lg bg-surface border border-outline-variant">
+<span class="font-label-sm text-label-sm text-primary block mb-2">02 / SOLUTION</span>
+<p class="font-body-sm text-body-sm text-on-surface">Automated lead capture, routing, follow-up reminders, and conversion reporting.</p>
+</div>
+<div class="p-4 rounded-lg bg-primary-fixed border border-outline-variant">
+<span class="font-label-sm text-label-sm text-on-primary-fixed block mb-2">03 / OUTCOME</span>
+<p class="font-body-sm text-body-sm text-on-primary-fixed font-medium">Higher lead-to-close velocity with zero dropped enquiries.</p>
+</div>
+</div>
+</div>
+<!-- Solution 4 -->
+<div class="bg-surface-container-lowest border border-outline-variant rounded-xl p-6 md:p-8 soft-sm">
+<div class="flex flex-wrap items-center justify-between gap-4 mb-6">
+<h3 class="font-headline-sm text-headline-sm text-on-surface">Private Business Technology Stack</h3>
+<span class="px-3 py-1 rounded-full bg-surface-container-low border border-outline-variant font-label-sm text-label-sm text-on-surface-variant">
+                IDEAL FOR: Small businesses, agencies, startups
+              </span>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+<div class="p-4 rounded-lg bg-surface border border-outline-variant">
+<span class="font-label-sm text-label-sm text-on-surface-variant block mb-2">01 / PROBLEM</span>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Rising SaaS seat costs and lack of ownership over core business data.</p>
+</div>
+<div class="p-4 rounded-lg bg-surface border border-outline-variant">
+<span class="font-label-sm text-label-sm text-primary block mb-2">02 / SOLUTION</span>
+<p class="font-body-sm text-body-sm text-on-surface">Client-owned hosting, self-hosted tools, internal apps, and automated backups.</p>
+</div>
+<div class="p-4 rounded-lg bg-primary-fixed border border-outline-variant">
+<span class="font-label-sm text-label-sm text-on-primary-fixed block mb-2">03 / OUTCOME</span>
+<p class="font-body-sm text-body-sm text-on-primary-fixed font-medium">Full data sovereignty and predictable, low infrastructure overhead.</p>
+</div>
+</div>
+</div>
+<!-- Solution 5 -->
+<div class="bg-surface-container-lowest border border-outline-variant rounded-xl p-6 md:p-8 soft-sm">
+<div class="flex flex-wrap items-center justify-between gap-4 mb-6">
+<h3 class="font-headline-sm text-headline-sm text-on-surface">Business Process Transformation</h3>
+<span class="px-3 py-1 rounded-full bg-surface-container-low border border-outline-variant font-label-sm text-label-sm text-on-surface-variant">
+                IDEAL FOR: Growing companies with operational complexity
+              </span>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+<div class="p-4 rounded-lg bg-surface border border-outline-variant">
+<span class="font-label-sm text-label-sm text-on-surface-variant block mb-2">01 / PROBLEM</span>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Tribal knowledge, undocumented workflows, and unclear accountability.</p>
+</div>
+<div class="p-4 rounded-lg bg-surface border border-outline-variant">
+<span class="font-label-sm text-label-sm text-primary block mb-2">02 / SOLUTION</span>
+<p class="font-body-sm text-body-sm text-on-surface">SOP library, BRD/FRD documentation, workflow digitization, and KPI frameworks.</p>
+</div>
+<div class="p-4 rounded-lg bg-primary-fixed border border-outline-variant">
+<span class="font-label-sm text-label-sm text-on-primary-fixed block mb-2">03 / OUTCOME</span>
+<p class="font-body-sm text-body-sm text-on-primary-fixed font-medium">Repeatable, scalable operations that run independently of any single person.</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- 5. HOW WE WORK (4 steps) -->
+<section class="py-20 bg-surface">
+<div class="max-w-7xl mx-auto px-6 md:px-12">
+<div class="max-w-2xl mb-14">
+<span class="font-label-md text-label-md text-primary block mb-2">04 // HOW WE WORK</span>
+<h2 class="font-headline-md-mobile text-headline-md-mobile md:font-headline-md md:text-headline-md text-on-surface">
+            A systematic 4-step engagement model.
+          </h2>
+</div>
+<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+<div class="bg-surface-container-lowest border border-outline-variant rounded-xl p-6 soft-sm">
+<span class="font-label-lg text-label-lg text-primary block mb-4">01</span>
+<h3 class="font-title-lg text-title-lg text-on-surface mb-2">Understand your business problem</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Discovery call to map bottlenecks, manual work, and operational goals.</p>
+</div>
+<div class="bg-surface-container-lowest border border-outline-variant rounded-xl p-6 soft-sm">
+<span class="font-label-lg text-label-lg text-primary block mb-4">02</span>
+<h3 class="font-title-lg text-title-lg text-on-surface mb-2">Identify the right system to build</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Define architecture, data flows, and clear ROI before writing code.</p>
+</div>
+<div class="bg-surface-container-lowest border border-outline-variant rounded-xl p-6 soft-sm">
+<span class="font-label-lg text-label-lg text-primary block mb-4">03</span>
+<h3 class="font-title-lg text-title-lg text-on-surface mb-2">Build, integrate, implement</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Deploy into your live operations with team training and SOP documentation.</p>
+</div>
+<div class="bg-surface-container-lowest border border-outline-variant rounded-xl p-6 soft-sm">
+<span class="font-label-lg text-label-lg text-primary block mb-4">04</span>
+<h3 class="font-title-lg text-title-lg text-on-surface mb-2">Monitor, optimize, support</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Ongoing reliability and iteration — monthly or on demand.</p>
+</div>
+</div>
+</div>
+</section>
+<!-- 6. MONTHLY RELATIONSHIPS -->
+<section class="py-20 bg-surface-container-low border-y border-outline-variant">
+<div class="max-w-7xl mx-auto px-6 md:px-12">
+<div class="max-w-3xl mb-12">
+<span class="font-label-md text-label-md text-primary block mb-2">05 // MONTHLY RELATIONSHIPS</span>
+<h2 class="font-headline-md-mobile text-headline-md-mobile md:font-headline-md md:text-headline-md text-on-surface">
+            Built to last, supported continuously.
+          </h2>
+</div>
+<!-- 3 Engagement Tiers -->
+<div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-12">
+<div class="bg-surface-container-lowest border border-outline-variant rounded-xl p-6 soft-sm">
+<span class="font-label-sm text-label-sm text-primary block mb-2">PHASE 01</span>
+<h3 class="font-title-lg text-title-lg text-on-surface mb-2">One-time implementation</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant">We architect, build, and launch your core operational system.</p>
+</div>
+<div class="bg-surface-container-lowest border border-outline-variant rounded-xl p-6 soft-sm">
+<span class="font-label-sm text-label-sm text-primary block mb-2">PHASE 02</span>
+<h3 class="font-title-lg text-title-lg text-on-surface mb-2">Monthly management</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant">We keep your systems running, reconciled, backed up, and accurate.</p>
+</div>
+<div class="bg-surface-container-lowest border border-outline-variant rounded-xl p-6 soft-sm">
+<span class="font-label-sm text-label-sm text-primary block mb-2">PHASE 03</span>
+<h3 class="font-title-lg text-title-lg text-on-surface mb-2">Advisory engagement</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant">We continuously improve workflows, KPIs, and automation coverage.</p>
+</div>
+</div>
+<!-- 8 Ongoing Management Areas -->
+<div class="bg-surface-container-lowest border border-outline-variant rounded-xl p-6 md:p-8 soft-sm">
+<span class="font-label-md text-label-md text-on-surface-variant block mb-6">8 ONGOING MANAGEMENT AREAS</span>
+<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+<div class="flex items-center gap-3 p-3 rounded-lg bg-surface border border-outline-variant">
+<span class="material-symbols-outlined text-primary text-[20px]">table_chart</span>
+<span class="font-body-sm text-body-sm text-on-surface font-medium">Business MIS Management</span>
+</div>
+<div class="flex items-center gap-3 p-3 rounded-lg bg-surface border border-outline-variant">
+<span class="material-symbols-outlined text-primary text-[20px]">account_balance</span>
+<span class="font-body-sm text-body-sm text-on-surface font-medium">Reconciliation Support</span>
+</div>
+<div class="flex items-center gap-3 p-3 rounded-lg bg-surface border border-outline-variant">
+<span class="material-symbols-outlined text-primary text-[20px]">bar_chart</span>
+<span class="font-body-sm text-body-sm text-on-surface font-medium">Analytics Management</span>
+</div>
+<div class="flex items-center gap-3 p-3 rounded-lg bg-surface border border-outline-variant">
+<span class="material-symbols-outlined text-primary text-[20px]">contacts</span>
+<span class="font-body-sm text-body-sm text-on-surface font-medium">CRM Management</span>
+</div>
+<div class="flex items-center gap-3 p-3 rounded-lg bg-surface border border-outline-variant">
+<span class="material-symbols-outlined text-primary text-[20px]">web</span>
+<span class="font-body-sm text-body-sm text-on-surface font-medium">Website Maintenance</span>
+</div>
+<div class="flex items-center gap-3 p-3 rounded-lg bg-surface border border-outline-variant">
+<span class="material-symbols-outlined text-primary text-[20px]">settings_suggest</span>
+<span class="font-body-sm text-body-sm text-on-surface font-medium">Automation Support</span>
+</div>
+<div class="flex items-center gap-3 p-3 rounded-lg bg-surface border border-outline-variant">
+<span class="material-symbols-outlined text-primary text-[20px]">speed</span>
+<span class="font-body-sm text-body-sm text-on-surface font-medium">Business Performance Review</span>
+</div>
+<div class="flex items-center gap-3 p-3 rounded-lg bg-surface border border-outline-variant">
+<span class="material-symbols-outlined text-primary text-[20px]">share</span>
+<span class="font-body-sm text-body-sm text-on-surface font-medium">Digital Presence Management</span>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- 7. ABOUT / WHO WE ARE -->
+<section class="py-20 bg-surface" id="about">
+<div class="max-w-4xl mx-auto px-6 md:px-12 text-center">
+<span class="font-label-md text-label-md text-primary block mb-3">06 // ABOUT / WHO WE ARE</span>
+<blockquote class="font-headline-md-mobile text-headline-md-mobile md:font-headline-md md:text-headline-md text-on-surface">
+          “We don't sell software. We build systems that make businesses work better. Every engagement starts with a business problem, not a tool.”
+        </blockquote>
+</div>
+</section>
+<!-- 8. CONTACT / CTA -->
+<section class="py-20 bg-surface-container-low border-t border-outline-variant" id="contact">
+<div class="max-w-3xl mx-auto px-6 md:px-12">
+<div class="bg-surface-container-lowest border border-outline-variant rounded-xl p-6 md:p-10 soft-md">
+<div class="mb-8">
+<span class="font-label-md text-label-md text-primary block mb-2">07 // START A CONVERSATION</span>
+<h2 class="font-headline-md-mobile text-headline-md-mobile md:font-headline-md md:text-headline-md text-on-surface">
+              Have a business problem slowing you down?
+            </h2>
+</div>
+<form class="space-y-5" id="systems-review-form">
+<div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+<div>
+<label class="block font-label-md text-label-md text-on-surface mb-1.5" for="name">Name</label>
+<input class="w-full rounded-lg border border-outline-variant bg-surface-container-lowest px-4 py-2.5 text-body-md font-body-md text-on-surface placeholder:text-outline focus:border-primary focus:ring-2 focus:ring-primary-fixed focus:outline-none" id="name" name="name" placeholder="Jane Doe" required="" type="text"/>
+</div>
+<div>
+<label class="block font-label-md text-label-md text-on-surface mb-1.5" for="business">Business</label>
+<input class="w-full rounded-lg border border-outline-variant bg-surface-container-lowest px-4 py-2.5 text-body-md font-body-md text-on-surface placeholder:text-outline focus:border-primary focus:ring-2 focus:ring-primary-fixed focus:outline-none" id="business" name="business" placeholder="Acme Operations Ltd." required="" type="text"/>
+</div>
+</div>
+<div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+<div>
+<label class="block font-label-md text-label-md text-on-surface mb-1.5" for="email">Email</label>
+<input class="w-full rounded-lg border border-outline-variant bg-surface-container-lowest px-4 py-2.5 text-body-md font-body-md text-on-surface placeholder:text-outline focus:border-primary focus:ring-2 focus:ring-primary-fixed focus:outline-none" id="email" name="email" placeholder="jane@acme.com" required="" type="email"/>
+</div>
+<div>
+<label class="block font-label-md text-label-md text-on-surface mb-1.5" for="budget">Budget / Timeline (optional)</label>
+<input class="w-full rounded-lg border border-outline-variant bg-surface-container-lowest px-4 py-2.5 text-body-md font-body-md text-on-surface placeholder:text-outline focus:border-primary focus:ring-2 focus:ring-primary-fixed focus:outline-none" id="budget" name="budget" placeholder="e.g. Q2 launch" type="text"/>
+</div>
+</div>
+<div>
+<label class="block font-label-md text-label-md text-on-surface mb-1.5" for="problem">Main problem</label>
+<textarea class="w-full rounded-lg border border-outline-variant bg-surface-container-lowest px-4 py-2.5 text-body-md font-body-md text-on-surface placeholder:text-outline focus:border-primary focus:ring-2 focus:ring-primary-fixed focus:outline-none" id="problem" name="problem" placeholder="Describe the manual process, reporting gap, or operational bottleneck..." required="" rows="4"></textarea>
+</div>
+<button class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-lg bg-primary text-on-primary font-label-lg text-label-lg hover:bg-primary-container transition-all duration-200 active:scale-[0.98] soft-sm" type="submit">
+<span>Request a systems review</span>
+<span class="material-symbols-outlined text-[18px]">send</span>
+</button>
+<div class="hidden p-4 rounded-lg bg-primary-fixed text-on-primary-fixed font-body-sm text-body-sm" id="form-success">
+              Thank you. Your systems review request has been received. We will respond within 1 business day.
+            </div>
+</form>
+</div>
+</div>
+</section>
+</main>
+<!-- 9. Footer -->
+<footer class="bg-surface-container-low border-t border-outline-variant">
+<div class="w-full max-w-7xl mx-auto px-6 md:px-12 py-12 flex flex-col md:flex-row justify-between items-start md:items-center gap-6">
+<div class="space-y-2">
+<a class="text-title-lg font-title-lg font-bold text-on-surface" href="#">[AGENCY NAME]</a>
+<p class="text-body-sm font-body-sm text-on-surface-variant">
+          © 2025 [AGENCY NAME]. Business Systems &amp; Operations Agency.
+        </p>
+</div>
+<nav class="flex flex-wrap items-center gap-6">
+<a class="text-label-sm font-label-sm text-on-surface-variant hover:text-primary transition-colors duration-200" href="#services">Services</a>
+<a class="text-label-sm font-label-sm text-on-surface-variant hover:text-primary transition-colors duration-200" href="#solutions">Solutions</a>
+<a class="text-label-sm font-label-sm text-on-surface-variant hover:text-primary transition-colors duration-200" href="#about">About</a>
+<a class="text-label-sm font-label-sm text-on-surface-variant hover:text-primary transition-colors duration-200" href="#contact">Contact</a>
+<a class="text-label-sm font-label-sm text-primary font-semibold hover:text-primary-container transition-colors duration-200" href="#contact">Discuss your project</a>
+</nav>
+</div>
+</footer>
+<script>
+    const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+    const mobileMenu = document.getElementById('mobile-menu');
+    if (mobileMenuBtn && mobileMenu) {
+      mobileMenuBtn.addEventListener('click', () => {
+        mobileMenu.classList.toggle('hidden');
+      });
+    }
+
+    const form = document.getElementById('systems-review-form');
+    const formSuccess = document.getElementById('form-success');
+    if (form && formSuccess) {
+      form.addEventListener('submit', (e) => {
+        e.preventDefault();
+        formSuccess.classList.remove('hidden');
+        form.reset();
+      });
+    }
+  </script>
+</body></html>
