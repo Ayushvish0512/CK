@@ -6,6 +6,9 @@ yarn-debug.log*
 yarn-error.log*
 pnpm-debug.log*
 lerna-debug.log*
+.kilo
+test-results
+tests
 
 node_modules
 dist
@@ -27,3 +30,4 @@ dist-ssr
 .netlify
 .env
 .git-rewrite
+kilo.json

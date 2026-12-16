@@ -1,7 +1,7 @@
 import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
 import { useState } from "react";
-import { ArrowLeft, ArrowRight, Send, Sparkles, Target, TrendingUp, BarChart2, Users, Award, Zap, Globe, Lock, RefreshCw, ChevronRight, CheckCircle2, Eye, Crown, Activity, Gauge, Link2, Hash, Layers, TrendingDown, ArrowUpRight, ArrowDownRight, Star, Film, Play, Calendar, Clock, PieChart, Code2, Download, Github, Linkedin, Mail, Shield, MessageSquare, Heart, BookOpen, ExternalLink } from "lucide-react";
+import { ArrowRight, Send, Sparkles, Target, TrendingUp, BarChart2, Users, Award, Zap, Globe, Lock, RefreshCw, ChevronRight, CheckCircle2, Eye, Crown, Activity, Gauge, Link2, Hash, Layers, TrendingDown, ArrowUpRight, ArrowDownRight, Star, Film, Play, Calendar, Clock, PieChart, Code2, Download, Github, Linkedin, Mail, Shield, MessageSquare, Heart, BookOpen, ExternalLink, Brain, Cpu, Database, Terminal, LineChart, ShieldCheck, Layers2, Cog, Zap as ZapIcon, Rocket } from "lucide-react";
 import { motion } from "framer-motion";
 import { Link } from "react-router-dom";
 
@@ -13,1163 +13,826 @@ const Homepage: React.FC = () => {
     setFormSuccess(true);
   };
 
+  const containerVariants = {
+    hidden: { opacity: 0 },
+    visible: {
+      opacity: 1,
+      transition: { staggerChildren: 0.1 }
+    }
+  };
+
+  const itemVariants = {
+    hidden: { opacity: 0, y: 30 },
+    visible: {
+      opacity: 1,
+      y: 0,
+      transition: { duration: 0.6, ease: "easeOut" }
+    }
+  };
+
+  const cardVariants = {
+    hidden: { opacity: 0, y: 40, scale: 0.95 },
+    visible: {
+      opacity: 1,
+      y: 0,
+      scale: 1,
+      transition: { duration: 0.7, ease: [0.25, 0.46, 0.45, 0.94] }
+    }
+  };
+
   return (
     <div className="min-h-screen bg-[#030712] text-slate-200 selection:bg-blue-500/30">
       <Header activePath="/" />
       <main>
-        {/* 1. HERO */}
-        <section className="relative overflow-hidden pt-16 pb-20 md:pt-24 md:pb-28">
-          <div className="absolute inset-0 bg-gradient-to-b from-blue-500/10 to-transparent blur-3xl -z-10" />
-          <div className="max-w-7xl mx-auto px-6 md:px-12">
-            <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
-              <div className="lg:col-span-7 space-y-6">
-                <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-blue-500/10 border border-blue-500/30 text-blue-400 backdrop-blur-sm">
-                  <span className="w-2 h-2 rounded-full bg-blue-500" />
-                  <span className="text-xs font-medium">From manual reconciliation to automated MIS in weeks.</span>
+        {/* =============================================
+             SECTION 1: WHO I AM
+             ============================================= */}
+        <section id="about" className="relative min-h-screen flex items-center justify-center overflow-hidden">
+          {/* Background Atmosphere */}
+          <motion.div
+            initial={false}
+            animate={{ 
+              scale: [1, 1.02, 1],
+              rotate: [0, 1, 0, -1, 0]
+            }}
+            transition={{ duration: 20, repeat: Infinity, ease: "linear" }}
+            className="absolute inset-0 -z-10"
+          >
+            <div className="absolute top-1/4 left-1/4 w-[600px] h-[600px] bg-blue-500/10 rounded-full blur-3xl" />
+            <div className="absolute bottom-1/4 right-1/4 w-[500px] h-[500px] bg-purple-500/10 rounded-full blur-3xl" />
+            <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[800px] h-[800px] bg-gradient-to-r from-blue-500/5 to-purple-500/5 rounded-full blur-3xl" />
+          </motion.div>
+
+          {/* Floating Particles */}
+          <div className="absolute inset-0 overflow-hidden -z-10">
+            {[...Array(20)].map((_, i) => (
+              <motion.div
+                key={i}
+                initial={{ opacity: 0, scale: 0 }}
+                animate={{ 
+                  opacity: [0, 0.3, 0],
+                  scale: [0, 1, 0],
+                  x: [0, (Math.random() - 0.5) * 200],
+                  y: [0, (Math.random() - 0.5) * 200]
+                }}
+                transition={{ 
+                  duration: 8 + Math.random() * 4, 
+                  repeat: Infinity, 
+                  delay: Math.random() * 5,
+                  ease: "easeInOut"
+                }}
+                className="absolute w-1 h-1 bg-blue-400/50 rounded-full"
+                style={{ 
+                  left: `${Math.random() * 100}%`, 
+                  top: `${Math.random() * 100}%` 
+                }}
+              />
+            ))}
+          </div>
+
+          <div className="max-w-7xl mx-auto px-6 md:px-12 py-20 relative z-10">
+            <motion.div
+              variants={containerVariants}
+              initial="hidden"
+              animate="visible"
+              className="grid lg:grid-cols-2 gap-16 lg:gap-24 items-center"
+            >
+              {/* Left: Visual Identity */}
+              <motion.div
+                variants={itemVariants}
+                className="relative"
+              >
+                <div className="relative">
+                  {/* Main Avatar/Visual Card */}
+                  <motion.div
+                    initial={{ scale: 0.8, opacity: 0 }}
+                    animate={{ scale: 1, opacity: 1 }}
+                    transition={{ delay: 0.3, duration: 0.8, ease: "easeOut" }}
+                    className="relative w-full max-w-md mx-auto aspect-square"
+                  >
+                    {/* Glow Rings */}
+                    <motion.div
+                      animate={{ 
+                        scale: [1, 1.15, 1],
+                        opacity: [0.4, 0.1, 0.4]
+                      }}
+                      transition={{ duration: 4, repeat: Infinity, ease: "easeInOut" }}
+                      className="absolute inset-0 bg-gradient-to-r from-blue-500/20 to-purple-500/20 rounded-3xl blur-xl"
+                    />
+                    <motion.div
+                      animate={{ 
+                        scale: [1, 1.1, 1],
+                        opacity: [0.3, 0.05, 0.3]
+                      }}
+                      transition={{ duration: 6, repeat: Infinity, ease: "easeInOut", delay: 1 }}
+                      className="absolute inset-4 bg-gradient-to-r from-cyan-500/10 to-pink-500/10 rounded-2xl blur-xl"
+                    />
+                    
+                    {/* Core Identity Card */}
+                    <div className="relative bg-slate-900/50 border border-slate-800 rounded-3xl p-8 md:p-12 backdrop-blur-xl">
+                      <div className="text-center">
+                        <motion.div
+                          initial={{ scale: 0, rotate: -180 }}
+                          animate={{ scale: 1, rotate: 0 }}
+                          transition={{ delay: 0.5, duration: 0.8, ease: "easeOut" }}
+                          className="inline-flex items-center justify-center w-24 h-24 mx-auto mb-8 bg-gradient-to-br from-blue-500/20 to-purple-500/20 border border-blue-500/30 rounded-2xl"
+                        >
+                          <Brain className="w-12 h-12 text-blue-400" />
+                        </motion.div>
+                        
+                        <motion.h1
+                          variants={itemVariants}
+                          className="text-4xl md:text-5xl font-bold text-white mb-4 bg-clip-text text-transparent bg-gradient-to-r from-white via-blue-300 to-purple-400"
+                        >
+                          Ayush Vishwakarma
+                        </motion.h1>
+                        
+                        <motion.p
+                          variants={itemVariants}
+                          className="text-lg text-slate-400 mb-6"
+                        >
+                          Business &amp; Data Analytics Specialist
+                        </motion.p>
+                        
+                        <motion.div
+                          variants={itemVariants}
+                          className="flex flex-wrap items-center justify-center gap-3 mb-8"
+                        >
+                          <span className="px-4 py-2 bg-blue-500/10 border border-blue-500/30 text-blue-400 rounded-full text-sm font-medium">
+                            3+ Years Experience
+                          </span>
+                          <span className="px-4 py-2 bg-purple-500/10 border border-purple-500/30 text-purple-400 rounded-full text-sm font-medium">
+                            4+ Years Technical Engagement
+                          </span>
+                          <span className="px-4 py-2 bg-emerald-500/10 border border-emerald-500/30 text-emerald-400 rounded-full text-sm font-medium">
+                            Gurugram, India
+                          </span>
+                        </motion.div>
+
+                        {/* Key Metrics */}
+                        <motion.div
+                          variants={itemVariants}
+                          className="grid grid-cols-3 gap-4 pt-8 border-t border-slate-800"
+                        >
+                          {[
+                            { value: "₹3L/mo", label: "Cost Savings" },
+                            { value: "90%", label: "Manual Effort Reduced" },
+                            { value: "25+", label: "Workflows Automated" }
+                          ].map((metric, i) => (
+                            <motion.div
+                              key={metric.label}
+                              initial={{ opacity: 0, y: 20 }}
+                              animate={{ opacity: 1, y: 0 }}
+                              transition={{ delay: 0.7 + i * 0.1 }}
+                              className="text-center"
+                            >
+                              <div className="text-2xl md:text-3xl font-bold bg-gradient-to-r from-blue-400 to-emerald-400 bg-clip-text text-transparent">
+                                {metric.value}
+                              </div>
+                              <div className="text-xs text-slate-500 uppercase tracking-wider mt-1">
+                                {metric.label}
+                              </div>
+                            </motion.div>
+                          ))}
+                        </motion.div>
+                      </div>
+                    </div>
+                  </motion.div>
+
+                  {/* Floating Tech Badges */}
+                  <motion.div
+                    animate={{
+                      y: [0, -20, 0],
+                      x: [0, 10, 0]
+                    }}
+                    transition={{ duration: 6, repeat: Infinity, ease: "easeInOut" }}
+                    className="absolute -top-4 -right-4"
+                  >
+                    <div className="bg-slate-900/60 border border-blue-500/30 rounded-xl p-3 backdrop-blur-xl">
+                      <div className="flex items-center gap-2 text-blue-400 text-xs font-mono">
+                        <span className="w-2 h-2 rounded-full bg-blue-400 animate-pulse" />
+                        Python • SQL • n8n
+                      </div>
+                    </div>
+                  </motion.div>
+
+                  <motion.div
+                    animate={{
+                      y: [0, 15, 0],
+                      x: [0, -10, 0]
+                    }}
+                    transition={{ duration: 5, repeat: Infinity, ease: "easeInOut", delay: 1 }}
+                    className="absolute -bottom-4 -left-4"
+                  >
+                    <div className="bg-slate-900/60 border border-purple-500/30 rounded-xl p-3 backdrop-blur-xl">
+                      <div className="flex items-center gap-2 text-purple-400 text-xs font-mono">
+                        <span className="w-2 h-2 rounded-full bg-purple-400 animate-pulse" />
+                        FastAPI • PostgreSQL • Render
+                      </div>
+                    </div>
+                  </motion.div>
                 </div>
-                <h1 className="text-5xl md:text-7xl font-bold tracking-tight mb-6 bg-clip-text text-transparent bg-gradient-to-r from-white via-white to-slate-500">
-                  Business systems that run themselves — so your business runs
-                  better.
-                </h1>
-                <p className="text-lg md:text-xl text-slate-400 max-w-2xl">
-                  We identify the operational problems eating your time, then build
-                  and implement the systems that solve them — daily reconciliation,
-                  measurement, CRM, websites, infrastructure, and SOPs.
-                </p>
-                <div className="flex flex-col sm:flex-row gap-4 pt-2">
+              </motion.div>
+
+              {/* Right: Story & Philosophy */}
+              <motion.div
+                variants={itemVariants}
+                className="space-y-8"
+              >
+                <motion.div
+                  initial={{ opacity: 0, x: -30 }}
+                  animate={{ opacity: 1, x: 0 }}
+                  transition={{ delay: 0.2 }}
+                  className="flex items-center gap-3"
+                >
+                  <div className="w-1 h-10 bg-gradient-to-b from-blue-500 to-purple-500 rounded-full" />
+                  <span className="text-xs font-bold uppercase tracking-widest text-blue-400">
+                    WHO I AM
+                  </span>
+                </motion.div>
+
+                <motion.h2
+                  initial={{ opacity: 0, y: 20 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ delay: 0.3 }}
+                  className="text-4xl md:text-6xl font-bold leading-tight text-white"
+                >
+                  Building systems that
+                  <br />
+                  <span className="bg-gradient-to-r from-blue-400 via-purple-400 to-emerald-400 bg-clip-text text-transparent">
+                    run themselves
+                  </span>
+                  <br />
+                  so businesses run better.
+                </motion.h2>
+
+                <motion.p
+                  initial={{ opacity: 0, y: 20 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ delay: 0.4 }}
+                  className="text-lg md:text-xl text-slate-400 leading-relaxed max-w-xl"
+                >
+                  I bridge the gap between business operations and technical execution. 
+                  With a background in finance, logistics, and analytics — backed by 4+ years 
+                  of hands-on technical engagement — I design and deploy autonomous systems 
+                  that eliminate manual work, unlock data visibility, and give you back control.
+                </motion.p>
+
+                {/* Philosophy Cards */}
+                <motion.div
+                  initial={{ opacity: 0, y: 20 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ delay: 0.5 }}
+                  className="grid grid-cols-1 md:grid-cols-2 gap-4"
+                >
+                  {[
+                    { icon: Brain, color: "blue", title: "Systems Thinking", desc: "Not just code — end-to-end operational architecture" },
+                    { icon: Cpu, color: "purple", title: "Automation First", desc: "If it repeats, it gets automated. Period." },
+                    { icon: Database, color: "emerald", title: "Data-Driven", desc: "Every decision backed by measurable insights" },
+                    { icon: Terminal, color: "amber", title: "Owner's Mindset", desc: "You own the stack, the data, and the outcomes" }
+                  ].map((item, i) => (
+                    <motion.div
+                      key={item.title}
+                      initial={{ opacity: 0, y: 20 }}
+                      animate={{ opacity: 1, y: 0 }}
+                      transition={{ delay: 0.6 + i * 0.1 }}
+                      className="group p-5 bg-slate-900/40 border border-slate-800 rounded-2xl hover:border-blue-500/30 transition-all"
+                    >
+                      <div className={`w-10 h-10 rounded-xl bg-${item.color}-500/20 border border-${item.color}-500/30 flex items-center justify-center mb-4 group-hover:scale-110 transition-transform`}>
+                        <item.icon className={`w-5 h-5 text-${item.color}-400`} />
+                      </div>
+                      <h4 className="font-bold text-white mb-1">{item.title}</h4>
+                      <p className="text-sm text-slate-400">{item.desc}</p>
+                    </motion.div>
+                  ))}
+                </motion.div>
+
+                {/* CTA */}
+                <motion.div
+                  initial={{ opacity: 0, y: 20 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ delay: 0.8 }}
+                  className="flex flex-wrap gap-4 pt-4"
+                >
                   <a
-                    className="px-8 py-3 rounded-full bg-blue-600 hover:bg-blue-500 text-white font-medium transition-all shadow-[0_0_20px_rgba(37,99,235,0.3)] flex items-center gap-2"
                     href="#contact"
+                    className="group px-8 py-4 rounded-xl bg-blue-600 hover:bg-blue-500 text-white font-bold transition-all shadow-[0_0_30px_rgba(37,99,235,0.4)] flex items-center gap-3"
                   >
-                    <span>Book a systems review</span>
-                    <ArrowRight className="w-4 h-4" />
+                    <span>Start a Systems Review</span>
+                    <motion.div
+                      animate={{ x: [0, 5, 0] }}
+                      transition={{ duration: 1.5, repeat: Infinity }}
+                    >
+                      <ArrowRight className="w-5 h-5" />
+                    </motion.div>
                   </a>
                   <a
-                    className="px-8 py-3 rounded-full bg-slate-800 hover:bg-slate-700 text-white font-medium transition-all border border-slate-700 flex items-center gap-2"
-                    href="#solutions"
+                    href="#what-i-do"
+                    className="px-8 py-4 rounded-xl bg-slate-800 hover:bg-slate-700 text-white font-bold transition-all border border-slate-700 flex items-center gap-3"
                   >
-                    <span>View solutions</span>
+                    <Sparkles className="w-5 h-5" />
+                    <span>What I Do</span>
                   </a>
-                </div>
-              </div>
-              {/* Operational Architecture Bento Preview */}
-              <div className="lg:col-span-5">
-                <div className="bg-slate-900/30 border border-slate-800 rounded-2xl p-6 space-y-5">
-                  <div className="flex items-center justify-between border-b border-slate-800 pb-4">
-                    <div className="flex items-center gap-2">
-                      <span className="text-blue-400 text-[20px]">
-                        <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M13.828 10.172a4 4 0 00-5.656 0l-4 4a4 4 0 105.656 5.656l1.102-1.101m-.758-4.899a4 4 0 005.656 0l4-4a4 4 0 00-5.656-5.656l-1.1 1.1" />
-                        </svg>
-                      </span>
-                      <span className="text-xs font-bold uppercase tracking-wider text-blue-400">
-                        OPERATIONAL_STATUS // LIVE
-                      </span>
-                    </div>
-                    <span className="px-2.5 py-0.5 rounded-full bg-blue-500/20 text-blue-400 text-xs font-bold uppercase tracking-wider border border-blue-500/30">
-                      AUTOMATED
-                    </span>
-                  </div>
-                  <div className="grid grid-cols-2 gap-4">
-                    <div className="p-4 rounded-xl bg-slate-900/50 border border-slate-800">
-                      <span className="text-xs font-bold uppercase tracking-wider text-slate-400 block">
-                        RECONCILIATION
-                      </span>
-                      <span className="text-3xl font-bold text-white mt-1 block">
-                        99.8%
-                      </span>
-                      <span className="text-xs font-bold uppercase tracking-wider text-blue-400 mt-1 block">
-                        0 manual hours
-                      </span>
-                    </div>
-                    <div className="p-4 rounded-xl bg-slate-900/50 border border-slate-800">
-                      <span className="text-xs font-bold uppercase tracking-wider text-slate-400 block">
-                        ATTRIBUTION
-                      </span>
-                      <span className="text-3xl font-bold text-white mt-1 block">
-                        Real-time
-                      </span>
-                      <span className="text-xs font-bold uppercase tracking-wider text-blue-400 mt-1 block">
-                        Campaign-to-ROI
-                      </span>
-                    </div>
-                  </div>
-                  <div className="space-y-3 pt-1">
-                    <div className="flex items-center justify-between text-sm py-2 px-3 rounded-xl bg-slate-900/50 border border-slate-800">
-                      <span className="text-slate-400 flex items-center gap-2">
-                        <span className="text-blue-400 text-[18px]">
-                          <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
-                          </svg>
-                        </span>
-                        Daily Sales vs Bank Sync
-                      </span>
-                      <span className="text-xs font-bold uppercase tracking-wider text-slate-400">
-                        06:00 AM
-                      </span>
-                    </div>
-                    <div className="flex items-center justify-between text-sm py-2 px-3 rounded-xl bg-slate-900/50 border border-slate-800">
-                      <span className="text-slate-400 flex items-center gap-2">
-                        <span className="text-blue-400 text-[18px]">
-                          <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
-                          </svg>
-                        </span>
-                        CRM Lead Auto-Assignment
-                      </span>
-                      <span className="text-xs font-bold uppercase tracking-wider text-slate-400">
-                        &lt; 30 sec
-                      </span>
-                    </div>
-                    <div className="flex items-center justify-between text-sm py-2 px-3 rounded-xl bg-slate-900/50 border border-slate-800">
-                      <span className="text-slate-400 flex items-center gap-2">
-                        <span className="text-blue-400 text-[18px]">
-                          <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
-                          </svg>
-                        </span>
-                        Private Stack Backup
-                      </span>
-                      <span className="text-xs font-bold uppercase tracking-wider text-slate-400">
-                        Verified
-                      </span>
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </div>
+                </motion.div>
+              </motion.div>
+            </motion.div>
           </div>
+
+          {/* Scroll Indicator */}
+          <motion.div
+            animate={{ y: [0, 10, 0] }}
+            transition={{ duration: 2, repeat: Infinity }}
+            className="absolute bottom-10 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2 text-slate-500"
+          >
+            <span className="text-xs font-mono uppercase tracking-wider">Scroll</span>
+            <motion.div
+              animate={{ y: [0, 8, 0], opacity: [1, 0.3, 1] }}
+              transition={{ duration: 1.5, repeat: Infinity }}
+              className="w-1.5 h-1.5 rounded-full bg-blue-500"
+            />
+          </motion.div>
         </section>
-        {/* 2. THE PROBLEM (Why now) */}
-        <section className="py-20 border-y border-slate-800 bg-slate-900/20">
+
+        {/* =============================================
+             SECTION 2: WHAT I CAN DO
+             ============================================= */}
+        <section id="what-i-do" className="relative py-32 md:py-48 overflow-hidden">
+          <div className="absolute inset-0 -z-10">
+            <div className="absolute top-0 left-1/2 -translate-x-1/2 w-full h-[400px] bg-gradient-to-b from-blue-500/10 to-transparent blur-3xl" />
+          </div>
+
           <div className="max-w-7xl mx-auto px-6 md:px-12">
-            <div className="max-w-2xl mb-12">
-              <span className="text-xs font-bold uppercase tracking-wider text-blue-400 block mb-2">
-                01 // THE PROBLEM (WHY NOW)
-              </span>
-              <h2 className="text-3xl md:text-4xl font-bold text-white">
-                Operational friction compounds quietly until it stalls growth.
-              </h2>
-            </div>
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-              <div className="bg-slate-900/30 border border-slate-800 rounded-2xl p-6 flex flex-col justify-between gap-4">
-                <div className="flex items-center justify-between">
-                  <span className="text-xs font-bold uppercase tracking-wider text-slate-400">
-                    01 / RECONCILIATION
-                  </span>
-                  <span className="text-blue-400 text-[24px]">
-                    <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2" />
-                    </svg>
-                  </span>
-                </div>
-                <p className="text-lg text-slate-200">
-                  You spend hours every day reconciling sales, payments, and bank
-                  data by hand.
-                </p>
+            <motion.div
+              initial={{ opacity: 0, y: 30 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, margin: "-100px" }}
+              className="text-center mb-20"
+            >
+              <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-blue-500/10 border border-blue-500/30 text-blue-400 backdrop-blur-sm mb-6">
+                <span className="w-2 h-2 rounded-full bg-blue-500 animate-pulse" />
+                <span className="text-xs font-bold uppercase tracking-wider">WHAT I CAN DO</span>
               </div>
-              <div className="bg-slate-900/30 border border-slate-800 rounded-2xl p-6 flex flex-col justify-between gap-4">
-                <div className="flex items-center justify-between">
-                  <span className="text-xs font-bold uppercase tracking-wider text-slate-400">
-                    02 / ATTRIBUTION
-                  </span>
-                  <span className="text-blue-400 text-[24px]">
-                    <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z" />
-                    </svg>
-                  </span>
-                </div>
-                <p className="text-lg text-slate-200">
-                  You spend money on ads but don't know which campaign brings actual
-                  customers.
-                </p>
-              </div>
-              <div className="bg-slate-900/30 border border-slate-800 rounded-2xl p-6 flex flex-col justify-between gap-4">
-                <div className="flex items-center justify-between">
-                  <span className="text-xs font-bold uppercase tracking-wider text-slate-400">
-                    03 / VISIBILITY
-                  </span>
-                  <span className="text-blue-400 text-[24px]">
-                    <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z" />
-                    </svg>
-                  </span>
-                </div>
-                <p className="text-lg text-slate-200">
-                  You have no consolidated view of profitability, team performance,
-                  or operations.
-                </p>
-              </div>
-              <div className="bg-slate-900/30 border border-slate-800 rounded-2xl p-6 flex flex-col justify-between gap-4">
-                <div className="flex items-center justify-between">
-                  <span className="text-xs font-bold uppercase tracking-wider text-slate-400">
-                    04 / DOCUMENTATION
-                  </span>
-                  <span className="text-blue-400 text-[24px]">
-                    <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z" />
-                    </svg>
-                  </span>
-                </div>
-                <p className="text-lg text-slate-200">
-                  Your team repeats the same manual work because nothing is
-                  documented.
-                </p>
-              </div>
-              <div className="bg-slate-900/30 border border-slate-800 rounded-2xl p-6 flex flex-col justify-between gap-4 md:col-span-2 lg:col-span-2">
-                <div className="flex items-center justify-between">
-                  <span className="text-xs font-bold uppercase tracking-wider text-slate-400">
-                    05 / OWNERSHIP
-                  </span>
-                  <span className="text-blue-400 text-[24px]">
-                    <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />
-                    </svg>
-                  </span>
-                </div>
-                <p className="text-lg text-slate-200">
-                  You rely on SaaS tools you don't own and can't customize.
-                </p>
-              </div>
-            </div>
-          </div>
-        </section>
-        {/* 3. WHAT WE SOLVE FOR YOUR BUSINESS (8 capabilities) */}
-        <section className="py-20" id="services">
-          <div className="max-w-7xl mx-auto px-6 md:px-12">
-            <div className="max-w-3xl mb-14">
-              <span className="text-xs font-bold uppercase tracking-wider text-blue-400 block mb-2">
-                02 // WHAT WE SOLVE FOR YOUR BUSINESS
-              </span>
-              <h2 className="text-3xl md:text-4xl font-bold text-white">
-                Eight core operational capabilities engineered for measurable
-                outcomes.
-              </h2>
-            </div>
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-              {/* Capability 1 */}
-              <div className="bg-slate-900/30 border border-slate-800 rounded-2xl p-6 flex flex-col justify-between space-y-5">
-                <div>
-                  <div className="flex items-center justify-between mb-3">
-                    <span className="text-xs font-bold uppercase tracking-wider text-blue-400">
-                      CAPABILITY 01
-                    </span>
-                    <span className="text-slate-400 text-[24px]">
-                      <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
-                      </svg>
-                    </span>
-                  </div>
-                  <h3 className="text-xl font-bold text-white mb-1">
-                    Business Process Automation
-                  </h3>
-                  <p className="text-sm text-slate-400 mb-4">
-                    Repetitive daily operations run automatically.
-                  </p>
-                  <ul className="space-y-1.5 text-sm text-slate-400 list-disc list-inside">
-                    <li>Daily sales/payment reconciliation</li>
-                    <li>Monthly closing &amp; invoice chasing</li>
-                    <li>Expense approvals &amp; task follow-ups</li>
-                  </ul>
-                </div>
-                <div className="pt-4 border-t border-slate-800">
-                  <span className="text-xs font-bold uppercase tracking-wider text-slate-400 block mb-1">
-                    Solutions we can build for you
-                  </span>
-                  <p className="text-sm text-white font-medium">
-                    Daily Reconciliation Engine — sales vs collection mismatch
-                    detector with exception reports.
-                  </p>
-                </div>
-              </div>
-              {/* Capability 2 */}
-              <div className="bg-slate-900/30 border border-slate-800 rounded-2xl p-6 flex flex-col justify-between space-y-5">
-                <div>
-                  <div className="flex items-center justify-between mb-3">
-                    <span className="text-xs font-bold uppercase tracking-wider text-blue-400">
-                      CAPABILITY 02
-                    </span>
-                    <span className="text-slate-400 text-[24px]">
-                      <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z" />
-                      </svg>
-                    </span>
-                  </div>
-                  <h3 className="text-xl font-bold text-white mb-1">
-                    Business Intelligence &amp; Analytics
-                  </h3>
-                  <p className="text-sm text-slate-400 mb-4">
-                    Decisions from data, not spreadsheets.
-                  </p>
-                  <ul className="space-y-1.5 text-sm text-slate-400 list-disc list-inside">
-                    <li>No CEO dashboard or consolidated view</li>
-                    <li>Hidden margins &amp; weak sales visibility</li>
-                    <li>No customer retention view</li>
-                  </ul>
-                </div>
-                <div className="pt-4 border-t border-slate-800">
-                  <span className="text-xs font-bold uppercase tracking-wider text-slate-400 block mb-1">
-                    Solutions we can build for you
-                  </span>
-                  <p className="text-sm text-white font-medium">
-                    CEO Command Center — consolidated business health dashboard.
-                  </p>
-                </div>
-              </div>
-              {/* Capability 3 */}
-              <div className="bg-slate-900/30 border border-slate-800 rounded-2xl p-6 flex flex-col justify-between space-y-5">
-                <div>
-                  <div className="flex items-center justify-between mb-3">
-                    <span className="text-xs font-bold uppercase tracking-wider text-blue-400">
-                      CAPABILITY 03
-                    </span>
-                    <span className="text-slate-400 text-[24px]">
-                      <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M13 10V3L4 14h7v7l9-11h-7z" />
-                      </svg>
-                    </span>
-                  </div>
-                  <h3 className="text-xl font-bold text-white mb-1">
-                    Digital Measurement &amp; Marketing Intelligence
-                  </h3>
-                  <p className="text-sm text-slate-400 mb-4">
-                    Know what marketing actually returns.
-                  </p>
-                  <ul className="space-y-1.5 text-sm text-slate-400 list-disc list-inside">
-                    <li>Unknown campaign ROI &amp; lead source mystery</li>
-                    <li>No UTM governance</li>
-                    <li>Broken event tracking</li>
-                  </ul>
-                </div>
-                <div className="pt-4 border-t border-slate-800">
-                  <span className="text-xs font-bold uppercase tracking-wider text-slate-400 block mb-1">
-                    Solutions we can build for you
-                  </span>
-                  <p className="text-sm text-white font-medium">
-                    Marketing Attribution System — campaign-to-revenue reporting.
-                  </p>
-                </div>
-              </div>
-              {/* Capability 4 */}
-              <div className="bg-slate-900/30 border border-slate-800 rounded-2xl p-6 flex flex-col justify-between space-y-5">
-                <div>
-                  <div className="flex items-center justify-between mb-3">
-                    <span className="text-xs font-bold uppercase tracking-wider text-blue-400">
-                      CAPABILITY 04
-                    </span>
-                    <span className="text-slate-400 text-[24px]">
-                      <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M21 12a9 9 0 01-9 9m9-9a9 9 0 00-9-9m9 9H3m9 9a9 9 0 01-9-9m9 9c1.657 0 3-4.03 3-9s-1.343-9-3-9m0 18c-1.657 0-3-4.03-3-9s1.343-9 3-9m-9 9a9 9 0 019-9" />
-                      </svg>
-                    </span>
-                  </div>
-                  <h3 className="text-xl font-bold text-white mb-1">
-                    Websites &amp; Digital Infrastructure
-                  </h3>
-                  <p className="text-sm text-slate-400 mb-4">
-                    On-demand digital foundation.
-                  </p>
-                  <ul className="space-y-1.5 text-sm text-slate-400 list-disc list-inside">
-                    <li>No website or slow legacy site</li>
-                    <li>No lead capture or CRM connection</li>
-                    <li>Expensive SaaS website lock-in</li>
-                  </ul>
-                </div>
-                <div className="pt-4 border-t border-slate-800">
-                  <span className="text-xs font-bold uppercase tracking-wider text-slate-400 block mb-1">
-                    Solutions we can build for you
-                  </span>
-                  <p className="text-sm text-white font-medium">
-                    Website in 48–72 hours (simple landing/lead-gen), custom
-                    business sites, CRM-connected sites.
-                  </p>
-                </div>
-              </div>
-              {/* Capability 5 */}
-              <div className="bg-slate-900/30 border border-slate-800 rounded-2xl p-6 flex flex-col justify-between space-y-5">
-                <div>
-                  <div className="flex items-center justify-between mb-3">
-                    <span className="text-xs font-bold uppercase tracking-wider text-blue-400">
-                      CAPABILITY 05
-                    </span>
-                    <span className="text-slate-400 text-[24px]">
-                      <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M18 9v3m0 0v3m0-3h3m-3 0h-3m-2-5a4 4 0 11-8 0 4 4 0 018 0zM3 20a6 6 0 0112 0v1H3v-1z" />
-                      </svg>
-                    </span>
-                  </div>
-                  <h3 className="text-xl font-bold text-white mb-1">
-                    CRM &amp; Lead Management
-                  </h3>
-                  <p className="text-sm text-slate-400 mb-4">
-                    Never lose an enquiry.
-                  </p>
-                  <ul className="space-y-1.5 text-sm text-slate-400 list-disc list-inside">
-                    <li>Leads fall through cracks</li>
-                    <li>No structured follow-up system</li>
-                    <li>No pipeline visibility</li>
-                  </ul>
-                </div>
-                <div className="pt-4 border-t border-slate-800">
-                  <span className="text-xs font-bold uppercase tracking-wider text-slate-400 block mb-1">
-                    Solutions we can build for you
-                  </span>
-                  <p className="text-sm text-white font-medium">
-                    Smart Sales Pipeline — lead capture, auto-assignment, follow-up
-                    reminders, conversion reporting.
-                  </p>
-                </div>
-              </div>
-              {/* Capability 6 */}
-              <div className="bg-slate-900/30 border border-slate-800 rounded-2xl p-6 flex flex-col justify-between space-y-5">
-                <div>
-                  <div className="flex items-center justify-between mb-3">
-                    <span className="text-xs font-bold uppercase tracking-wider text-blue-400">
-                      CAPABILITY 06
-                    </span>
-                    <span className="text-slate-400 text-[24px]">
-                      <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 3v2m6-2v2M9 19v2m6-2v2M5 9H3m2 6H3m18-6h-2m2 6h-2M7 19h10a2 2 0 002-2V7a2 2 0 00-2-2H7a2 2 0 00-2 2v10a2 2 0 002 2zM9 9h6v6H9V9z" />
-                      </svg>
-                    </span>
-                  </div>
-                  <h3 className="text-xl font-bold text-white mb-1">
-                    Private Infrastructure &amp; Technology
-                  </h3>
-                  <p className="text-sm text-slate-400 mb-4">
-                    Technology the client owns.
-                  </p>
-                  <ul className="space-y-1.5 text-sm text-slate-400 list-disc list-inside">
-                    <li>Locked into SaaS with no data control</li>
-                    <li>No dedicated internal tools</li>
-                    <li>Costly monthly per-seat subscriptions</li>
-                  </ul>
-                </div>
-                <div className="pt-4 border-t border-slate-800">
-                  <span className="text-xs font-bold uppercase tracking-wider text-slate-400 block mb-1">
-                    Solutions we can build for you
-                  </span>
-                  <p className="text-sm text-white font-medium">
-                    Private Business Stack — self-hosted CRM, internal dashboard,
-                    private VPS on client machine, backups, remote access.
-                  </p>
-                </div>
-              </div>
-              {/* Capability 7 */}
-              <div className="bg-slate-900/30 border border-slate-800 rounded-2xl p-6 flex flex-col justify-between space-y-5">
-                <div>
-                  <div className="flex items-center justify-between mb-3">
-                    <span className="text-xs font-bold uppercase tracking-wider text-blue-400">
-                      CAPABILITY 07
-                    </span>
-                    <span className="text-slate-400 text-[24px]">
-                      <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z" />
-                      </svg>
-                    </span>
-                  </div>
-                  <h3 className="text-xl font-bold text-white mb-1">
-                    Digital Presence &amp; Social Media
-                  </h3>
-                  <p className="text-sm text-slate-400 mb-4">
-                    Consistent visibility without the noise.
-                  </p>
-                  <ul className="space-y-1.5 text-sm text-slate-400 list-disc list-inside">
-                    <li>No structured content plan</li>
-                    <li>Inactive social profiles</li>
-                    <li>Missing local Google presence</li>
-                  </ul>
-                </div>
-                <div className="pt-4 border-t border-slate-800">
-                  <span className="text-xs font-bold uppercase tracking-wider text-slate-400 block mb-1">
-                    Solutions we can build for you
-                  </span>
-                  <p className="text-sm text-white font-medium">
-                    Monthly Digital Presence Plan — content calendar, posting,
-                    reporting.
-                  </p>
-                </div>
-              </div>
-              {/* Capability 8 */}
-              <div className="bg-slate-900/30 border border-slate-800 rounded-2xl p-6 flex flex-col justify-between space-y-5">
-                <div>
-                  <div className="flex items-center justify-between mb-3">
-                    <span className="text-xs font-bold uppercase tracking-wider text-blue-400">
-                      CAPABILITY 08
-                    </span>
-                    <span className="text-slate-400 text-[24px]">
-                      <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
-                      </svg>
-                    </span>
-                  </div>
-                  <h3 className="text-xl font-bold text-white mb-1">
-                    Business Excellence &amp; Operational Advisory
-                  </h3>
-                  <p className="text-sm text-slate-400 mb-4">
-                    How the business operates, not just the software.
-                  </p>
-                  <ul className="space-y-1.5 text-sm text-slate-400 list-disc list-inside">
-                    <li>Undocumented work &amp; no SOPs</li>
-                    <li>Unclear team KPIs</li>
-                    <li>Recurring operational bottlenecks</li>
-                  </ul>
-                </div>
-                <div className="pt-4 border-t border-slate-800">
-                  <span className="text-xs font-bold uppercase tracking-wider text-slate-400 block mb-1">
-                    Solutions we can build for you
-                  </span>
-                  <p className="text-sm text-white font-medium">
-                    Process Transformation — SOP library, BRD/FRD documents, KPI
-                    framework, automation roadmap.
-                  </p>
-                </div>
-              </div>
-            </div>
-          </div>
-        </section>
-        {/* 4. PRODUCTIZED SOLUTIONS */}
-        <section
-          className="py-20 border-y border-slate-800 bg-slate-900/20"
-          id="solutions"
-        >
-          <div className="max-w-7xl mx-auto px-6 md:px-12">
-            <div className="max-w-3xl mb-14">
-              <span className="text-xs font-bold uppercase tracking-wider text-blue-400 block mb-2">
-                03 // PRODUCTIZED SOLUTIONS
-              </span>
-              <h2 className="text-3xl md:text-4xl font-bold text-white">
-                Solutions we can build for you
-              </h2>
-              <p className="text-lg text-slate-400 mt-3">
-                Ready-to-deploy operational packages tailored to your exact
-                workflow.
-              </p>
-            </div>
-            <div className="space-y-6">
-              {/* Solution 1 */}
-              <div className="bg-slate-900/30 border border-slate-800 rounded-2xl p-6 md:p-8">
-                <div className="flex flex-wrap items-center justify-between gap-4 mb-6">
-                  <h3 className="text-xl font-bold text-white">
-                    Business Operations Control Center
-                  </h3>
-                  <span className="px-3 py-1 rounded-full bg-slate-800 border border-slate-700 text-xs font-bold uppercase tracking-wider text-slate-400">
-                    IDEAL FOR: SMEs, distributors, agencies
-                  </span>
-                </div>
-                <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-                  <div className="p-4 rounded-xl bg-slate-900/50 border border-slate-800">
-                    <span className="text-xs font-bold uppercase tracking-wider text-slate-400 block mb-2">
-                      01 / PROBLEM
-                    </span>
-                    <p className="text-sm text-slate-400">
-                      Fragmented spreadsheets for daily sales, expenses, and manual
-                      approvals.
-                    </p>
-                  </div>
-                  <div className="p-4 rounded-xl bg-slate-900/50 border border-slate-800">
-                    <span className="text-xs font-bold uppercase tracking-wider text-blue-400 block mb-2">
-                      02 / SOLUTION
-                    </span>
-                    <p className="text-sm text-slate-200">
-                      Centralized view of daily ops: sales, expenses,
-                      reconciliation, approvals, KPIs, alerts.
-                    </p>
-                  </div>
-                  <div className="p-4 rounded-xl bg-blue-500/10 border border-blue-500/20">
-                    <span className="text-xs font-bold uppercase tracking-wider text-blue-400 block mb-2">
-                      03 / OUTCOME
-                    </span>
-                    <p className="text-sm text-blue-400 font-medium">
-                      Real-time operational clarity and exception-based management.
-                    </p>
-                  </div>
-                </div>
-              </div>
-              {/* Solution 2 */}
-              <div className="bg-slate-900/30 border border-slate-800 rounded-2xl p-6 md:p-8">
-                <div className="flex flex-wrap items-center justify-between gap-4 mb-6">
-                  <h3 className="text-xl font-bold text-white">
-                    Marketing Intelligence System
-                  </h3>
-                  <span className="px-3 py-1 rounded-full bg-slate-800 border border-slate-700 text-xs font-bold uppercase tracking-wider text-slate-400">
-                    IDEAL FOR: D2C brands, service businesses
-                  </span>
-                </div>
-                <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-                  <div className="p-4 rounded-xl bg-slate-900/50 border border-slate-800">
-                    <span className="text-xs font-bold uppercase tracking-wider text-slate-400 block mb-2">
-                      01 / PROBLEM
-                    </span>
-                    <p className="text-sm text-slate-400">
-                      Ad spend without clear attribution or broken conversion
-                      tracking.
-                    </p>
-                  </div>
-                  <div className="p-4 rounded-xl bg-slate-900/50 border border-slate-800">
-                    <span className="text-xs font-bold uppercase tracking-wider text-blue-400 block mb-2">
-                      02 / SOLUTION
-                    </span>
-                    <p className="text-sm text-slate-200">
-                      GA4/GTM setup, UTM governance, pixel/conversion tracking,
-                      lead-to-revenue attribution.
-                    </p>
-                  </div>
-                  <div className="p-4 rounded-xl bg-blue-500/10 border border-blue-500/20">
-                    <span className="text-xs font-bold uppercase tracking-wider text-blue-400 block mb-2">
-                      03 / OUTCOME
-                    </span>
-                    <p className="text-sm text-blue-400 font-medium">
-                      Verified ROI per campaign and confident budget allocation.
-                    </p>
-                  </div>
-                </div>
-              </div>
-              {/* Solution 3 */}
-              <div className="bg-slate-900/30 border border-slate-800 rounded-2xl p-6 md:p-8">
-                <div className="flex flex-wrap items-center justify-between gap-4 mb-6">
-                  <h3 className="text-xl font-bold text-white">
-                    Smart CRM &amp; Sales Pipeline
-                  </h3>
-                  <span className="px-3 py-1 rounded-full bg-slate-800 border border-slate-700 text-xs font-bold uppercase tracking-wider text-slate-400">
-                    IDEAL FOR: Real estate, education, healthcare admin, services
-                  </span>
-                </div>
-                <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-                  <div className="p-4 rounded-xl bg-slate-900/50 border border-slate-800">
-                    <span className="text-xs font-bold uppercase tracking-wider text-slate-400 block mb-2">
-                      01 / PROBLEM
-                    </span>
-                    <p className="text-sm text-slate-400">
-                      Missed enquiries, inconsistent follow-ups, and zero pipeline
-                      visibility.
-                    </p>
-                  </div>
-                  <div className="p-4 rounded-xl bg-slate-900/50 border border-slate-800">
-                    <span className="text-xs font-bold uppercase tracking-wider text-blue-400 block mb-2">
-                      02 / SOLUTION
-                    </span>
-                    <p className="text-sm text-slate-200">
-                      Automated lead capture, routing, follow-up reminders, and
-                      conversion reporting.
-                    </p>
-                  </div>
-                  <div className="p-4 rounded-xl bg-blue-500/10 border border-blue-500/20">
-                    <span className="text-xs font-bold uppercase tracking-wider text-blue-400 block mb-2">
-                      03 / OUTCOME
-                    </span>
-                    <p className="text-sm text-blue-400 font-medium">
-                      Higher lead-to-close velocity with zero dropped enquiries.
-                    </p>
-                  </div>
-                </div>
-              </div>
-              {/* Solution 4 */}
-              <div className="bg-slate-900/30 border border-slate-800 rounded-2xl p-6 md:p-8">
-                <div className="flex flex-wrap items-center justify-between gap-4 mb-6">
-                  <h3 className="text-xl font-bold text-white">
-                    Private Business Technology Stack
-                  </h3>
-                  <span className="px-3 py-1 rounded-full bg-slate-800 border border-slate-700 text-xs font-bold uppercase tracking-wider text-slate-400">
-                    IDEAL FOR: Small businesses, agencies, startups
-                  </span>
-                </div>
-                <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-                  <div className="p-4 rounded-xl bg-slate-900/50 border border-slate-800">
-                    <span className="text-xs font-bold uppercase tracking-wider text-slate-400 block mb-2">
-                      01 / PROBLEM
-                    </span>
-                    <p className="text-sm text-slate-400">
-                      Rising SaaS seat costs and lack of ownership over core
-                      business data.
-                    </p>
-                  </div>
-                  <div className="p-4 rounded-xl bg-slate-900/50 border border-slate-800">
-                    <span className="text-xs font-bold uppercase tracking-wider text-blue-400 block mb-2">
-                      02 / SOLUTION
-                    </span>
-                    <p className="text-sm text-slate-200">
-                      Client-owned hosting, self-hosted tools, internal apps, and
-                      automated backups.
-                    </p>
-                  </div>
-                  <div className="p-4 rounded-xl bg-blue-500/10 border border-blue-500/20">
-                    <span className="text-xs font-bold uppercase tracking-wider text-blue-400 block mb-2">
-                      03 / OUTCOME
-                    </span>
-                    <p className="text-sm text-blue-400 font-medium">
-                      Full data sovereignty and predictable, low infrastructure
-                      overhead.
-                    </p>
-                  </div>
-                </div>
-              </div>
-              {/* Solution 5 */}
-              <div className="bg-slate-900/30 border border-slate-800 rounded-2xl p-6 md:p-8">
-                <div className="flex flex-wrap items-center justify-between gap-4 mb-6">
-                  <h3 className="text-xl font-bold text-white">
-                    Business Process Transformation
-                  </h3>
-                  <span className="px-3 py-1 rounded-full bg-slate-800 border border-slate-700 text-xs font-bold uppercase tracking-wider text-slate-400">
-                    IDEAL FOR: Growing companies with operational complexity
-                  </span>
-                </div>
-                <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-                  <div className="p-4 rounded-xl bg-slate-900/50 border border-slate-800">
-                    <span className="text-xs font-bold uppercase tracking-wider text-slate-400 block mb-2">
-                      01 / PROBLEM
-                    </span>
-                    <p className="text-sm text-slate-400">
-                      Tribal knowledge, undocumented workflows, and unclear
-                      accountability.
-                    </p>
-                  </div>
-                  <div className="p-4 rounded-xl bg-slate-900/50 border border-slate-800">
-                    <span className="text-xs font-bold uppercase tracking-wider text-blue-400 block mb-2">
-                      02 / SOLUTION
-                    </span>
-                    <p className="text-sm text-slate-200">
-                      SOP library, BRD/FRD documentation, workflow digitization, and
-                      KPI frameworks.
-                    </p>
-                  </div>
-                  <div className="p-4 rounded-xl bg-blue-500/10 border border-blue-500/20">
-                    <span className="text-xs font-bold uppercase tracking-wider text-blue-400 block mb-2">
-                      03 / OUTCOME
-                    </span>
-                    <p className="text-sm text-blue-400 font-medium">
-                      Repeatable, scalable operations that run independently of any
-                      single person.
-                    </p>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-        </section>
-        {/* 5. HOW WE WORK (4 steps) */}
-        <section className="py-20">
-          <div className="max-w-7xl mx-auto px-6 md:px-12">
-            <div className="max-w-2xl mb-14">
-              <span className="text-xs font-bold uppercase tracking-wider text-blue-400 block mb-2">
-                04 // HOW WE WORK
-              </span>
-              <h2 className="text-3xl md:text-4xl font-bold text-white">
-                A systematic 4-step engagement model.
-              </h2>
-            </div>
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-              <div className="bg-slate-900/30 border border-slate-800 rounded-2xl p-6">
-                <span className="text-lg font-bold text-blue-400 block mb-4">
-                  01
-                </span>
-                <h3 className="text-xl font-bold text-white mb-2">
-                  Understand your business problem
-                </h3>
-                <p className="text-sm text-slate-400">
-                  Discovery call to map bottlenecks, manual work, and operational
-                  goals.
-                </p>
-              </div>
-              <div className="bg-slate-900/30 border border-slate-800 rounded-2xl p-6">
-                <span className="text-lg font-bold text-blue-400 block mb-4">
-                  02
-                </span>
-                <h3 className="text-xl font-bold text-white mb-2">
-                  Identify the right system to build
-                </h3>
-                <p className="text-sm text-slate-400">
-                  Define architecture, data flows, and clear ROI before writing
-                  code.
-                </p>
-              </div>
-              <div className="bg-slate-900/30 border border-slate-800 rounded-2xl p-6">
-                <span className="text-lg font-bold text-blue-400 block mb-4">
-                  03
-                </span>
-                <h3 className="text-xl font-bold text-white mb-2">
-                  Build, integrate, implement
-                </h3>
-                <p className="text-sm text-slate-400">
-                  Deploy into your live operations with team training and SOP
-                  documentation.
-                </p>
-              </div>
-              <div className="bg-slate-900/30 border border-slate-800 rounded-2xl p-6">
-                <span className="text-lg font-bold text-blue-400 block mb-4">
-                  04
-                </span>
-                <h3 className="text-xl font-bold text-white mb-2">
-                  Monitor, optimize, support
-                </h3>
-                <p className="text-sm text-slate-400">
-                  Ongoing reliability and iteration — monthly or on demand.
-                </p>
-              </div>
-            </div>
-          </div>
-        </section>
-        {/* 6. MONTHLY RELATIONSHIPS */}
-        <section className="py-20 border-y border-slate-800 bg-slate-900/20">
-          <div className="max-w-7xl mx-auto px-6 md:px-12">
-            <div className="max-w-3xl mb-12">
-              <span className="text-xs font-bold uppercase tracking-wider text-blue-400 block mb-2">
-                05 // MONTHLY RELATIONSHIPS
-              </span>
-              <h2 className="text-3xl md:text-4xl font-bold text-white">
-                Built to last, supported continuously.
-              </h2>
-            </div>
-            {/* 3 Engagement Tiers */}
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-12">
-              <div className="bg-slate-900/30 border border-slate-800 rounded-2xl p-6">
-                <span className="text-xs font-bold uppercase tracking-wider text-blue-400 block mb-2">
-                  PHASE 01
-                </span>
-                <h3 className="text-xl font-bold text-white mb-2">
-                  One-time implementation
-                </h3>
-                <p className="text-sm text-slate-400">
-                  We architect, build, and launch your core operational system.
-                </p>
-              </div>
-              <div className="bg-slate-900/30 border border-slate-800 rounded-2xl p-6">
-                <span className="text-xs font-bold uppercase tracking-wider text-blue-400 block mb-2">
-                  PHASE 02
-                </span>
-                <h3 className="text-xl font-bold text-white mb-2">
-                  Monthly management
-                </h3>
-                <p className="text-sm text-slate-400">
-                  We keep your systems running, reconciled, backed up, and accurate.
-                </p>
-              </div>
-              <div className="bg-slate-900/30 border border-slate-800 rounded-2xl p-6">
-                <span className="text-xs font-bold uppercase tracking-wider text-blue-400 block mb-2">
-                  PHASE 03
-                </span>
-                <h3 className="text-xl font-bold text-white mb-2">
-                  Advisory engagement
-                </h3>
-                <p className="text-sm text-slate-400">
-                  We continuously improve workflows, KPIs, and automation coverage.
-                </p>
-              </div>
-            </div>
-            {/* 8 Ongoing Management Areas */}
-            <div className="bg-slate-900/30 border border-slate-800 rounded-2xl p-6 md:p-8">
-              <span className="text-xs font-bold uppercase tracking-wider text-slate-400 block mb-6">
-                8 ONGOING MANAGEMENT AREAS
-              </span>
-              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-                <div className="flex items-center gap-3 p-3 rounded-xl bg-slate-900/50 border border-slate-800">
-                  <span className="text-blue-400 text-[20px]">
-                    <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z" />
-                    </svg>
-                  </span>
-                  <span className="text-sm font-medium text-slate-200">
-                    Business MIS Management
-                  </span>
-                </div>
-                <div className="flex items-center gap-3 p-3 rounded-xl bg-slate-900/50 border border-slate-800">
-                  <span className="text-blue-400 text-[20px]">
-                    <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
-                    </svg>
-                  </span>
-                  <span className="text-sm font-medium text-slate-200">
-                    Reconciliation Support
-                  </span>
-                </div>
-                <div className="flex items-center gap-3 p-3 rounded-xl bg-slate-900/50 border border-slate-800">
-                  <span className="text-blue-400 text-[20px]">
-                    <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z" />
-                    </svg>
-                  </span>
-                  <span className="text-sm font-medium text-slate-200">
-                    Analytics Management
-                  </span>
-                </div>
-                <div className="flex items-center gap-3 p-3 rounded-xl bg-slate-900/50 border border-slate-800">
-                  <span className="text-blue-400 text-[20px]">
-                    <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z" />
-                    </svg>
-                  </span>
-                  <span className="text-sm font-medium text-slate-200">
-                    CRM Management
-                  </span>
-                </div>
-                <div className="flex items-center gap-3 p-3 rounded-xl bg-slate-900/50 border border-slate-800">
-                  <span className="text-blue-400 text-[20px]">
-                    <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M21 12a9 9 0 01-9 9m9-9a9 9 0 00-9-9m9 9H3m9 9a9 9 0 01-9-9m9 9c1.657 0 3-4.03 3-9s-1.343-9-3-9m0 18c-1.657 0-3-4.03-3-9s1.343-9 3-9m-9 9a9 9 0 019-9" />
-                    </svg>
-                  </span>
-                  <span className="text-sm font-medium text-slate-200">
-                    Website Maintenance
-                  </span>
-                </div>
-                <div className="flex items-center gap-3 p-3 rounded-xl bg-slate-900/50 border border-slate-800">
-                  <span className="text-blue-400 text-[20px]">
-                    <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z" />
-                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
-                    </svg>
-                  </span>
-                  <span className="text-sm font-medium text-slate-200">
-                    Automation Support
-                  </span>
-                </div>
-                <div className="flex items-center gap-3 p-3 rounded-xl bg-slate-900/50 border border-slate-800">
-                  <span className="text-blue-400 text-[20px]">
-                    <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6" />
-                    </svg>
-                  </span>
-                  <span className="text-sm font-medium text-slate-200">
-                    Business Performance Review
-                  </span>
-                </div>
-                <div className="flex items-center gap-3 p-3 rounded-xl bg-slate-900/50 border border-slate-800">
-                  <span className="text-blue-400 text-[20px]">
-                    <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M8.684 13.342C8.886 12.938 9 12.482 9 12c0-.482-.114-.938-.316-1.342m0 2.684a3 3 0 110-2.684m0 2.684l6.632 3.316m-6.632-6l6.632-3.316m0 0a3 3 0 105.367-2.684 3 3 0 00-5.367 2.684zm0 9.316a3 3 0 105.368 2.684 3 3 0 00-5.368-2.684z" />
-                    </svg>
-                  </span>
-                  <span className="text-sm font-medium text-slate-200">
-                    Digital Presence Management
-                  </span>
-                </div>
-              </div>
-            </div>
-          </div>
-        </section>
-        {/* 7. ABOUT / WHO WE ARE */}
-        <section className="py-20" id="about">
-          <div className="max-w-4xl mx-auto px-6 md:px-12 text-center">
-            <span className="text-xs font-bold uppercase tracking-wider text-blue-400 block mb-3">
-              06 // ABOUT / WHO WE ARE
-            </span>
-            <blockquote className="text-3xl md:text-4xl font-bold text-white">
-              "We don't sell software. We build systems that make businesses work
-              better. Every engagement starts with a business problem, not a tool."
-            </blockquote>
-          </div>
-        </section>
-        {/* 7.5 PERSONAL PROJECTS */}
-        <section className="py-20 border-y border-slate-800 bg-slate-900/20" id="projects">
-          <div className="max-w-7xl mx-auto px-6 md:px-12">
-            <div className="max-w-3xl mb-14 text-center">
-              <span className="text-xs font-bold uppercase tracking-wider text-blue-400 block mb-2">
-                07 // PERSONAL PROJECTS
-              </span>
-              <h2 className="text-3xl md:text-4xl font-bold text-white mb-3">
-                Project pages I've built
+              <h2 className="text-4xl md:text-6xl font-bold text-white mb-6">
+                Eight Core Capabilities
+                <br />
+                <span className="text-slate-400 font-normal text-2xl md:text-3xl">Engineered for Measurable Outcomes</span>
               </h2>
               <p className="text-lg text-slate-400 max-w-2xl mx-auto">
-                My current homepages and project pages — each one a live system built
-                to solve a specific problem. Explore them below.
+                From daily reconciliation to AI-powered marketing intelligence — 
+                each capability is a production-ready system, not a prototype.
               </p>
-            </div>
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mb-14">
-              <a
-                href="/"
-                className="group relative block bg-slate-900/30 border border-slate-800 rounded-2xl p-6 hover:bg-slate-900/50 transition-all duration-200"
-              >
-                <div className="absolute inset-0 bg-gradient-to-br from-blue-500/10 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 rounded-2xl pointer-events-none" />
-                <span className="text-blue-400 mb-4 block text-[32px]">
-                  <svg className="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6" />
-                  </svg>
-                </span>
-                <h3 className="text-xl font-bold text-white mb-2 group-hover:text-blue-400 transition-colors">
-                  Builder Homepage
-                </h3>
-                <p className="text-sm text-slate-400">
-                  Business systems and operations builder landing page.
-                </p>
-                <span className="mt-4 inline-flex items-center gap-1 text-blue-400 font-medium">
-                  Open project
-                  <ChevronRight className="w-4 h-4" />
-                </span>
-              </a>
-              <a
-                href="#contact"
-                className="group relative block bg-slate-900/30 border border-slate-800 rounded-2xl p-6 hover:bg-slate-900/50 transition-all duration-200"
-              >
-                <div className="absolute inset-0 bg-gradient-to-br from-blue-500/10 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 rounded-2xl pointer-events-none" />
-                <span className="text-blue-400 mb-4 block text-[32px]">
-                  <svg className="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
-                  </svg>
-                </span>
-                <h3 className="text-xl font-bold text-white mb-2 group-hover:text-blue-400 transition-colors">
-                  Contact &amp; Systems Review
-                </h3>
-                <p className="text-sm text-slate-400">
-                  Systems review enquiry page with engagement models.
-                </p>
-                <span className="mt-4 inline-flex items-center gap-1 text-blue-400 font-medium">
-                  Open project
-                  <ChevronRight className="w-4 h-4" />
-                </span>
-              </a>
-              <a
-                href="#projects"
-                className="group relative block bg-slate-900/30 border border-slate-800 rounded-2xl p-6 hover:bg-slate-900/50 transition-all duration-200"
-              >
-                <div className="absolute inset-0 bg-gradient-to-br from-blue-500/10 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 rounded-2xl pointer-events-none" />
-                <span className="text-blue-400 mb-4 block text-[32px]">
-                  <svg className="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M3 7v10a2 2 0 002 2h14a2 2 0 002-2V9a2 2 0 00-2-2h-6l-2-2H5a2 2 0 00-2 2z" />
-                  </svg>
-                </span>
-                <h3 className="text-xl font-bold text-white mb-2 group-hover:text-blue-400 transition-colors">
-                  Project Gallery
-                </h3>
-                <p className="text-sm text-slate-400">
-                  Collection of personal project pages and demos.
-                </p>
-                <span className="mt-4 inline-flex items-center gap-1 text-blue-400 font-medium">
-                  Open project
-                  <ChevronRight className="w-4 h-4" />
-                </span>
-              </a>
-            </div>
-            <div className="flex justify-center">
-              <a
-                href="#contact"
-                className="inline-flex items-center justify-center gap-2 px-8 py-4 rounded-xl bg-blue-600 hover:bg-blue-500 text-white font-bold transition-all shadow-[0_0_20px_rgba(37,99,235,0.3)] active:scale-95"
-              >
-                <span>View All Projects</span>
-                <ArrowRight className="w-4 h-4" />
-              </a>
-            </div>
+            </motion.div>
+
+            <motion.div
+              initial="hidden"
+              whileInView="visible"
+              viewport={{ once: true, margin: "-100px" }}
+              variants={containerVariants}
+              className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"
+            >
+              {[
+                {
+                  id: 1,
+                  icon: RefreshCw,
+                  color: "blue",
+                  title: "Business Process Automation",
+                  tagline: "Repetitive daily operations run automatically",
+                  problems: ["Daily sales/payment reconciliation", "Monthly closing & invoice chasing", "Expense approvals & task follow-ups"],
+                  solution: "Daily Reconciliation Engine — sales vs collection mismatch detector with exception reports"
+                },
+                {
+                  id: 2,
+                  icon: BarChart2,
+                  color: "cyan",
+                  title: "Business Intelligence & Analytics",
+                  tagline: "Decisions from data, not spreadsheets",
+                  problems: ["No CEO dashboard or consolidated view", "Hidden margins & weak sales visibility", "No customer retention view"],
+                  solution: "CEO Command Center — consolidated business health dashboard"
+                },
+                {
+                  id: 3,
+                  icon: TrendingUp,
+                  color: "emerald",
+                  title: "Digital Measurement & Marketing Intelligence",
+                  tagline: "Know what marketing actually returns",
+                  problems: ["Unknown campaign ROI & lead source mystery", "No UTM governance", "Broken event tracking"],
+                  solution: "Marketing Attribution System — campaign-to-revenue reporting"
+                },
+                {
+                  id: 4,
+                  icon: Globe,
+                  color: "purple",
+                  title: "Websites & Digital Infrastructure",
+                  tagline: "On-demand digital foundation",
+                  problems: ["No website or slow legacy site", "No lead capture or CRM connection", "Expensive SaaS website lock-in"],
+                  solution: "Website in 48–72 hours, custom business sites, CRM-connected sites"
+                },
+                {
+                  id: 5,
+                  icon: Users,
+                  color: "pink",
+                  title: "CRM & Lead Management",
+                  tagline: "Never lose an enquiry",
+                  problems: ["Leads fall through cracks", "No structured follow-up system", "No pipeline visibility"],
+                  solution: "Smart Sales Pipeline — lead capture, auto-assignment, follow-up reminders, conversion reporting"
+                },
+                {
+                  id: 6,
+                  icon: Lock,
+                  color: "amber",
+                  title: "Private Infrastructure & Technology",
+                  tagline: "Technology the client owns",
+                  problems: ["Locked into SaaS with no data control", "No dedicated internal tools", "Costly monthly per-seat subscriptions"],
+                  solution: "Private Business Stack — self-hosted CRM, internal dashboard, private VPS, backups, remote access"
+                },
+                {
+                  id: 7,
+                  icon: ZapIcon,
+                  color: "orange",
+                  title: "Digital Presence & Social Media",
+                  tagline: "Consistent visibility without the noise",
+                  problems: ["No structured content plan", "Inactive social profiles", "Missing local Google presence"],
+                  solution: "Monthly Digital Presence Plan — content calendar, posting, reporting"
+                },
+                {
+                  id: 8,
+                  icon: ShieldCheck,
+                  color: "rose",
+                  title: "Business Excellence & Operational Advisory",
+                  tagline: "How the business operates, not just the software",
+                  problems: ["Undocumented work & no SOPs", "Unclear team KPIs", "Recurring operational bottlenecks"],
+                  solution: "Process Transformation — SOP library, BRD/FRD documents, KPI framework, automation roadmap"
+                }
+              ].map((cap, i) => (
+                <motion.div
+                  key={cap.id}
+                  variants={cardVariants}
+                  className="group relative"
+                  style={{ transitionDelay: `${i * 50}ms` }}
+                >
+                  <div className="bg-slate-900/40 border border-slate-800 rounded-3xl p-6 md:p-8 h-full flex flex-col backdrop-blur-xl hover:border-blue-500/30 transition-all duration-500">
+                    {/* Icon */}
+                    <motion.div
+                      whileHover={{ scale: 1.1, rotate: 5 }}
+                      className={`w-14 h-14 rounded-2xl bg-${cap.color}-500/20 border border-${cap.color}-500/30 flex items-center justify-center mb-6 group-hover:bg-${cap.color}-500/30 transition-all`}
+                    >
+                      <cap.icon className={`w-7 h-7 text-${cap.color}-400`} />
+                    </motion.div>
+
+                    {/* Number Badge */}
+                    <motion.div
+                      initial={{ opacity: 0, x: -20 }}
+                      whileInView={{ opacity: 1, x: 0 }}
+                      viewport={{ once: true }}
+                      className="mb-4"
+                    >
+                      <span className="text-xs font-bold uppercase tracking-wider text-blue-400">
+                        CAPABILITY {cap.id.toString().padStart(2, '0')}
+                      </span>
+                    </motion.div>
+
+                    <h3 className="text-xl font-bold text-white mb-2">{cap.title}</h3>
+                    <p className="text-sm text-slate-400 mb-6 flex-1">{cap.tagline}</p>
+
+                    {/* Problems */}
+                    <div className="mb-6">
+                      <p className="text-xs font-bold uppercase tracking-wider text-slate-500 mb-3">THE PROBLEMS</p>
+                      <ul className="space-y-2">
+                        {cap.problems.map((problem, pi) => (
+                          <motion.li
+                            key={pi}
+                            initial={{ opacity: 0, x: -10 }}
+                            whileInView={{ opacity: 1, x: 0 }}
+                            viewport={{ once: true }}
+                            transition={{ delay: pi * 0.05 }}
+                            className="flex items-start gap-2 text-sm text-slate-300"
+                          >
+                            <CheckCircle2 className="w-4 h-4 text-emerald-400 flex-shrink-0 mt-0.5" />
+                            <span>{problem}</span>
+                          </motion.li>
+                        ))}
+                      </ul>
+                    </div>
+
+                    {/* Solution */}
+                    <motion.div
+                      initial={{ opacity: 0, y: 10 }}
+                      whileInView={{ opacity: 1, y: 0 }}
+                      viewport={{ once: true }}
+                      className="pt-4 border-t border-slate-800"
+                    >
+                      <p className="text-xs font-bold uppercase tracking-wider text-slate-500 mb-2">THE SOLUTION</p>
+                      <p className="text-sm text-white font-medium leading-relaxed">{cap.solution}</p>
+                    </motion.div>
+                  </div>
+                </motion.div>
+              ))}
+            </motion.div>
           </div>
         </section>
-        {/* 8. CONTACT / CTA */}
-        <section
-          className="py-20 border-t border-slate-800"
-          id="contact"
-        >
-          <div className="max-w-3xl mx-auto px-6 md:px-12">
-            <div className="bg-slate-900/30 border border-slate-800 rounded-2xl p-6 md:p-10">
-              <div className="mb-8">
-                <span className="text-xs font-bold uppercase tracking-wider text-blue-400 block mb-2">
-                  07 // START A CONVERSATION
-                </span>
-                <h2 className="text-3xl md:text-4xl font-bold text-white">
-                  Have a business problem slowing you down?
-                </h2>
+
+        {/* =============================================
+             SECTION 3: WHAT IS THE IMPACT
+             ============================================= */}
+        <section id="impact" className="relative py-32 md:py-48 overflow-hidden">
+          <div className="absolute inset-0 -z-10">
+            <div className="absolute top-0 left-1/2 -translate-x-1/2 w-full h-[400px] bg-gradient-to-b from-purple-500/10 to-transparent blur-3xl" />
+            <div className="absolute bottom-0 right-0 w-[500px] h-[500px] bg-emerald-500/10 rounded-full blur-3xl" />
+          </div>
+
+          <div className="max-w-7xl mx-auto px-6 md:px-12">
+            <motion.div
+              initial={{ opacity: 0, y: 30 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, margin: "-100px" }}
+              className="text-center mb-20"
+            >
+              <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-purple-500/10 border border-purple-500/30 text-purple-400 backdrop-blur-sm mb-6">
+                <span className="w-2 h-2 rounded-full bg-purple-500 animate-pulse" />
+                <span className="text-xs font-bold uppercase tracking-wider">WHAT IS THE IMPACT</span>
               </div>
+              <h2 className="text-4xl md:text-6xl font-bold text-white mb-6">
+                Measurable Results
+                <br />
+                <span className="text-slate-400 font-normal text-2xl md:text-3xl">That Compound Over Time</span>
+              </h2>
+              <p className="text-lg text-slate-400 max-w-2xl mx-auto">
+                Real outcomes from systems deployed across e-commerce, logistics, wellness, and services.
+              </p>
+            </motion.div>
+
+            {/* Impact Metrics Grid */}
+            <motion.div
+              initial="hidden"
+              whileInView="visible"
+              viewport={{ once: true, margin: "-100px" }}
+              variants={containerVariants}
+              className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-20"
+            >
+              {[
+                { value: "₹3L/mo", label: "Operational Cost Savings", desc: "Recovered through Python, SQL & n8n workflow automation", color: "blue", icon: TrendingUp },
+                { value: "90%", label: "Manual Effort Eliminated", desc: "25+ automated workflows replacing operational overhead", color: "cyan", icon: CheckCircle2 },
+                { value: "₹1Cr→₹5L", label: "Shipment Losses Cut", desc: "Proactive tracking & fraud detection at Flipkart", color: "emerald", icon: Shield },
+                { value: "28%", label: "Conversion Improvement", desc: "Funnel optimization across Meta Ads, Shopify & CRM", color: "purple", icon: LineChart }
+              ].map((metric, i) => (
+                <motion.div
+                  key={metric.label}
+                  variants={cardVariants}
+                  className="group relative p-6 md:p-8 bg-slate-900/40 border border-slate-800 rounded-3xl hover:border-blue-500/30 transition-all"
+                >
+                  <motion.div
+                    whileHover={{ scale: 1.1 }}
+                    className={`w-14 h-14 rounded-2xl bg-${metric.color}-500/20 border border-${metric.color}-500/30 flex items-center justify-center mb-6`}
+                  >
+                    <metric.icon className={`w-7 h-7 text-${metric.color}-400`} />
+                  </motion.div>
+                  <motion.div
+                    initial={{ opacity: 0, scale: 0.8 }}
+                    whileInView={{ opacity: 1, scale: 1 }}
+                    viewport={{ once: true }}
+                    className="text-4xl md:text-5xl font-bold bg-gradient-to-r from-white to-slate-300 bg-clip-text text-transparent mb-2"
+                  >
+                    {metric.value}
+                  </motion.div>
+                  <h4 className="text-lg font-bold text-white mb-2">{metric.label}</h4>
+                  <p className="text-sm text-slate-400">{metric.desc}</p>
+                </motion.div>
+              ))}
+            </motion.div>
+
+            {/* Case Studies / Impact Stories */}
+            <motion.div
+              initial={{ opacity: 0, y: 30 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, margin: "-100px" }}
+              className="space-y-8"
+            >
+              <h3 className="text-2xl md:text-3xl font-bold text-white text-center mb-12">
+                Impact Stories
+              </h3>
+
+              <motion.div
+                variants={containerVariants}
+                className="grid md:grid-cols-2 gap-6"
+              >
+                {[
+                  {
+                    company: "Flipkart",
+                    role: "Executive Data Analyst",
+                    period: "Apr 2024 – Apr 2025",
+                    metrics: [
+                      { label: "Shipment Losses", value: "₹1Cr → ₹5L", change: "-99.5%" },
+                      { label: "Customer Satisfaction", value: "6.4 → 9.3/10", change: "+45%" },
+                      { label: "Return Rates", value: "-22%", change: "improved" },
+                      { label: "Manual Hours Saved", value: "4 hrs/day", change: "automated" }
+                    ],
+                    tech: ["Pandas", "Power BI", "Google Sheets", "Logistics Analytics"],
+                    color: "amber"
+                  },
+                  {
+                    company: "Laiqa Wellness",
+                    role: "Business Analyst",
+                    period: "Apr 2025 – May 2026",
+                    metrics: [
+                      { label: "Cost Savings", value: "₹3L/month", change: "automated" },
+                      { label: "Manual Effort", value: "-90%", change: "25+ workflows" },
+                      { label: "Revenue Growth", value: "2×", change: "AI + analytics" },
+                      { label: "Conversion Rate", value: "+28%", change: "funnel optimized" }
+                    ],
+                    tech: ["n8n", "Meta Ads", "Shopify", "Razorpay", "SQL", "GA4"],
+                    color: "cyan"
+                  }
+                ].map((story, i) => (
+                  <motion.div
+                    key={story.company}
+                    variants={cardVariants}
+                    className="group relative bg-slate-900/40 border border-slate-800 rounded-3xl p-6 md:p-8 hover:border-blue-500/30 transition-all"
+                  >
+                    <div className="flex items-start justify-between mb-6">
+                      <div>
+                        <div className="flex items-center gap-2 mb-2">
+                          <span className={`px-3 py-1 rounded-full bg-${story.color}-500/20 border border-${story.color}-500/30 text-${story.color}-400 text-xs font-bold uppercase tracking-wider`}>
+                            {story.company}
+                          </span>
+                          <span className="text-xs text-slate-500">{story.period}</span>
+                        </div>
+                        <h4 className="text-xl font-bold text-white">{story.role}</h4>
+                      </div>
+                    </div>
+
+                    <div className="grid grid-cols-2 gap-4 mb-6">
+                      {story.metrics.map((m, mi) => (
+                        <motion.div
+                          key={m.label}
+                          initial={{ opacity: 0, y: 10 }}
+                          whileInView={{ opacity: 1, y: 0 }}
+                          viewport={{ once: true }}
+                          transition={{ delay: mi * 0.05 }}
+                          className="bg-slate-900/50 border border-slate-800 rounded-2xl p-4"
+                        >
+                          <p className="text-xs text-slate-500 uppercase tracking-wider mb-1">{m.label}</p>
+                          <p className="text-2xl font-bold text-white">{m.value}</p>
+                          <p className="text-xs text-emerald-400 font-bold uppercase">{m.change}</p>
+                        </motion.div>
+                      ))}
+                    </div>
+
+                    <div className="flex flex-wrap gap-2">
+                      {story.tech.map((t, ti) => (
+                        <motion.span
+                          key={t}
+                          initial={{ opacity: 0, scale: 0.8 }}
+                          whileInView={{ opacity: 1, scale: 1 }}
+                          viewport={{ once: true }}
+                          transition={{ delay: ti * 0.03 }}
+                          className="px-3 py-1 bg-slate-900/60 border border-slate-700 rounded-full text-xs text-slate-300 font-mono"
+                        >
+                          {t}
+                        </motion.span>
+                      ))}
+                    </div>
+                  </motion.div>
+                ))}
+              </motion.div>
+
+              {/* Engagement Model Impact */}
+              <motion.div
+                initial={{ opacity: 0, y: 30 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, margin: "-100px" }}
+                className="mt-16"
+              >
+                <h3 className="text-2xl md:text-3xl font-bold text-white text-center mb-12">
+                  How We Deliver Impact — Continuously
+                </h3>
+                <motion.div
+                  variants={containerVariants}
+                  className="grid md:grid-cols-3 gap-6"
+                >
+                  {[
+                    { phase: "PHASE 01", title: "One-Time Implementation", desc: "Architect, build, and launch your core operational system in weeks, not months.", icon: Rocket, color: "blue" },
+                    { phase: "PHASE 02", title: "Monthly Management", desc: "Systems stay running, reconciled, backed up, and accurate — zero maintenance burden.", icon: Cog, color: "cyan" },
+                    { phase: "PHASE 03", title: "Advisory Engagement", desc: "Continuous workflow improvement, KPI refinement, and automation expansion.", icon: TrendingUp, color: "emerald" }
+                  ].map((phase, i) => (
+                    <motion.div
+                      key={phase.phase}
+                      variants={cardVariants}
+                      className="relative bg-slate-900/40 border border-slate-800 rounded-3xl p-8"
+                    >
+                      <div className="absolute -top-3 left-8 px-3 py-1 bg-slate-900 border border-slate-800 rounded-full text-xs font-bold text-blue-400">
+                        {phase.phase}
+                      </div>
+                      <div className="pt-4">
+                        <div className={`w-14 h-14 rounded-2xl bg-${phase.color}-500/20 border border-${phase.color}-500/30 flex items-center justify-center mb-6`}>
+                          <phase.icon className={`w-7 h-7 text-${phase.color}-400`} />
+                        </div>
+                        <h4 className="text-xl font-bold text-white mb-3">{phase.title}</h4>
+                        <p className="text-slate-400 leading-relaxed">{phase.desc}</p>
+                      </div>
+                    </motion.div>
+                  ))}
+                </motion.div>
+              </motion.div>
+            </motion.div>
+          </div>
+        </section>
+
+        {/* =============================================
+             CONTACT / CTA SECTION
+             ============================================= */}
+        <section id="contact" className="relative py-32 md:py-48 overflow-hidden">
+          <div className="absolute inset-0 -z-10">
+            <div className="absolute top-0 left-1/2 -translate-x-1/2 w-full h-[400px] bg-gradient-to-b from-blue-500/10 to-transparent blur-3xl" />
+          </div>
+
+          <div className="max-w-3xl mx-auto px-6 md:px-12 text-center">
+            <motion.div
+              initial={{ opacity: 0, y: 30 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, margin: "-100px" }}
+              className="space-y-8"
+            >
+              <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-blue-500/10 border border-blue-500/30 text-blue-400 backdrop-blur-sm">
+                <span className="w-2 h-2 rounded-full bg-blue-500 animate-pulse" />
+                <span className="text-xs font-bold uppercase tracking-wider">START A CONVERSATION</span>
+              </div>
+              <h2 className="text-4xl md:text-6xl font-bold text-white mb-6">
+                Have a business problem
+                <br />
+                <span className="bg-gradient-to-r from-blue-400 to-emerald-400 bg-clip-text text-transparent">
+                  slowing you down?
+                </span>
+              </h2>
+              <p className="text-lg text-slate-400 max-w-2xl mx-auto">
+                Tell us what's eating your time. We'll review your current operations
+                and map out the right system to fix it — no software pitch, just operational clarity.
+              </p>
+
               {formSuccess ? (
-                <div className="p-4 rounded-xl bg-blue-500/10 border border-blue-500/20 text-blue-400 text-sm">
-                  Thank you. Your systems review request has been received. We will
-                  respond within 1 business day.
-                </div>
+                <motion.div
+                  initial={{ opacity: 0, scale: 0.9 }}
+                  animate={{ opacity: 1, scale: 1 }}
+                  className="p-6 md:p-8 bg-emerald-500/10 border border-emerald-500/20 text-emerald-400 rounded-2xl"
+                >
+                  <CheckCircle2 className="w-12 h-12 mx-auto mb-4" />
+                  <h3 className="text-xl font-bold mb-2">Systems Review Requested</h3>
+                  <p className="text-slate-400">We've received your brief. Our team will follow up within 1 business day.</p>
+                </motion.div>
               ) : (
-                <form className="space-y-5" id="systems-review-form" onSubmit={handleSubmit}>
+                <form onSubmit={handleSubmit} className="space-y-5">
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
                     <div>
-                      <label
-                        className="block text-xs font-bold uppercase tracking-wider text-slate-400 mb-1.5"
-                        htmlFor="name"
-                      >
-                        Name
-                      </label>
                       <input
-                        className="w-full rounded-xl border border-slate-700 bg-slate-900/50 px-4 py-2.5 text-white placeholder:text-slate-500 focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20 focus:outline-none"
-                        id="name"
-                        name="name"
-                        placeholder="Jane Doe"
-                        required=""
-                        type="text"
+                        className="w-full rounded-xl border border-slate-700 bg-slate-900/50 px-4 py-3 text-white placeholder:text-slate-500 focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20 focus:outline-none"
+                        id="name" name="name" placeholder="Jane Doe" required
                       />
                     </div>
                     <div>
-                      <label
-                        className="block text-xs font-bold uppercase tracking-wider text-slate-400 mb-1.5"
-                        htmlFor="business"
-                      >
-                        Business
-                      </label>
                       <input
-                        className="w-full rounded-xl border border-slate-700 bg-slate-900/50 px-4 py-2.5 text-white placeholder:text-slate-500 focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20 focus:outline-none"
-                        id="business"
-                        name="business"
-                        placeholder="Acme Operations Ltd."
-                        required=""
-                        type="text"
+                        className="w-full rounded-xl border border-slate-700 bg-slate-900/50 px-4 py-3 text-white placeholder:text-slate-500 focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20 focus:outline-none"
+                        id="business" name="business" placeholder="Acme Operations Ltd." required
                       />
                     </div>
                   </div>
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
                     <div>
-                      <label
-                        className="block text-xs font-bold uppercase tracking-wider text-slate-400 mb-1.5"
-                        htmlFor="email"
-                      >
-                        Email
-                      </label>
                       <input
-                        className="w-full rounded-xl border border-slate-700 bg-slate-900/50 px-4 py-2.5 text-white placeholder:text-slate-500 focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20 focus:outline-none"
-                        id="email"
-                        name="email"
-                        placeholder="jane@acme.com"
-                        required=""
-                        type="email"
+                        className="w-full rounded-xl border border-slate-700 bg-slate-900/50 px-4 py-3 text-white placeholder:text-slate-500 focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20 focus:outline-none"
+                        id="email" name="email" placeholder="jane@acme.com" required type="email"
                       />
                     </div>
                     <div>
-                      <label
-                        className="block text-xs font-bold uppercase tracking-wider text-slate-400 mb-1.5"
-                        htmlFor="budget"
-                      >
-                        Budget / Timeline (optional)
-                      </label>
                       <input
-                        className="w-full rounded-xl border border-slate-700 bg-slate-900/50 px-4 py-2.5 text-white placeholder:text-slate-500 focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20 focus:outline-none"
-                        id="budget"
-                        name="budget"
-                        placeholder="e.g. Q2 launch"
-                        type="text"
+                        className="w-full rounded-xl border border-slate-700 bg-slate-900/50 px-4 py-3 text-white placeholder:text-slate-500 focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20 focus:outline-none"
+                        id="budget" name="budget" placeholder="e.g. Q2 launch"
                       />
                     </div>
                   </div>
                   <div>
-                    <label
-                      className="block text-xs font-bold uppercase tracking-wider text-slate-400 mb-1.5"
-                      htmlFor="problem"
-                    >
-                      Main problem
-                    </label>
                     <textarea
-                      className="w-full rounded-xl border border-slate-700 bg-slate-900/50 px-4 py-2.5 text-white placeholder:text-slate-500 focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20 focus:outline-none"
-                      id="problem"
-                      name="problem"
+                      className="w-full rounded-xl border border-slate-700 bg-slate-900/50 px-4 py-3 text-white placeholder:text-slate-500 focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20 focus:outline-none resize-none"
+                      id="problem" name="problem"
                       placeholder="Describe the manual process, reporting gap, or operational bottleneck..."
-                      required=""
-                      rows={4}
-                      defaultValue={""}
+                      required rows={4}
                     />
                   </div>
-                  <button
-                    className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl bg-blue-600 hover:bg-blue-500 text-white font-bold transition-all shadow-[0_0_20px_rgba(37,99,235,0.3)] active:scale-95"
+                  <motion.button
+                    whileHover={{ scale: 1.02 }}
+                    whileTap={{ scale: 0.98 }}
                     type="submit"
+                    className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-8 py-4 rounded-xl bg-blue-600 hover:bg-blue-500 text-white font-bold transition-all shadow-[0_0_30px_rgba(37,99,235,0.4)]"
                   >
-                    <span>Request a systems review</span>
-                    <Send className="w-4 h-4" />
-                  </button>
+                    <span>Request a Systems Review</span>
+                    <Send className="w-5 h-5" />
+                  </motion.button>
                 </form>
               )}
-            </div>
+            </motion.div>
           </div>
         </section>
+
+        <Footer />
       </main>
-      <Footer />
     </div>
   );
 };

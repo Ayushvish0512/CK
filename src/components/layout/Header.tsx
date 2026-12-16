@@ -17,10 +17,11 @@ export function Header({
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
 
   const navItems = [
-    { href: "#services", label: "Services", path: "/homepage#services" },
-    { href: "#solutions", label: "Solutions", path: "/homepage#solutions" },
-    { href: "#about", label: "About", path: "/homepage#about" },
-    { href: "#contact", label: "Contact", path: "/homepage#contact" },
+    { href: "/homepage#what-i-do", label: "What I Do", path: "/homepage#what-i-do" },
+    { href: "/homepage#impact", label: "Impact", path: "/homepage#impact" },
+    { href: "/homepage#about", label: "About", path: "/homepage#about" },
+    { href: "/projects", label: "Projects", path: "/projects" },
+    { href: "/homepage#contact", label: "Contact", path: "/homepage#contact" },
   ];
 
   const isActive = (path: string) =>
@@ -70,7 +71,7 @@ export function Header({
 
       {isMobileMenuOpen && (
         <div
-          className="hidden md:hidden bg-surface-container-lowest px-6 pb-6 pt-2 space-y-3 border-t border-outline-variant"
+          className={`md:hidden bg-surface-container-lowest px-6 pb-6 pt-2 space-y-3 border-t border-outline-variant`}
         >
           {navItems.map((item) => (
             <Link
