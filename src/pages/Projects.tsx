@@ -179,26 +179,26 @@ const ProjectsPage = () => {
             </div>
             <div className="grid grid-cols-1 md:grid-cols-2 gap-6 md:gap-8">
               {featuredProjects.map((project) => (
-                <article key={project.id} className="bg-white border-2 border-[#1A1A1A] brutal-shadow-lg overflow-hidden flex flex-col min-h-[520px] md:min-h-[500px]">
+                <article key={project.id} className="bg-white border-2 border-[#1A1A1A] brutal-shadow-lg overflow-hidden flex flex-col h-full">
                   <Link
                     to={project.link}
-                    className="block p-6 md:p-8 flex flex-col h-full flex-1 min-h-0 text-decoration-none transition-colors hover:border-[#F5C400]"
+                    className="block p-6 md:p-8 flex flex-col flex-1 text-decoration-none transition-colors hover:border-[#F5C400]"
                   >
-                    <div className="flex flex-col md:flex-row md:items-start gap-4 md:gap-6 min-w-0">
-                      <div className="w-16 h-16 md:w-20 md:h-20 flex-shrink-0 border-2 border-[#1A1A1A] flex items-center justify-center" style={{ backgroundColor: project.color }}>
+                    <div className="flex flex-col md:flex-row md:items-start gap-4 md:gap-6 min-w-0 flex-1">
+                      <div className="w-16 h-16 md:w-20 md:h-20 border-2 border-[#1A1A1A] flex items-center justify-center flex-shrink-0" style={{ backgroundColor: project.color }}>
                         <span className="material-symbols-outlined text-2xl md:text-3xl" style={{ color: getIconColor(project.color) }}>
                           {getIcon(project.color)}
                         </span>
                       </div>
-                      <div className="flex-1 flex flex-col justify-between min-w-0">
-                        <div className="min-w-0">
-                          <div className="inline-flex items-center gap-2 px-3 py-1 border-2 border-[#1A1A1A] font-headline font-bold text-xs uppercase mb-4 w-fit" style={{ backgroundColor: project.color, color: getIconColor(project.color) }}>
+                      <div className="flex-1 flex flex-col justify-between min-w-0 flex-1">
+                        <div>
+                          <div className="inline-flex items-center gap-2 px-3 py-1 border-2 border-[#1A1A1A] font-headline font-bold text-xs uppercase mb-4 w-fit max-w-full break-words whitespace-normal" style={{ backgroundColor: project.color, color: getIconColor(project.color) }}>
                             {project.category}
                           </div>
-                          <h3 className="font-headline font-bold text-xl md:text-2xl uppercase leading-tight mb-3 text-[#1A1A1A] truncate">
+                          <h3 className="font-headline font-bold text-xl md:text-2xl uppercase leading-tight mb-3 text-[#1A1A1A] break-words">
                             {project.title}
                           </h3>
-                          <p className="text-sm md:text-base text-[#4A4A4A] leading-relaxed mb-6 flex-1 min-h-[60px] overflow-hidden">
+                          <p className="text-sm md:text-base text-[#4A4A4A] leading-relaxed mb-6">
                             {project.description}
                           </p>
                         </div>
@@ -226,13 +226,13 @@ const ProjectsPage = () => {
                       </div>
                     </div>
                   </Link>
-                  <div className="bg-[#E8E6DF] border-t-2 border-[#1A1A1A] p-4 md:p-6 grid grid-cols-3 gap-2 md:gap-4 flex-shrink-0 min-h-[120px]">
+                  <div className="bg-[#E8E6DF] border-t-2 border-[#1A1A1A] p-4 md:p-6 grid grid-cols-3 gap-2 md:gap-4">
                     {project.metrics.map((metric) => (
                       <div key={metric.label} className="text-center min-w-0">
                         <div className="font-headline font-black text-2xl md:text-3xl tabular-nums mb-1" style={{ color: project.color }}>
                           {metric.value}
                         </div>
-                        <div className="font-headline text-[9px] md:text-[10px] font-bold uppercase tracking-wider text-[#4A4A4A] leading-snug whitespace-normal break-words">
+                        <div className="font-headline text-[9px] md:text-[10px] font-bold uppercase tracking-wider text-[#4A4A4A] leading-snug break-words">
                           {metric.label}
                         </div>
                       </div>
@@ -248,28 +248,28 @@ const ProjectsPage = () => {
         <section id="projects" className="max-w-7xl mx-auto px-6 md:px-12 py-16 md:py-24">
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 md:gap-8">
             {regularProjects.map((project) => (
-              <article key={project.id} className="bg-white border-2 border-[#1A1A1A] brutal-shadow overflow-hidden flex flex-col transition-all hover:border-[#F5C400] min-h-[400px] md:min-h-[380px] lg:min-h-[360px]">
+              <article key={project.id} className="bg-white border-2 border-[#1A1A1A] brutal-shadow overflow-hidden flex flex-col justify-between transition-all hover:border-[#F5C400] h-full">
                 <Link
                   to={project.link}
-                  className="block p-5 md:p-6 flex flex-col h-full flex-1 min-h-0"
+                  className="block p-5 md:p-6 flex flex-col flex-1"
                 >
-                  <div className="mb-4">
+                  <div>
                     <div className="inline-flex items-center gap-2 px-3 py-1 border-2 border-[#1A1A1A] font-headline font-bold text-xs uppercase mb-3 w-fit" style={{ backgroundColor: project.color, color: getIconColor(project.color) }}>
                       {project.category}
                     </div>
-                    <div className="w-12 h-12 border-2 border-[#1A1A1A] flex items-center justify-center mb-4" style={{ backgroundColor: project.color }}>
+                    <div className="w-fit h-fit border-2 border-[#1A1A1A] flex items-center justify-center mb-4 px-3 py-2" style={{ backgroundColor: project.color }}>
                       <span className="material-symbols-outlined text-2xl" style={{ color: getIconColor(project.color) }}>
                         {getIcon(project.color)}
                       </span>
                     </div>
-                    <h3 className="font-headline font-bold text-lg uppercase mb-2 text-[#1A1A1A] truncate">
+                    <h3 className="font-headline font-bold text-lg uppercase mb-2 text-[#1A1A1A] leading-tight break-words">
                       {project.title}
                     </h3>
-                    <p className="text-sm text-[#4A4A4A] mb-4 flex-1 leading-relaxed line-clamp-2">
+                    <p className="text-sm text-[#4A4A4A] mb-4 leading-relaxed">
                       {project.tagline}
                     </p>
                   </div>
-                  <div className="flex flex-wrap gap-1.5 mb-4">
+                  <div className="flex flex-wrap gap-1.5 mt-auto pt-2">
                     {project.tech.slice(0, 4).map((t) => (
                       <span key={t} className="px-2 py-1 border-2 border-[#1A1A1A] bg-white text-[10px] font-mono font-bold uppercase text-[#1A1A1A] whitespace-nowrap">
                         {t}
@@ -282,14 +282,14 @@ const ProjectsPage = () => {
                     )}
                   </div>
                 </Link>
-                <div className="border-t-2 border-[#1A1A1A] p-3 bg-[#E8E6DF] flex items-center justify-between flex-wrap gap-2 flex-shrink-0 min-h-[80px]">
-                  <div className="grid grid-cols-3 gap-2 text-center min-w-0 flex-1">
+                <div className="border-t-2 border-[#1A1A1A] p-4 bg-[#E8E6DF] flex flex-col gap-3">
+                  <div className="grid grid-cols-3 gap-2 text-center">
                     {project.metrics.map((metric) => (
                       <div key={metric.label} className="min-w-0">
                         <div className="font-headline font-black text-lg tabular-nums" style={{ color: project.color }}>
                           {metric.value}
                         </div>
-                        <div className="font-headline text-[8px] font-bold uppercase tracking-wider text-[#4A4A4A] leading-snug">
+                        <div className="font-headline text-[9px] font-bold uppercase tracking-wider text-[#4A4A4A] leading-snug break-words">
                           {metric.label}
                         </div>
                       </div>
@@ -297,7 +297,7 @@ const ProjectsPage = () => {
                   </div>
                   <Link
                     to={project.link}
-                    className="font-headline font-bold text-xs uppercase text-[#4A4A4A] hover:text-[#1A1A1A] inline-flex items-center gap-1 transition-colors px-3 py-1.5 border-2 border-transparent hover:border-[#1A1A1A] whitespace-nowrap shrink-0"
+                    className="w-full text-center font-headline font-bold text-xs uppercase text-[#1A1A1A] bg-white hover:bg-[#F5C400] transition-colors py-2 border-2 border-[#1A1A1A] inline-flex items-center justify-center gap-1 shadow-sm"
                   >
                     View Details
                     <span className="material-symbols-outlined text-base">arrow_forward</span>
@@ -350,18 +350,18 @@ const ProjectsPage = () => {
                   icon: 'trending_up',
                 },
               ].map((phase) => (
-                <article key={phase.phase} className="bg-white border-2 border-[#1A1A1A] brutal-shadow p-6 md:p-8 relative min-w-0 overflow-hidden min-h-[200px] md:min-h-[220px] flex flex-col">
+                <article key={phase.phase} className="bg-white border-2 border-[#1A1A1A] brutal-shadow p-6 md:p-8 relative min-w-0 overflow-hidden min-h-[240px] md:min-h-[260px] flex flex-col">
                   <div className="absolute -top-3 left-6 md:left-8 px-3 py-1 bg-white border-2 border-[#1A1A1A] font-headline font-bold text-xs uppercase whitespace-nowrap" style={{ color: phase.color }}>
                     {phase.phase}
                   </div>
-                  <div className="pt-4">
+                  <div className="pt-4 flex-1 flex flex-col min-h-0">
                     <div className="w-12 h-12 md:w-14 md:h-14 border-2 border-[#1A1A1A] flex items-center justify-center mb-6 flex-shrink-0" style={{ backgroundColor: phase.color }}>
                       <span className="material-symbols-outlined text-xl md:text-2xl" style={{ color: phase.color === '#1A1A1A' ? '#F5C400' : 'white' }}>
                         {phase.icon}
                       </span>
                     </div>
-                    <h4 className="font-headline font-bold text-lg md:text-xl uppercase mb-3 text-[#1A1A1A]">{phase.title}</h4>
-                    <p className="text-sm text-[#4A4A4A] leading-relaxed">{phase.desc}</p>
+                    <h4 className="font-headline font-bold text-lg md:text-xl uppercase mb-3 text-[#1A1A1A] flex-shrink-0">{phase.title}</h4>
+                    <p className="text-sm text-[#4A4A4A] leading-relaxed flex-1 min-h-0">{phase.desc}</p>
                   </div>
                 </article>
               ))}
