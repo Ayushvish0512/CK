@@ -11,10 +11,17 @@ export default defineConfig(({ mode }) => {
   const isDev = mode === 'development';
   const apiBase = env.OCR_API_URL || (isDev ? 'http://localhost:8000' : 'https://paymnet-image-ocr.com');
   const wsBase = apiBase.replace(/^https?:/, 'wss:');
+  const routinsyncUrl =
+    process.env.ROUTINSYNC_URL ||
+    process.env.ROUTINSYNC_API_URL ||
+    env.ROUTINSYNC_URL ||
+    env.ROUTINSYNC_API_URL ||
+    '';
   return {
     define: {
       'import.meta.env.VITE_API_BASE_URL': JSON.stringify(apiBase),
       'import.meta.env.VITE_WS_BASE_URL': JSON.stringify(wsBase),
+      'import.meta.env.VITE_ROUTINSYNC_URL': JSON.stringify(routinsyncUrl),
     },
     server: {
       host: "::",

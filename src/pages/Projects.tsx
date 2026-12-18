@@ -33,6 +33,18 @@ const canvas = '#F4F3EF';
 const muted = '#E8E6DF';
 const secondary = '#4A4A4A';
 
+const routinsyncUrl =
+  (import.meta.env.VITE_ROUTINSYNC_URL as string | undefined) || '/api/routinesync/';
+
+const heroLinks = [
+  { label: 'Weather ML', href: '/weather', meta: 'Live app', live: true, internal: true },
+  { label: 'SpeakBetter', href: '/speakbetter', meta: 'Live app', live: true, internal: true },
+  { label: 'TinyLLM', href: '/tinyllm', meta: 'Live app', live: true, internal: true },
+  { label: 'RoutineSync', href: routinsyncUrl, meta: 'Live app', live: true, internal: false },
+  { label: 'Wellness AI', href: '/wellness-ai', meta: 'Local · demo unavailable', live: false, internal: true },
+  { label: 'Meta Ads AI', href: '/meta-ads-performance', meta: 'Local · demo unavailable', live: false, internal: true },
+];
+
 const EASE: [number, number, number, number] = [0.22, 1, 0.36, 1];
 
 const projects: Project[] = [
@@ -385,6 +397,68 @@ const ProjectsPage = () => {
                       calendar_month
                     </span>
                   </button>
+                </motion.div>
+
+                <motion.div variants={fadeUp} className="mt-6">
+                  <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
+                    <span className="font-headline text-[10px] font-black uppercase tracking-widest text-[#4A4A4A]">
+                      Project shortcuts
+                    </span>
+                    <span className="font-mono text-[10px] uppercase tracking-widest text-[#4A4A4A]">
+                      4 live · 2 local
+                    </span>
+                  </div>
+                  <div className="flex flex-wrap gap-2">
+                    {heroLinks.map((item) => {
+                      const className =
+                        'inline-flex items-center gap-2 border-2 border-[#1A1A1A] bg-white px-3 py-2 transition-all brutal-shadow-sm hover:bg-[#F5C400]';
+                      const content = (
+                        <>
+                          <span
+                            className={`h-2 w-2 flex-none border-2 border-[#1A1A1A] ${
+                              item.live ? 'bg-emerald-500' : 'bg-[#F5A623]'
+                            }`}
+                            aria-hidden="true"
+                          />
+                          <span className="flex flex-col items-start leading-none">
+                            <span className="font-headline text-[11px] font-black uppercase tracking-tight">
+                              {item.label}
+                            </span>
+                            <span className="font-mono text-[9px] uppercase tracking-widest text-[#4A4A4A]">
+                              {item.meta}
+                            </span>
+                          </span>
+                          <span className="material-symbols-outlined text-base" aria-hidden="true">
+                            {item.internal ? 'arrow_forward' : 'open_in_new'}
+                          </span>
+                        </>
+                      );
+                      return item.internal ? (
+                        <Link
+                          key={item.label}
+                          to={item.href}
+                          className={className}
+                          aria-label={`${item.label} — local build, public demo unavailable; open case study`}
+                        >
+                          {content}
+                        </Link>
+                      ) : (
+                        <a
+                          key={item.label}
+                          href={item.href}
+                          target="_blank"
+                          rel="noreferrer"
+                          className={className}
+                          aria-label={`${item.label} — ${item.meta}`}
+                        >
+                          {content}
+                        </a>
+                      );
+                    })}
+                  </div>
+                  <p className="mt-3 max-w-3xl text-[11px] leading-relaxed text-[#4A4A4A]">
+                    Live projects open to their frontends. Those frontends call backend services through same-origin /api/{"{project}"} routes. Wellness AI and Meta Ads AI are local builds: their case studies are available, but no public demo link is published.
+                  </p>
                 </motion.div>
 
                 <motion.dl
