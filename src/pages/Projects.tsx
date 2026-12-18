@@ -34,7 +34,7 @@ const muted = '#E8E6DF';
 const secondary = '#4A4A4A';
 
 const routinsyncUrl =
-  (import.meta.env.VITE_ROUTINSYNC_URL as string | undefined) || '/api/routinesync/';
+  (import.meta.env.VITE_ROUTINSYNC_URL as string | undefined) || 'https://routine-sync.netlify.app/';
 
 const heroLinks = [
   { label: 'Weather ML', href: '/weather', meta: 'Live app', live: true, internal: true },
