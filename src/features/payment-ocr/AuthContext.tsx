@@ -35,14 +35,10 @@ export const AuthProvider: React.FC<{ children: ReactNode }> = ({ children }) =>
       const res = await fetch(`${API_BASE}/auth/me`, {
         credentials: 'include',
       });
-      console.log('[Auth] refreshUser response:', res.status, res.ok);
       if (res.ok) {
         const userData = await res.json();
-        console.log('[Auth] User data:', userData);
         setUser(userData);
       } else {
-        const text = await res.text();
-        console.log('[Auth] Auth failed:', res.status, text);
         if (res.status === 401) {
           setUser(null);
         }
@@ -132,7 +128,6 @@ export const ProtectedRoute: React.FC<{ children: ReactNode }> = ({ children }) 
     </div>
   );
   if (!user) {
-    console.log('[ProtectedRoute] No user, redirecting to /login');
     return <Navigate to="/login" replace />;
   }
   return <>{children}</>;

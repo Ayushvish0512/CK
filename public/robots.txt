@@ -12,3 +12,5 @@ Allow: /
 
 User-agent: *
 Allow: /
+
+Sitemap: https://weather-project-k72v.onrender.com/sitemap.xml

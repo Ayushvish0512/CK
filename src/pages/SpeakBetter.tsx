@@ -10,8 +10,8 @@ import { Link } from 'react-router-dom';
 const API_BASE_URL = '/api/speakbetter';
 
 const SpeakBetter = () => {
-  const [token, setToken] = useState(localStorage.getItem('token'));
-  const [view, setView] = useState<'landing' | 'app'> (token ? 'app' : 'landing');
+  const [view, setView] = useState<'landing' | 'app'>('landing');
+  const [authChecked, setAuthChecked] = useState(false);
   const [isLogin, setIsLogin] = useState(true);
   
   // Auth State
@@ -40,6 +40,23 @@ const SpeakBetter = () => {
     }
   }, []);
 
+  useEffect(() => {
+    const checkAuth = async () => {
+      try {
+        const res = await fetch(`${API_BASE_URL}/auth/me`, { credentials: 'include' });
+        if (res.ok) {
+          setView('app');
+          loadInitialData();
+        }
+      } catch (err) {
+        console.error("Auth check failed", err);
+      } finally {
+        setAuthChecked(true);
+      }
+    };
+    checkAuth();
+  }, []);
+
   const requestMicPermission = async () => {
     if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
       toast.error("Microphone not supported");
@@ -56,19 +73,13 @@ const SpeakBetter = () => {
     }
   };
 
-  useEffect(() => {
-    if (token) {
-      loadInitialData();
-    }
-  }, [token]);
-
   const loadInitialData = async () => {
     setWakingUpMessage("Fetching progress data");
     setIsWakingUp(true);
     try {
       const [taskRes, statsRes] = await Promise.all([
-        fetch(`${API_BASE_URL}/task/`, { headers: { 'Authorization': `Bearer ${token}` } }),
-        fetch(`${API_BASE_URL}/progress/stats`, { headers: { 'Authorization': `Bearer ${token}` } })
+        fetch(`${API_BASE_URL}/task/`, { credentials: 'include' }),
+        fetch(`${API_BASE_URL}/progress/stats`, { credentials: 'include' })
       ]);
       
       if (taskRes.ok) setTask(await taskRes.json());
@@ -93,14 +104,14 @@ const SpeakBetter = () => {
       const res = await fetch(`${API_BASE_URL}${endpoint}`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(body)
+        body: JSON.stringify(body),
+        credentials: 'include',
       });
       const data = await res.json();
       
-      if (data.access_token) {
-        localStorage.setItem('token', data.access_token);
-        setToken(data.access_token);
+      if (data.access_token || res.ok) {
         setView('app');
+        loadInitialData();
         toast.success(isLogin ? "Welcome back!" : "Account created successfully!");
       } else {
         toast.error(data.detail || "Authentication failed");
@@ -112,9 +123,12 @@ const SpeakBetter = () => {
     }
   };
 
-  const handleLogout = () => {
-    localStorage.removeItem('token');
-    setToken(null);
+  const handleLogout = async () => {
+    try {
+      await fetch(`${API_BASE_URL}/auth/logout`, { method: 'POST', credentials: 'include' });
+    } catch (err) {
+      console.error("Logout failed", err);
+    }
     setView('landing');
   };
 
@@ -162,7 +176,7 @@ const SpeakBetter = () => {
     try {
       const res = await fetch(`${API_BASE_URL}/submit/audio`, {
         method: 'POST',
-        headers: { 'Authorization': `Bearer ${token}` },
+        credentials: 'include',
         body: formData
       });
       

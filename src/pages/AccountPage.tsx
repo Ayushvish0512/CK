@@ -89,7 +89,6 @@ const AccountPage: React.FC = () => {
 
   // Show auth form if not logged in
   if (authLoading) {
-    console.log('[AccountPage] Auth loading...');
     return (
       <div className="min-h-screen bg-[#030712] flex items-center justify-center">
         <div className="animate-spin rounded-full h-12 w-12 border-t-2 border-b-2 border-blue-500" />
@@ -97,10 +96,7 @@ const AccountPage: React.FC = () => {
     );
   }
 
-  console.log('[AccountPage] Auth loaded, token:', token ? 'yes' : 'no', 'user:', user ? user.email : null);
-
   if (!token || !user) {
-    console.log('[AccountPage] No token/user, showing login form');
     return (
       <motion.div
         initial={{ opacity: 0, y: 20 }}

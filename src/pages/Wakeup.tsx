@@ -298,8 +298,6 @@ const Wakeup: React.FC = () => {
       {/* Custom typography + capsule bar + spinner keyframes (mirrors reference CSS) */}
       <style data-purpose="wake-styling">
         {`
-        @import url('https://fonts.googleapis.com/css2?family=Space+Mono:ital,wght@0,400;0,700;1,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap');
-        body { font-family: 'Plus Jakarta Sans', sans-serif; background-color: #030712; color: #e2e8f0; -webkit-font-smoothing: antialiased; }
         .font-code { font-family: 'Space Mono', monospace; }
         .capsule-track { border: 1.8px solid #334155; border-radius: 9999px; height: 22px; background: #0f172a; padding: 2.5px; display: flex; align-items: center; box-shadow: 0 1px 2px rgba(0,0,0,0.3); position: relative; overflow: hidden; }
         .capsule-fill { background-color: #38bdf8; height: 100%; border-radius: 9999px; min-width: 14px; transition: width 140ms cubic-bezier(0.4, 0, 0.2, 1); }

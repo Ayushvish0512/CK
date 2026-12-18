@@ -9,7 +9,10 @@ export default defineConfig(({ mode }) => {
   // Frontend needs VITE_ prefix to access in browser.
   // Default to LOCAL backend for dev (cookie domain matches), Render for prod
   const isDev = mode === 'development';
-  const apiBase = env.OCR_API_URL || (isDev ? 'http://localhost:8000' : 'https://paymnet-image-ocr.com');
+  if (!isDev && !env.OCR_API_URL) {
+    throw new Error('OCR_API_URL must be set for production builds (target for the /api/payment-ocr proxy).');
+  }
+  const apiBase = env.OCR_API_URL || (isDev ? 'http://localhost:8000' : '');
   const wsBase = apiBase.replace(/^https?:/, 'wss:');
   const routinsyncUrl =
     process.env.ROUTINSYNC_URL ||

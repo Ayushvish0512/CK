@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:news="http://www.google.com/schemas/sitemap-news/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml" xmlns:mobile="http://www.google.com/schemas/sitemap-mobile/1.0" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1" xmlns:video="http://www.google.com/schemas/sitemap-video/1.1">
+  <url><loc>https://weather-project-k72v.onrender.com/</loc><changefreq>weekly</changefreq><priority>1.0</priority></url>
+  <url><loc>https://weather-project-k72v.onrender.com/about</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://weather-project-k72v.onrender.com/aboutme</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://weather-project-k72v.onrender.com/philosophy</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://weather-project-k72v.onrender.com/mvps</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://weather-project-k72v.onrender.com/impact</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://weather-project-k72v.onrender.com/portfolio</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://weather-project-k72v.onrender.com/projects</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://weather-project-k72v.onrender.com/meta-ads-performance</loc><changefreq>monthly</changefreq><priority>0.5</priority></url>
+  <url><loc>https://weather-project-k72v.onrender.com/weather-prediction</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://weather-project-k72v.onrender.com/text-ai</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://weather-project-k72v.onrender.com/wellness-ai</loc><changefreq>monthly</changefreq><priority>0.5</priority></url>
+  <url><loc>https://weather-project-k72v.onrender.com/tinyllm</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://weather-project-k72v.onrender.com/how-its-make-tiny-llm</loc><changefreq>monthly</changefreq><priority>0.5</priority></url>
+  <url><loc>https://weather-project-k72v.onrender.com/speakbetter</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://weather-project-k72v.onrender.com/progress</loc><changefreq>weekly</changefreq><priority>0.5</priority></url>
+  <url><loc>https://weather-project-k72v.onrender.com/weather</loc><changefreq>weekly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://weather-project-k72v.onrender.com/payment-ocr</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://weather-project-k72v.onrender.com/how-its-make-payment-ocr</loc><changefreq>monthly</changefreq><priority>0.5</priority></url>
+  <url><loc>https://weather-project-k72v.onrender.com/capstone-project-2</loc><changefreq>monthly</changefreq><priority>0.5</priority></url>
+  <url><loc>https://weather-project-k72v.onrender.com/picktime</loc><changefreq>monthly</changefreq><priority>0.4</priority></url>
+  <url><loc>https://weather-project-k72v.onrender.com/contact</loc><changefreq>monthly</changefreq><priority>0.5</priority></url>
+  <url><loc>https://weather-project-k72v.onrender.com/login</loc><changefreq>yearly</changefreq><priority>0.3</priority></url>
+</urlset>

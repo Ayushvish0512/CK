@@ -1,4 +1,5 @@
 import React, { useState } from "react";
+import "./FloatingChat.css";
 
 const WEBHOOK = "https://n8n-latest-abr9.onrender.com/webhook/main-webpage";
 
@@ -10,6 +11,8 @@ const FloatingChat: React.FC = () => {
   const [query, setQuery] = useState("");
   const [waNumber, setWaNumber] = useState("");
   const [waMessage, setWaMessage] = useState("");
+  const [status, setStatus] = useState<{ type: "success" | "error"; text: string } | null>(null);
+  const [sending, setSending] = useState(false);
 
   const options = [
     "Need Ayush support in project",
@@ -19,31 +22,61 @@ const FloatingChat: React.FC = () => {
   ];
 
   const sendQuery = async () => {
-    if (!query.trim()) { alert("Message cannot be empty"); return; }
-    const res = await fetch(WEBHOOK, {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ reason: selected, message: query }),
-    });
-    if (res.ok) alert("Message sent successfully");
-    setSelected(null);
-    setQuery("");
-    setShowChat(false);
+    if (!query.trim()) {
+      setStatus({ type: "error", text: "Message cannot be empty" });
+      return;
+    }
+    setSending(true);
+    setStatus(null);
+    try {
+      const res = await fetch(WEBHOOK, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ reason: selected, message: query }),
+      });
+      if (!res.ok) throw new Error(`Request failed with ${res.status}`);
+      setStatus({ type: "success", text: "Message sent successfully" });
+      setSelected(null);
+      setQuery("");
+      setShowChat(false);
+    } catch {
+      setStatus({ type: "error", text: "Could not send your message. Please try again." });
+    } finally {
+      setSending(false);
+    }
   };
 
   const sendWa = async () => {
-    if (waNumber.length !== 10) { alert("10 digit valid number"); return; }
-    if (!/^[6-9]/.test(waNumber)) { alert("whatsapp invalid number"); return; }
-    if (!waMessage.trim()) { alert("Message cannot be empty"); return; }
-    const res = await fetch(WEBHOOK, {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ phone: waNumber, message: waMessage, reason: selected || "WhatsApp chat" }),
-    });
-    if (res.ok) alert("Message sent successfully to AYUSH");
-    setWaNumber("");
-    setWaMessage("");
-    setShowWa(false);
+    if (waNumber.length !== 10) {
+      setStatus({ type: "error", text: "Enter a valid 10-digit WhatsApp number" });
+      return;
+    }
+    if (!/^[6-9]/.test(waNumber)) {
+      setStatus({ type: "error", text: "WhatsApp number must start with 6-9" });
+      return;
+    }
+    if (!waMessage.trim()) {
+      setStatus({ type: "error", text: "Message cannot be empty" });
+      return;
+    }
+    setSending(true);
+    setStatus(null);
+    try {
+      const res = await fetch(WEBHOOK, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ phone: waNumber, message: waMessage, reason: selected || "WhatsApp chat" }),
+      });
+      if (!res.ok) throw new Error(`Request failed with ${res.status}`);
+      setStatus({ type: "success", text: "Message sent successfully to AYUSH" });
+      setWaNumber("");
+      setWaMessage("");
+      setShowWa(false);
+    } catch {
+      setStatus({ type: "error", text: "Could not send your message. Please try again." });
+    } finally {
+      setSending(false);
+    }
   };
 
   const toggleMain = () => {
@@ -83,13 +116,39 @@ const FloatingChat: React.FC = () => {
           <div className="chat-panel">
             <div className="chat-panel-header">
               <span>WhatsApp</span>
-              <button onClick={() => setShowWa(false)} style={{ background: "none", border: "none", color: "white", cursor: "pointer" }}>✕</button>
+              <button
+              onClick={() => setShowWa(false)}
+              aria-label="Close WhatsApp panel"
+              style={{ background: "none", border: "none", color: "white", cursor: "pointer" }}
+            >
+              ✕
+            </button>
             </div>
             <div className="chat-panel-body">
               <div className="wa-note">Will send your message to Ayush safely; he will contact you soon for your query.</div>
-              <input className="query-input" placeholder="What's your WhatsApp number" value={waNumber} onChange={(e) => setWaNumber(e.target.value)} />
-              <textarea className="query-input" rows={3} placeholder="Your message" value={waMessage} onChange={(e) => setWaMessage(e.target.value)} />
-              <button className="send-btn" onClick={sendWa}>Send</button>
+              <input
+                className="query-input"
+                placeholder="What's your WhatsApp number"
+                aria-label="WhatsApp number"
+                value={waNumber}
+                onChange={(e) => setWaNumber(e.target.value)}
+              />
+              <textarea
+                className="query-input"
+                rows={3}
+                placeholder="Your message"
+                aria-label="Your message"
+                value={waMessage}
+                onChange={(e) => setWaMessage(e.target.value)}
+              />
+              <button className="send-btn" onClick={sendWa} disabled={sending}>
+                {sending ? "Sending..." : "Send"}
+              </button>
+              {status && (
+                <div className={`chat-status ${status.type}`} role="status" aria-live="polite">
+                  {status.text}
+                </div>
+              )}
             </div>
           </div>
         )}
@@ -99,9 +158,21 @@ const FloatingChat: React.FC = () => {
               <span>Chat with Ayush</span>
               <div style={{ display: "flex", gap: 8 }}>
                 {selected && (
-                  <button onClick={() => setSelected(null)} style={{ background: "none", border: "none", color: "white", cursor: "pointer" }}>←</button>
+                  <button
+                    onClick={() => setSelected(null)}
+                    aria-label="Back to options"
+                    style={{ background: "none", border: "none", color: "white", cursor: "pointer" }}
+                  >
+                    ←
+                  </button>
                 )}
-                <button onClick={() => { setShowChat(false); setSelected(null); }} style={{ background: "none", border: "none", color: "white", cursor: "pointer" }}>✕</button>
+                <button
+                  onClick={() => { setShowChat(false); setSelected(null); }}
+                  aria-label="Close chat panel"
+                  style={{ background: "none", border: "none", color: "white", cursor: "pointer" }}
+                >
+                  ✕
+                </button>
               </div>
             </div>
             <div className="chat-panel-body">
@@ -112,8 +183,22 @@ const FloatingChat: React.FC = () => {
               ) : (
                 <>
                   <div style={{ color: "#94a3b8", fontSize: 13 }}>{selected}</div>
-                  <textarea className="query-input" rows={3} placeholder="Type your query..." value={query} onChange={(e) => setQuery(e.target.value)} />
-                  <button className="send-btn" onClick={sendQuery}>Send</button>
+                  <textarea
+                    className="query-input"
+                    rows={3}
+                    placeholder="Type your query..."
+                    aria-label="Your query"
+                    value={query}
+                    onChange={(e) => setQuery(e.target.value)}
+                  />
+                  <button className="send-btn" onClick={sendQuery} disabled={sending}>
+                    {sending ? "Sending..." : "Send"}
+                  </button>
+                  {status && (
+                    <div className={`chat-status ${status.type}`} role="status" aria-live="polite">
+                      {status.text}
+                    </div>
+                  )}
                 </>
               )}
             </div>

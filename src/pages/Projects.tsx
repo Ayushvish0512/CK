@@ -447,7 +447,7 @@ const ProjectsPage = () => {
                           key={item.label}
                           href={item.href}
                           target="_blank"
-                          rel="noreferrer"
+                          rel="noopener noreferrer"
                           className={className}
                           aria-label={`${item.label} — ${item.meta}`}
                         >

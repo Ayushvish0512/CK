@@ -27,14 +27,35 @@ const TinyLLM: React.FC = () => {
   const inputRef = useRef<HTMLInputElement>(null);
   const userId = getUserId();
   const wakeTimerRef = useRef<ReturnType<typeof setInterval> | null>(null);
-
-  const scrollToBottom = () => {
-    messagesEndRef.current?.scrollIntoView({ behavior: "smooth" });
-  };
+  const abortRef = useRef<AbortController | null>(null);
+  const readerRef = useRef<ReadableStreamDefaultReader<Uint8Array> | null>(null);
 
   useEffect(() => {
-    scrollToBottom();
+    const element = messagesEndRef.current;
+    if (!element) return;
+
+    if (loading) {
+      // Coalesce streaming updates to the next animation frame and skip the
+      // smooth-scroll animation, which causes layout thrash on every token.
+      const frame = requestAnimationFrame(() => {
+        element.scrollIntoView({ behavior: "auto", block: "end" });
+      });
+      return () => cancelAnimationFrame(frame);
+    }
+
+    element.scrollIntoView({ behavior: "smooth", block: "end" });
+    return undefined;
   }, [messages, loading]);
+
+  useEffect(
+    () => () => {
+      abortRef.current?.abort();
+      readerRef.current?.cancel().catch(() => {});
+      readerRef.current = null;
+      abortRef.current = null;
+    },
+    [],
+  );
 
   const stopWakeCheck = () => {
     if (wakeTimerRef.current) {
@@ -79,6 +100,9 @@ const TinyLLM: React.FC = () => {
     setMessage("");
     setLoading(true);
 
+    const abort = new AbortController();
+    abortRef.current = abort;
+
     try {
       const res = await fetch(`${TINYLLM_BACKEND}/chat`, {
         method: "POST",
@@ -87,30 +111,35 @@ const TinyLLM: React.FC = () => {
           prompt: userMessage.text,
           max_tokens: 128,
         }),
+        signal: abort.signal,
       });
 
       if (!res.ok) throw new Error(`Server returned ${res.status}`);
 
       const reader = res.body?.getReader();
       if (!reader) throw new Error("No response stream");
+      readerRef.current = reader;
 
       const aiMessage: Message = { role: "ai", text: "" };
       setMessages((prev) => [...prev, aiMessage]);
 
       while (true) {
+        if (abort.signal.aborted) break;
         const { done, value } = await reader.read();
         if (done) break;
         const chunk = new TextDecoder().decode(value);
         setMessages((prev) => {
           const updated = [...prev];
           const last = updated[updated.length - 1];
-          if (last.role === "ai") {
-            last.text += chunk;
+          if (last?.role === "ai") {
+            updated[updated.length - 1] = { ...last, text: last.text + chunk };
           }
           return updated;
         });
       }
+      readerRef.current = null;
     } catch (error) {
+      if (abort.signal.aborted) return;
       console.error("TinyLLM error:", error);
       setMessages((prev) => [
         ...prev,
@@ -118,8 +147,9 @@ const TinyLLM: React.FC = () => {
       ]);
       setIsWakingUp(true);
     } finally {
+      readerRef.current = null;
       setLoading(false);
-      inputRef.current?.focus();
+      if (!abort.signal.aborted) inputRef.current?.focus();
     }
   };
 
@@ -138,12 +168,6 @@ const TinyLLM: React.FC = () => {
   return (
     <div className="dark min-h-screen bg-[#020617] text-slate-200 selection:bg-emerald-500/30 overflow-x-hidden relative font-sans">
       <style>{`
-        @import url('https://fonts.googleapis.com/css2?family=Space+Mono:ital,wght@0,400;0,700;1,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap');
-        body { 
-          font-family: 'Plus Jakarta Sans', sans-serif; 
-          background-color: #020617; 
-          -webkit-font-smoothing: antialiased; 
-        }
         .font-code { font-family: 'Space Mono', monospace; }
         
         /* Custom Scrollbar */

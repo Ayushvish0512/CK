@@ -526,7 +526,7 @@ const WellnessAIBot: React.FC = () => {
                 <a
                   href="https://github.com/Ayushvish0512/wellness-ai"
                   target="_blank"
-                  rel="noreferrer"
+                  rel="noopener noreferrer"
                   className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full border border-white/15 bg-white/5 hover:bg-white/10 text-slate-200 font-medium transition-all"
                 >
                   <ExternalLink className="w-4 h-4" /> wellness-ai Repo

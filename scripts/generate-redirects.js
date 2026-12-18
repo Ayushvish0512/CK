@@ -7,6 +7,7 @@ const urls = {
   weather: first('WEATHER_API_URL'),
   speakbetter: first('SPEAKBETTER_API_URL'),
   tinyllm: first('TINYLLM_API_URL'),
+  paymentOcr: first('OCR_API_URL'),
 };
 
 const missing = Object.entries(urls)
@@ -14,7 +15,7 @@ const missing = Object.entries(urls)
   .map(([key]) => key);
 
 if (missing.length > 0) {
-  const message = `Missing Netlify env vars: ${missing.join(', ')} (expected WEATHER_API_URL, SPEAKBETTER_API_URL, and TINYLLM_API_URL)`;
+  const message = `Missing Netlify env vars: ${missing.join(', ')} (expected WEATHER_API_URL, SPEAKBETTER_API_URL, TINYLLM_API_URL, and OCR_API_URL)`;
   if (process.env.NETLIFY) {
     console.error(`[redirects] ${message}`);
     process.exit(1);
@@ -32,7 +33,7 @@ const rules = [
   ['/api/speakbetter/*', `${base(urls.speakbetter)}/:splat`, '200'],
   ['/api/tinyllm/', `${base(urls.tinyllm)}/`, '200'],
   ['/api/tinyllm/*', `${base(urls.tinyllm)}/:splat`, '200'],
-  ['/api/payment-ocr/*', `${process.env.OCR_API_URL || 'https://paymnet-image-ocr.onrender.com'}/:splat`, '200'],
+  ['/api/payment-ocr/*', `${base(urls.paymentOcr)}/:splat`, '200'],
   ['/*', '/index.html', '200'],
 ];
 
