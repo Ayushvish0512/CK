@@ -442,6 +442,36 @@ const TinyLLM: React.FC = () => {
             </div>
           </div>
         </div>
+
+        <section className="mt-8 border border-white/10 bg-white/[0.03] rounded-2xl p-5 sm:p-6">
+          <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+            <div>
+              <p className="text-[10px] font-black uppercase tracking-widest text-violet-400">
+                More local LLM builds
+              </p>
+              <p className="mt-1 text-sm text-slate-400">
+                Text AI streams a Qwen2.5 0.5B model; Wellness AI is a memory-aware 360M health
+                coach.
+              </p>
+            </div>
+            <div className="flex flex-wrap gap-3">
+              <Link
+                to="/text-ai"
+                className="inline-flex items-center gap-2 border border-white/15 bg-white/5 px-4 py-2 rounded-lg text-xs font-semibold text-slate-200 hover:bg-white/10 transition-all"
+              >
+                Text AI
+                <ArrowLeft className="w-3 h-3 rotate-180" />
+              </Link>
+              <Link
+                to="/wellness-ai"
+                className="inline-flex items-center gap-2 border border-white/15 bg-white/5 px-4 py-2 rounded-lg text-xs font-semibold text-slate-200 hover:bg-white/10 transition-all"
+              >
+                Wellness AI
+                <ArrowLeft className="w-3 h-3 rotate-180" />
+              </Link>
+            </div>
+          </div>
+        </section>
       </main>
 
       {/* Footer */}

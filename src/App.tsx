@@ -38,6 +38,8 @@ import { ImpactPage } from "./components/ImpactPage";
 import { BottomLinks } from "./components/BottomLinks";
 import MetaAdsProject from "./pages/MetaAdsProject";
 import WeatherProject from "./pages/WeatherProject";
+import TextAIProject from "./pages/TextAIProject";
+import WellnessAIBot from "./pages/WellnessAIBot";
 
 const queryClient = new QueryClient();
 
@@ -210,6 +212,9 @@ const App = () => (
                 <WeatherProject />
               </PortfolioLayout>
             } />
+
+            <Route path="/text-ai" element={<TextAIProject />} />
+            <Route path="/wellness-ai" element={<WellnessAIBot />} />
 
             {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
             <Route path="*" element={<NotFound />} />
