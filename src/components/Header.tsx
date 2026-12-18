@@ -36,7 +36,7 @@ export function Header({ onOpenBookModal }: HeaderProps) {
           AYUSH VISHWAKARMA
         </Link>
 
-        <div className="hidden md:flex items-center gap-6 lg:gap-8 font-headline text-sm uppercase tracking-tight">
+        <div className="hidden lg:flex items-center gap-6 lg:gap-8 font-headline text-sm uppercase tracking-tight">
           {NAV_ITEMS.map((item) => {
             const active = isActive(item.path);
             return (
@@ -71,7 +71,7 @@ export function Header({ onOpenBookModal }: HeaderProps) {
             aria-label="Toggle Menu"
             aria-expanded={mobileMenuOpen}
             onClick={() => setMobileMenuOpen((prev) => !prev)}
-            className="md:hidden p-2 border-2 border-[#1A1A1A] bg-white text-[#1A1A1A] cursor-pointer min-h-[44px] min-w-[44px] flex items-center justify-center"
+            className="lg:hidden p-2 border-2 border-[#1A1A1A] bg-white text-[#1A1A1A] cursor-pointer min-h-[44px] min-w-[44px] flex items-center justify-center"
           >
             <span className="material-symbols-outlined block">
               {mobileMenuOpen ? 'close' : 'menu'}
@@ -81,7 +81,7 @@ export function Header({ onOpenBookModal }: HeaderProps) {
       </nav>
 
       {mobileMenuOpen && (
-        <div className="md:hidden border-t-2 border-[#1A1A1A] bg-white px-6 py-4 space-y-2 font-headline uppercase text-sm">
+        <div className="lg:hidden border-t-2 border-[#1A1A1A] bg-white px-6 py-4 space-y-2 font-headline uppercase text-sm">
           {NAV_ITEMS.map((item) => {
             const active = isActive(item.path);
             return (

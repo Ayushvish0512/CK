@@ -156,6 +156,86 @@ const projects: Project[] = [
     featured: false,
     icon: 'psychology',
   },
+  {
+    id: 7,
+    title: 'UI/UX Time Picker — Analog Clock Dial',
+    short: 'Time Picker',
+    tagline: 'Tactile clock-dial date and time selection',
+    category: 'UI/UX',
+    description:
+      'Custom React + Tailwind date and time picker with an interactive analog clock dial, AM/PM toggle, week strip, month calendar, and quick-select presets. Smooth Framer Motion interactions with a focused hours/minutes mode.',
+    metrics: [
+      { label: 'Picker Modes', value: '2' },
+      { label: 'Calendar Views', value: '2' },
+      { label: 'Animation', value: 'Smooth' },
+    ],
+    tech: ['React', 'TypeScript', 'Tailwind CSS', 'Framer Motion', 'Lucide'],
+    color: ink,
+    status: 'Case Study',
+    link: '/picktime',
+    featured: false,
+    icon: 'schedule',
+  },
+  {
+    id: 8,
+    title: 'SpeakBetter — AI Voice Coach',
+    short: 'Voice Coach',
+    tagline: 'Real-time English speech coaching with streaks',
+    category: 'AI Voice',
+    description:
+      'Multimodal English speech coach with microphone-based tasks, instant pronunciation and fluency feedback, adaptive prompts, streak tracking, and progress stats. Built for learners who need private, structured speaking practice.',
+    metrics: [
+      { label: 'Feedback', value: 'Real-time' },
+      { label: 'Streaks', value: 'Tracked' },
+      { label: 'Sessions', value: 'Adaptive' },
+    ],
+    tech: ['React', 'TypeScript', 'MediaRecorder API', 'Framer Motion', 'Tailwind CSS'],
+    color: red,
+    status: 'Production',
+    link: '/speakbetter',
+    featured: false,
+    icon: 'record_voice_over',
+  },
+  {
+    id: 9,
+    title: 'Meta Ads AI Agent — Performance Intelligence System',
+    short: 'Meta Ads Intelligence',
+    tagline: 'Local-first Meta Ads pipeline + analytics dashboard',
+    category: 'AI Agent',
+    description:
+      'Python ingests campaign-level Meta Graph API insights, validates fields, stores raw JSON plus normalized native/calculated metrics in SQLite, and powers a Next.js dashboard with KPIs, funnel, engagement, revenue, efficiency, health, and CSV export. Runs locally; no campaign data is published.',
+    metrics: [
+      { label: 'Source', value: 'Meta Graph' },
+      { label: 'Storage', value: 'SQLite' },
+      { label: 'Frontend', value: 'Next.js' },
+    ],
+    tech: ['Python', 'SQLite', 'Meta Graph API', 'Next.js', 'TypeScript'],
+    color: blue,
+    status: 'Production',
+    link: '/meta-ads-performance',
+    featured: false,
+    icon: 'smart_toy',
+  },
+  {
+    id: 10,
+    title: 'Weather Prediction ML — Hourly Forecast',
+    short: 'Weather ML',
+    tagline: 'FastAPI forecasting on 54k hourly observations',
+    category: 'ML / Data',
+    description:
+      'FastAPI service forecasting the next hour of weather from 54,000 Open-Meteo observations with gradient-boosted models over 26 engineered features. A webhook scheduler feeds the training loop, PostgreSQL stores raw readings and predictions, and a leakage-aware benchmark compares seven models. Trained and evaluated locally; no live API keys are required by the page.',
+    metrics: [
+      { label: 'Observations', value: '54k' },
+      { label: 'Features', value: '26' },
+      { label: 'Models', value: '7' },
+    ],
+    tech: ['Python', 'FastAPI', 'scikit-learn', 'XGBoost', 'PostgreSQL', 'Open-Meteo'],
+    color: yellow,
+    status: 'Case Study',
+    link: '/weather-prediction',
+    featured: false,
+    icon: 'wb_sunny',
+  },
 ];
 
 const categories = ['All', ...new Set(projects.map((project) => project.category))];
@@ -209,7 +289,7 @@ const ProjectsPage = () => {
     if (description) {
       description.setAttribute(
         'content',
-        'Explore six production-grade business systems: process automation, AI payment OCR, executive analytics, marketing attribution, self-hosted infrastructure, and NLP analysis. See outcomes, tech stacks, and delivery model.',
+        'Explore ten production-grade business systems: process automation, AI payment OCR, executive analytics, marketing attribution, self-hosted infrastructure, NLP analysis, a UI/UX time picker, an AI voice coach, a Meta Ads intelligence pipeline, and a weather forecasting ML service. See outcomes, tech stacks, and delivery model.',
       );
     }
   }, []);
@@ -265,7 +345,7 @@ const ProjectsPage = () => {
                   variants={fadeUp}
                   className="mb-6 inline-flex border-2 border-[#1A1A1A] bg-[#F5C400] px-3 py-1.5 font-headline text-xs font-bold uppercase tracking-widest brutal-shadow-sm"
                 >
-                  How We Deliver / 06 Systems Deployed
+                  How We Deliver / 10 Systems Deployed
                 </motion.div>
 
                 <motion.h1
@@ -280,7 +360,7 @@ const ProjectsPage = () => {
                   variants={fadeUp}
                   className="mt-6 max-w-2xl text-base leading-relaxed text-[#4A4A4A] md:text-lg"
                 >
-                  Six production-grade systems across e-commerce, logistics, wellness, and services. Each replaces
+                  Ten production-grade systems across e-commerce, logistics, wellness, services, learning, marketing operations, and weather forecasting. Each replaces
                   manual reconciliation, reporting, and admin with autonomous workflows — measurable outcomes and
                   zero maintenance burden.
                 </motion.p>
@@ -312,7 +392,7 @@ const ProjectsPage = () => {
                   className="mt-10 flex flex-wrap items-center gap-x-6 gap-y-3 border-t-2 border-[#1A1A1A] pt-5"
                 >
                   {[
-                    { value: '06', label: 'systems deployed' },
+                    { value: '10', label: 'systems deployed' },
                     { value: '25+', label: 'workflows automated' },
                     { value: '₹3L', label: 'saved every month' },
                   ].map((item) => (
@@ -368,7 +448,7 @@ const ProjectsPage = () => {
                   </div>
 
                   <div className="flex items-center justify-between gap-3 border-t-2 border-[#1A1A1A] bg-[#1A1A1A] px-4 py-3 font-mono text-[10px] uppercase tracking-widest text-white">
-                    <span>6 systems / 0 manual steps</span>
+                    <span>10 systems / 0 manual steps</span>
                     <span className="flex items-center gap-1.5">
                       <span className="h-1.5 w-1.5 bg-[#F5C400]" />
                       production
@@ -399,7 +479,7 @@ const ProjectsPage = () => {
                   id="index-heading"
                   className="mt-2 font-headline text-2xl font-black uppercase tracking-tight md:text-3xl"
                 >
-                  Six systems, one operating model.
+                  Ten systems, one operating model.
                 </h2>
               </div>
               <p className="max-w-md text-sm leading-relaxed text-[#4A4A4A]">

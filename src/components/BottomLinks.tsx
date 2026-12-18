@@ -37,6 +37,16 @@ const ROUTE_LINKS: Record<string, BottomLink[]> = {
     { label: 'What We Do', href: '/mvps', note: 'Browse capabilities and built MVPs.' },
     { label: 'Who I Am', href: '/about', note: 'Get to know the architect.' },
   ],
+  '/meta-ads-performance': [
+    { label: 'Back to Systems', href: '/projects', note: 'Return to the full project portfolio.' },
+    { label: 'What We Do', href: '/mvps', note: 'Explore capabilities and built MVPs.' },
+    { label: 'Impact', href: '/impact', note: 'See outcomes, tools, and budget tiers.' },
+  ],
+  '/weather-prediction': [
+    { label: 'Back to Systems', href: '/projects', note: 'Return to the full project portfolio.' },
+    { label: 'What We Do', href: '/mvps', note: 'Explore capabilities and built MVPs.' },
+    { label: 'Impact', href: '/impact', note: 'See outcomes, tools, and budget tiers.' },
+  ],
 };
 
 const FALLBACK_LINKS = ROUTE_LINKS['/'];

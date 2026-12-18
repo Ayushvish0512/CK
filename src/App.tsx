@@ -36,6 +36,8 @@ import { PhilosophyPage } from "./components/PhilosophyPage";
 import { MvpsPage } from "./components/MvpsPage";
 import { ImpactPage } from "./components/ImpactPage";
 import { BottomLinks } from "./components/BottomLinks";
+import MetaAdsProject from "./pages/MetaAdsProject";
+import WeatherProject from "./pages/WeatherProject";
 
 const queryClient = new QueryClient();
 
@@ -194,6 +196,18 @@ const App = () => (
             <Route path="/impact" element={
               <PortfolioLayout>
                 <ImpactPage />
+              </PortfolioLayout>
+            } />
+
+            <Route path="/meta-ads-performance" element={
+              <PortfolioLayout>
+                <MetaAdsProject />
+              </PortfolioLayout>
+            } />
+
+            <Route path="/weather-prediction" element={
+              <PortfolioLayout>
+                <WeatherProject />
               </PortfolioLayout>
             } />
 
