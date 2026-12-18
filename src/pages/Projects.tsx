@@ -708,11 +708,11 @@ const ProjectCard = ({ project, featured, reduce }: ProjectCardProps) => {
     >
       <Link
         to={project.link}
-        className={`flex flex-1 flex-col p-5 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-[#0047FF] md:p-6 ${
+        className={`flex min-w-0 flex-1 flex-col p-5 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-[#0047FF] md:p-6 ${
           featured ? 'md:p-8' : ''
         }`}
       >
-        <div className="mb-4 flex items-center justify-between gap-3">
+        <div className="mb-4 flex flex-wrap items-center justify-between gap-2">
           <span
             className="inline-flex border-2 border-[#1A1A1A] px-2.5 py-1 font-headline text-[10px] font-bold uppercase"
             style={{ backgroundColor: project.color, color: iconColor }}
@@ -734,7 +734,7 @@ const ProjectCard = ({ project, featured, reduce }: ProjectCardProps) => {
           style={{ backgroundColor: project.color, color: iconColor }}
         >
           <span
-            className={`material-symbols-outlined ${featured ? 'text-2xl md:text-3xl' : 'text-2xl'}`}
+            className={`material-symbols-outlined leading-none ${featured ? 'text-2xl md:text-3xl' : 'text-2xl'}`}
             aria-hidden="true"
           >
             {project.icon}
@@ -742,8 +742,14 @@ const ProjectCard = ({ project, featured, reduce }: ProjectCardProps) => {
         </div>
 
         <h3
-          className={`mb-2 font-headline font-bold uppercase leading-tight break-words text-[#1A1A1A] ${
-            featured ? 'text-xl md:text-2xl' : 'text-lg'
+          className={`mb-2 min-w-0 font-headline font-bold uppercase leading-tight break-words [text-wrap:balance] text-[#1A1A1A] ${
+            featured
+              ? project.title.length > 42
+                ? 'text-lg md:text-2xl'
+                : 'text-xl md:text-2xl'
+              : project.title.length > 42
+                ? 'text-sm md:text-lg'
+                : 'text-lg md:text-xl'
           }`}
         >
           {project.title}
@@ -773,7 +779,7 @@ const ProjectCard = ({ project, featured, reduce }: ProjectCardProps) => {
           {project.metrics.map((metric) => (
             <div key={metric.label} className="min-w-0">
               <div
-                className="font-headline text-base font-black tabular-nums md:text-lg"
+                className="font-headline text-base leading-tight font-black break-words tabular-nums md:text-lg"
                 style={{ color: accentText(project.color) }}
               >
                 {metric.value}
@@ -785,10 +791,10 @@ const ProjectCard = ({ project, featured, reduce }: ProjectCardProps) => {
           ))}
         </div>
 
-        <span className="mt-4 inline-flex items-center justify-between gap-2 border-t-2 border-[#1A1A1A] pt-3 font-headline text-[11px] font-bold uppercase md:text-xs">
-          View {project.short} case study
+        <span className="mt-4 flex flex-wrap items-center justify-between gap-2 border-t-2 border-[#1A1A1A] pt-3 font-headline text-[11px] font-bold uppercase leading-snug md:text-xs">
+          <span className="min-w-0">View {project.short} case study</span>
           <span
-            className="material-symbols-outlined text-base transition-transform duration-300 group-hover:translate-x-1"
+            className="material-symbols-outlined flex-none text-base transition-transform duration-300 group-hover:translate-x-1"
             aria-hidden="true"
           >
             arrow_forward
