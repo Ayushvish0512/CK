@@ -1,404 +1,801 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
+import { motion, useReducedMotion, type Variants } from 'framer-motion';
 import { Header } from '../components/Header';
 import { Footer } from '../components/Footer';
+import { BookCallModal } from '../components/BookCallModal';
 
-const projects = [
+type Metric = { label: string; value: string };
+
+type Project = {
+  id: number;
+  title: string;
+  short: string;
+  tagline: string;
+  category: string;
+  description: string;
+  metrics: Metric[];
+  tech: string[];
+  color: string;
+  status: 'Production' | 'Case Study';
+  link: string;
+  featured: boolean;
+  icon: string;
+};
+
+const ink = '#1A1A1A';
+const yellow = '#F5C400';
+const blue = '#0047FF';
+const red = '#E52421';
+const canvas = '#F4F3EF';
+const muted = '#E8E6DF';
+const secondary = '#4A4A4A';
+
+const EASE: [number, number, number, number] = [0.22, 1, 0.36, 1];
+
+const projects: Project[] = [
   {
     id: 1,
     title: 'Business Process Automation Engine',
+    short: 'Automation Engine',
     tagline: 'Daily reconciliation & invoice chasing eliminated',
     category: 'Automation',
-    description: 'End-to-end automation system for daily sales/payment reconciliation, monthly closing, and expense approvals. Built with Python, SQL, and n8n workflows.',
+    description:
+      'End-to-end automation system for daily sales/payment reconciliation, monthly closing, and expense approvals. Built with Python, SQL, and n8n workflows.',
     metrics: [
       { label: 'Manual Hours Saved', value: '4 hrs/day' },
       { label: 'Workflows Automated', value: '25+' },
       { label: 'Cost Savings', value: '₹3L/month' },
     ],
     tech: ['Python', 'SQL', 'n8n', 'PostgreSQL', 'FastAPI'],
-    color: '#F5C400',
+    color: yellow,
     status: 'Production',
     link: '/how-its-make-payment-ocr',
     featured: true,
+    icon: 'settings_suggest',
   },
   {
     id: 2,
     title: 'CEO Command Center — Business Intelligence',
+    short: 'CEO Dashboard',
     tagline: 'Consolidated dashboard replacing 15+ spreadsheets',
     category: 'Analytics',
-    description: 'Real-time business health dashboard with CEO-level visibility into margins, sales trends, customer retention, and operational KPIs.',
+    description:
+      'Real-time business health dashboard with CEO-level visibility into margins, sales trends, customer retention, and operational KPIs.',
     metrics: [
       { label: 'Data Sources', value: '8+' },
       { label: 'Refresh Rate', value: 'Real-time' },
       { label: 'Report Generation', value: 'Instant' },
     ],
     tech: ['Power BI', 'SQL', 'PostgreSQL', 'Python', 'n8n'],
-    color: '#0047FF',
+    color: blue,
     status: 'Production',
     link: '/how-its-make-payment-ocr',
     featured: false,
+    icon: 'analytics',
   },
   {
     id: 3,
     title: 'Marketing Attribution System',
+    short: 'Attribution',
     tagline: 'Campaign-to-revenue tracking with UTM governance',
     category: 'Marketing Intelligence',
-    description: 'Complete marketing measurement infrastructure: UTM enforcement, Meta Ads + GA4 + Shopify + CRM integration, funnel optimization.',
+    description:
+      'Complete marketing measurement infrastructure: UTM enforcement, Meta Ads + GA4 + Shopify + CRM integration, funnel optimization.',
     metrics: [
       { label: 'Conversion Improvement', value: '+28%' },
       { label: 'Campaigns Tracked', value: '50+' },
       { label: 'ROI Visibility', value: '100%' },
     ],
     tech: ['Meta Ads API', 'GA4', 'Shopify', 'SQL', 'n8n', 'Razorpay'],
-    color: '#E52421',
+    color: red,
     status: 'Production',
     link: '/how-its-make-payment-ocr',
     featured: false,
+    icon: 'trending_up',
   },
   {
     id: 4,
     title: 'Private Business Stack — Self-Hosted Infrastructure',
+    short: 'Private Stack',
     tagline: 'Full ownership: CRM, dashboards, VPS, backups',
     category: 'Infrastructure',
-    description: 'Private technology stack deployed on client-owned VPS: self-hosted CRM, internal dashboards, automated backups, remote access, zero SaaS lock-in.',
+    description:
+      'Private technology stack deployed on client-owned VPS: self-hosted CRM, internal dashboards, automated backups, remote access, zero SaaS lock-in.',
     metrics: [
       { label: 'Monthly Cost vs SaaS', value: '-85%' },
       { label: 'Data Ownership', value: '100%' },
       { label: 'Uptime', value: '99.9%' },
     ],
     tech: ['Docker', 'Linux', 'Nginx', 'PostgreSQL', 'Redis', 'PM2'],
-    color: '#1A1A1A',
+    color: ink,
     status: 'Production',
     link: '/how-its-make-payment-ocr',
     featured: false,
+    icon: 'lock',
   },
   {
     id: 5,
     title: 'Payment OCR — Automated Reconciliation',
+    short: 'Payment OCR',
     tagline: 'Receipt-to-ledger in seconds, not hours',
     category: 'FinTech',
-    description: 'OCR-powered payment reconciliation: upload receipts → auto-extract → match against bank/ledger → exception reports. Deployed for ₹1Cr+ monthly volumes.',
+    description:
+      'OCR-powered payment reconciliation: upload receipts → auto-extract → match against bank/ledger → exception reports. Deployed for ₹1Cr+ monthly volumes.',
     metrics: [
       { label: 'Processing Time', value: '< 30 sec' },
       { label: 'Accuracy', value: '99.2%' },
       { label: 'Monthly Volume', value: '10K+ receipts' },
     ],
     tech: ['Python', 'FastAPI', 'PostgreSQL', 'Tesseract', 'Render', 'Docker'],
-    color: '#F5C400',
+    color: yellow,
     status: 'Production',
     link: '/payment-ocr',
     featured: true,
+    icon: 'receipt_long',
   },
   {
     id: 6,
     title: 'Capstone Project: YouTube NLP Analysis',
+    short: 'NLP Capstone',
     tagline: '2,847 comments analyzed for sentiment & topics',
     category: 'Data Science',
-    description: 'NLP pipeline for YouTube comment analysis: VADER sentiment, LDA topic modeling, NER entity extraction, engagement correlation. Deadpool & Wolverine teaser case study.',
+    description:
+      'NLP pipeline for YouTube comment analysis: VADER sentiment, LDA topic modeling, NER entity extraction, engagement correlation. Deadpool & Wolverine teaser case study.',
     metrics: [
       { label: 'Comments Processed', value: '2,847' },
       { label: 'Topics Extracted', value: '5' },
       { label: 'Entities Identified', value: '84' },
     ],
     tech: ['Python', 'NLTK', 'VADER', 'scikit-learn', 'spaCy', 'Pandas'],
-    color: '#0047FF',
+    color: blue,
     status: 'Case Study',
     link: '/capstone-project-2',
     featured: false,
+    icon: 'psychology',
   },
 ];
 
-const categories = ['All', ...new Set(projects.map(p => p.category))];
+const categories = ['All', ...new Set(projects.map((project) => project.category))];
 
-const getIcon = (color: string) => {
-  if (color === '#F5C400') return 'settings_suggest';
-  if (color === '#0047FF') return 'analytics';
-  if (color === '#E52421') return 'trending_up';
-  if (color === '#1A1A1A') return 'lock';
-  return 'receipt_long';
+const marquee = [
+  'Business process automation',
+  'AI payment OCR',
+  'Executive analytics',
+  'Marketing attribution',
+  'Self-hosted infrastructure',
+  'NLP & data science',
+];
+
+const operations = [
+  { name: 'Reconciliation Engine', detail: 'n8n + Python + SQL', value: '4 hrs/day', color: yellow },
+  { name: 'CEO Command Center', detail: '8 data sources / real-time', value: 'Real-time', color: blue },
+  { name: 'Payment OCR', detail: '10K+ receipts / month', value: '<30 sec', color: red },
+];
+
+const phases = [
+  {
+    phase: 'Phase 01',
+    title: 'One-Time Implementation',
+    desc: 'Architect, build, and launch your core operational system in weeks, not months. Includes discovery, architecture, development, testing, and deployment.',
+    color: yellow,
+    icon: 'rocket_launch',
+  },
+  {
+    phase: 'Phase 02',
+    title: 'Monthly Management',
+    desc: 'Systems stay running, reconciled, backed up, and accurate — zero maintenance burden on your team. Monitoring, updates, and incident response included.',
+    color: blue,
+    icon: 'settings_suggest',
+  },
+  {
+    phase: 'Phase 03',
+    title: 'Advisory Engagement',
+    desc: 'Continuous workflow improvement, KPI refinement, and automation expansion. Quarterly reviews, roadmap planning, and strategic guidance.',
+    color: red,
+    icon: 'trending_up',
+  },
+];
+
+const onColor = (color: string) => {
+  if (color === yellow) return ink;
+  if (color === ink) return yellow;
+  return '#FFFFFF';
 };
 
-const getIconColor = (color: string) => color === '#1A1A1A' ? '#F5C400' : 'white';
+const accentText = (color: string) => (color === yellow ? ink : color);
 
 const ProjectsPage = () => {
+  const reduce = useReducedMotion();
   const [activeCategory, setActiveCategory] = useState('All');
-  const filteredProjects = activeCategory === 'All' ? projects : projects.filter(p => p.category === activeCategory);
-  const featuredProjects = projects.filter(p => p.featured);
-  const regularProjects = filteredProjects.filter(p => !p.featured);
+  const [bookOpen, setBookOpen] = useState(false);
+
+  useEffect(() => {
+    document.title = 'Projects | Ayush Vishwakarma — Business Automation & AI Systems';
+    const description = document.querySelector('meta[name="description"]');
+    if (description) {
+      description.setAttribute(
+        'content',
+        'Explore six production-grade business systems: process automation, AI payment OCR, executive analytics, marketing attribution, self-hosted infrastructure, and NLP analysis. See outcomes, tech stacks, and delivery model.',
+      );
+    }
+  }, []);
+
+  const filtered = activeCategory === 'All' ? projects : projects.filter((p) => p.category === activeCategory);
+  const featured = filtered.filter((p) => p.featured);
+  const roster = filtered.filter((p) => !p.featured);
+
+  const container: Variants = {
+    hidden: {},
+    show: { transition: { staggerChildren: reduce ? 0 : 0.07, delayChildren: reduce ? 0 : 0.05 } },
+  };
+
+  const fadeUp: Variants = {
+    hidden: reduce ? { opacity: 1, y: 0 } : { opacity: 0, y: 26 },
+    show: {
+      opacity: 1,
+      y: 0,
+      transition: { duration: reduce ? 0 : 0.55, ease: EASE },
+    },
+  };
 
   return (
-    <div className="min-h-screen flex flex-col bg-[#F4F3EF] text-[#1A1A1A] font-body">
-      <Header onOpenBookModal={() => document.getElementById('book-call-modal')?.click()} />
+    <div className="flex min-h-screen flex-col bg-[#F4F3EF] text-[#1A1A1A] font-body">
+      <Header onOpenBookModal={() => setBookOpen(true)} />
       <main className="flex-1 overflow-x-hidden">
-        {/* Hero Section */}
-        <section className="max-w-7xl mx-auto px-6 md:px-12 py-16 md:py-24 border-b-2 border-[#1A1A1A]">
-          <div className="text-center">
-            <div className="inline-block bg-[#1A1A1A] text-white px-3 py-1 font-headline font-bold text-xs tracking-widest uppercase mb-6">
-              PROJECTS & SYSTEMS
-            </div>
-            <h1 className="font-headline font-black text-4xl sm:text-5xl md:text-6xl lg:text-7xl uppercase tracking-tighter leading-[0.95] [text-wrap:balance] mb-6">
-              PRODUCTION SYSTEMS THAT RUN THEMSELVES
-            </h1>
-            <p className="font-body text-lg md:text-xl text-[#4A4A4A] max-w-3xl mx-auto leading-relaxed">
-              Six production-grade systems deployed across e-commerce, logistics, wellness, and services.
-              Each replaces manual operations with autonomous workflows — measurable outcomes, zero maintenance burden.
-            </p>
-          </div>
-        </section>
-
-        {/* Category Filter */}
-        <section className="max-w-7xl mx-auto px-6 md:px-12 py-8 border-b-2 border-[#1A1A1A] overflow-x-auto">
-          <div className="flex gap-3 min-w-max">
-            {categories.map((cat) => (
-              <button
-                key={cat}
-                type="button"
-                onClick={() => setActiveCategory(cat)}
-                className={`border-2 border-[#1A1A1A] px-3 py-1.5 font-headline font-bold text-xs uppercase transition-colors cursor-pointer whitespace-nowrap shrink-0 ${
-                  activeCategory === cat
-                    ? 'bg-[#1A1A1A] text-white'
-                    : 'bg-white text-[#1A1A1A] hover:bg-[#F5C400]'
-                }`}
-              >
-                {cat}
-              </button>
+        <div className="overflow-hidden border-b-2 border-[#1A1A1A] bg-[#F5C400]" aria-hidden="true">
+          <motion.div
+            className="flex w-max items-center gap-8 py-2.5 font-headline text-xs font-bold uppercase tracking-widest"
+            animate={reduce ? undefined : { x: ['0%', '-50%'] }}
+            transition={reduce ? undefined : { duration: 28, repeat: Infinity, ease: 'linear' }}
+          >
+            {[...marquee, ...marquee].map((item, index) => (
+              <span key={`${item}-${index}`} className="flex items-center gap-8 whitespace-nowrap">
+                <span>{item}</span>
+                <span className="inline-block h-2 w-2 border-2 border-[#1A1A1A] bg-white" />
+              </span>
             ))}
-          </div>
-        </section>
+          </motion.div>
+        </div>
 
-        {/* Featured Projects */}
-        {activeCategory === 'All' && featuredProjects.length > 0 && (
-          <section className="max-w-7xl mx-auto px-6 md:px-12 py-16 border-b-2 border-[#1A1A1A]">
-            <div className="mb-10">
-              <div className="inline-block bg-[#E52421] text-white px-3 py-1 font-headline font-bold text-xs tracking-widest uppercase mb-3">
-                FEATURED
-              </div>
-              <h2 className="font-headline font-black text-3xl md:text-4xl uppercase tracking-tight">
-                FLAGSHIP SYSTEMS
-              </h2>
-            </div>
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-6 md:gap-8">
-              {featuredProjects.map((project) => (
-                <article key={project.id} className="bg-white border-2 border-[#1A1A1A] brutal-shadow-lg overflow-hidden flex flex-col h-full">
-                  <Link
-                    to={project.link}
-                    className="block p-6 md:p-8 flex flex-col flex-1 text-decoration-none transition-colors hover:border-[#F5C400]"
+        <section className="relative overflow-hidden border-b-2 border-[#1A1A1A]">
+          <div
+            aria-hidden="true"
+            className="absolute inset-0"
+            style={{
+              backgroundImage:
+                'linear-gradient(to right, rgba(26,26,26,0.06) 1px, transparent 1px), linear-gradient(to bottom, rgba(26,26,26,0.06) 1px, transparent 1px)',
+              backgroundSize: '56px 56px',
+            }}
+          />
+          <div
+            aria-hidden="true"
+            className="absolute -top-40 right-[-12%] h-[32rem] w-[32rem] rounded-full bg-[#0047FF]/10 blur-3xl"
+          />
+
+          <div className="relative mx-auto max-w-7xl px-6 py-14 md:px-12 md:py-20 lg:py-24">
+            <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-12 lg:gap-10">
+              <motion.div
+                variants={container}
+                initial="hidden"
+                animate="show"
+                className="lg:col-span-7"
+              >
+                <motion.div
+                  variants={fadeUp}
+                  className="mb-6 inline-flex border-2 border-[#1A1A1A] bg-[#F5C400] px-3 py-1.5 font-headline text-xs font-bold uppercase tracking-widest brutal-shadow-sm"
+                >
+                  Projects &amp; Systems / 06 Deployed
+                </motion.div>
+
+                <motion.h1
+                  variants={fadeUp}
+                  className="font-headline text-4xl font-black uppercase leading-[0.95] tracking-tighter [text-wrap:balance] sm:text-5xl md:text-6xl lg:text-7xl"
+                >
+                  Production systems that run{' '}
+                  <span className="inline-block bg-[#F5C400] px-2 md:px-3">themselves</span>.
+                </motion.h1>
+
+                <motion.p
+                  variants={fadeUp}
+                  className="mt-6 max-w-2xl text-base leading-relaxed text-[#4A4A4A] md:text-lg"
+                >
+                  Six production-grade systems across e-commerce, logistics, wellness, and services. Each replaces
+                  manual reconciliation, reporting, and admin with autonomous workflows — measurable outcomes and
+                  zero maintenance burden.
+                </motion.p>
+
+                <motion.div variants={fadeUp} className="mt-8 flex flex-wrap gap-4">
+                  <a
+                    href="#flagship"
+                    className="inline-flex items-center gap-2 border-2 border-[#1A1A1A] bg-[#F5C400] px-6 py-3.5 font-headline text-sm font-bold uppercase transition-all brutal-shadow brutal-shadow-hover hover:bg-[#1A1A1A] hover:text-white"
                   >
-                    <div className="flex flex-col md:flex-row md:items-start gap-4 md:gap-6 min-w-0 flex-1">
-                      <div className="w-16 h-16 md:w-20 md:h-20 border-2 border-[#1A1A1A] flex items-center justify-center flex-shrink-0" style={{ backgroundColor: project.color }}>
-                        <span className="material-symbols-outlined text-2xl md:text-3xl" style={{ color: getIconColor(project.color) }}>
-                          {getIcon(project.color)}
-                        </span>
-                      </div>
-                      <div className="flex-1 flex flex-col justify-between min-w-0 flex-1">
-                        <div>
-                          <div className="inline-flex items-center gap-2 px-3 py-1 border-2 border-[#1A1A1A] font-headline font-bold text-xs uppercase mb-4 w-fit max-w-full break-words whitespace-normal" style={{ backgroundColor: project.color, color: getIconColor(project.color) }}>
-                            {project.category}
-                          </div>
-                          <h3 className="font-headline font-bold text-xl md:text-2xl uppercase leading-tight mb-3 text-[#1A1A1A] break-words">
-                            {project.title}
-                          </h3>
-                          <p className="text-sm md:text-base text-[#4A4A4A] leading-relaxed mb-6">
-                            {project.description}
-                          </p>
-                        </div>
-                        <div className="flex flex-wrap gap-2 mb-4">
-                          {project.tech.slice(0, 5).map((t) => (
-                            <span key={t} className="px-2.5 py-1 border-2 border-[#1A1A1A] bg-white text-[11px] font-mono font-bold uppercase text-[#1A1A1A] transition-colors hover:bg-[#1A1A1A] hover:text-white whitespace-nowrap">
-                              {t}
-                            </span>
-                          ))}
-                          {project.tech.length > 5 && (
-                            <span className="px-2.5 py-1 border-2 border-[#1A1A1A] bg-white text-[11px] font-mono font-bold uppercase text-[#4A4A4A] whitespace-nowrap">
-                              +{project.tech.length - 5} more
-                            </span>
-                          )}
-                        </div>
-                        <div className="flex items-center justify-between pt-4 border-t-2 border-[#1A1A1A] flex-wrap gap-2">
-                          <span className="px-3 py-1 border-2 border-[#1A1A1A] font-headline font-bold text-xs uppercase tracking-wider whitespace-nowrap" style={{ backgroundColor: project.status === 'Production' ? '#0047FF' : '#E52421', color: 'white' }}>
-                            {project.status}
-                          </span>
-                          <span className="font-headline font-bold text-sm uppercase text-[#4A4A4A] inline-flex items-center gap-1">
-                            View Details
-                            <span className="material-symbols-outlined">arrow_forward</span>
-                          </span>
-                        </div>
-                      </div>
+                    Browse the systems
+                    <span className="material-symbols-outlined text-lg" aria-hidden="true">
+                      arrow_forward
+                    </span>
+                  </a>
+                  <button
+                    type="button"
+                    onClick={() => setBookOpen(true)}
+                    className="inline-flex items-center gap-2 border-2 border-[#1A1A1A] bg-white px-6 py-3.5 font-headline text-sm font-bold uppercase transition-all brutal-shadow brutal-shadow-hover hover:bg-[#0047FF] hover:text-white"
+                  >
+                    Book a systems review
+                    <span className="material-symbols-outlined text-lg" aria-hidden="true">
+                      calendar_month
+                    </span>
+                  </button>
+                </motion.div>
+
+                <motion.dl
+                  variants={fadeUp}
+                  className="mt-10 flex flex-wrap items-center gap-x-6 gap-y-3 border-t-2 border-[#1A1A1A] pt-5"
+                >
+                  {[
+                    { value: '06', label: 'systems deployed' },
+                    { value: '25+', label: 'workflows automated' },
+                    { value: '₹3L', label: 'saved every month' },
+                  ].map((item) => (
+                    <div key={item.label} className="flex items-baseline gap-2">
+                      <dt className="sr-only">{item.label}</dt>
+                      <dd className="font-headline text-xl font-black tabular-nums">{item.value}</dd>
+                      <dd className="font-headline text-[10px] font-bold uppercase tracking-wider text-[#4A4A4A]">
+                        {item.label}
+                      </dd>
                     </div>
-                  </Link>
-                  <div className="bg-[#E8E6DF] border-t-2 border-[#1A1A1A] p-4 md:p-6 grid grid-cols-3 gap-2 md:gap-4">
-                    {project.metrics.map((metric) => (
-                      <div key={metric.label} className="text-center min-w-0">
-                        <div className="font-headline font-black text-2xl md:text-3xl tabular-nums mb-1" style={{ color: project.color }}>
-                          {metric.value}
+                  ))}
+                </motion.dl>
+              </motion.div>
+
+              <motion.div variants={fadeUp} className="relative lg:col-span-5">
+                <div className="relative bg-white border-[3px] border-[#1A1A1A] brutal-shadow-lg">
+                  <div className="flex items-center justify-between gap-3 border-b-2 border-[#1A1A1A] px-4 py-3">
+                    <div className="flex items-center gap-2 font-mono text-[10px] uppercase tracking-widest text-[#4A4A4A]">
+                      <span className="inline-block h-2.5 w-2.5 border-2 border-[#1A1A1A] bg-[#E52421]" />
+                      live overview
+                    </div>
+                    <span className="inline-flex items-center gap-1.5 border-2 border-[#1A1A1A] bg-[#F5C400] px-2 py-1 font-headline text-[10px] font-bold uppercase">
+                      <span className="h-1.5 w-1.5 animate-pulse bg-[#1A1A1A]" />
+                      online
+                    </span>
+                  </div>
+
+                  <div className="space-y-3 p-4 md:p-5">
+                    {operations.map((row, index) => (
+                      <motion.div
+                        key={row.name}
+                        initial={reduce ? false : { opacity: 0, x: -12 }}
+                        animate={reduce ? undefined : { opacity: 1, x: 0 }}
+                        transition={{ delay: 0.3 + index * 0.09, duration: reduce ? 0 : 0.45, ease: EASE }}
+                        className="flex items-center gap-3 border-2 border-[#1A1A1A] bg-[#F4F3EF] px-3 py-2.5"
+                      >
+                        <span
+                          className="h-3 w-3 flex-none border-2 border-[#1A1A1A]"
+                          style={{ backgroundColor: row.color }}
+                        />
+                        <div className="min-w-0 flex-1">
+                          <div className="truncate font-headline text-xs font-bold uppercase">{row.name}</div>
+                          <div className="truncate font-mono text-[10px] text-[#4A4A4A]">{row.detail}</div>
                         </div>
-                        <div className="font-headline text-[9px] md:text-[10px] font-bold uppercase tracking-wider text-[#4A4A4A] leading-snug break-words">
-                          {metric.label}
-                        </div>
-                      </div>
+                        <span
+                          className="flex-none font-headline text-sm font-black tabular-nums"
+                          style={{ color: accentText(row.color) }}
+                        >
+                          {row.value}
+                        </span>
+                      </motion.div>
                     ))}
                   </div>
-                </article>
-              ))}
+
+                  <div className="flex items-center justify-between gap-3 border-t-2 border-[#1A1A1A] bg-[#1A1A1A] px-4 py-3 font-mono text-[10px] uppercase tracking-widest text-white">
+                    <span>6 systems / 0 manual steps</span>
+                    <span className="flex items-center gap-1.5">
+                      <span className="h-1.5 w-1.5 bg-[#F5C400]" />
+                      production
+                    </span>
+                  </div>
+                </div>
+
+                <motion.div
+                  animate={reduce ? undefined : { y: [0, -8, 0] }}
+                  transition={{ duration: 4, repeat: Infinity, ease: 'easeInOut' }}
+                  className="absolute -bottom-5 -left-3 rotate-2 border-2 border-[#1A1A1A] bg-[#F5C400] px-3 py-2 font-headline text-[10px] font-bold uppercase brutal-shadow-sm md:-left-6"
+                >
+                  25+ workflows live
+                </motion.div>
+              </motion.div>
+            </div>
+          </div>
+        </section>
+
+        <section aria-labelledby="index-heading" className="border-b-2 border-[#1A1A1A] bg-[#F4F3EF]">
+          <div className="mx-auto max-w-7xl px-6 py-10 md:px-12 md:py-12">
+            <div className="flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
+              <div>
+                <p className="font-headline text-xs font-bold uppercase tracking-widest text-[#0047FF]">
+                  01 / The system bed
+                </p>
+                <h2
+                  id="index-heading"
+                  className="mt-2 font-headline text-2xl font-black uppercase tracking-tight md:text-3xl"
+                >
+                  Six systems, one operating model.
+                </h2>
+              </div>
+              <p className="max-w-md text-sm leading-relaxed text-[#4A4A4A]">
+                Filter by discipline to jump straight to the capability you need. Flagship builds lead; the full
+                roster follows.
+              </p>
+            </div>
+
+            <div className="mt-8 flex flex-col gap-4 border-t-2 border-[#1A1A1A] pt-6 lg:flex-row lg:items-center lg:justify-between">
+              <div className="-mx-1 flex gap-2 overflow-x-auto px-1 pb-1">
+                {categories.map((category) => {
+                  const active = category === activeCategory;
+                  return (
+                    <button
+                      key={category}
+                      type="button"
+                      onClick={() => setActiveCategory(category)}
+                      aria-pressed={active}
+                      className={`shrink-0 border-2 border-[#1A1A1A] px-3 py-2 font-headline text-xs font-bold uppercase transition-colors ${
+                        active
+                          ? 'bg-[#1A1A1A] text-white'
+                          : 'bg-white text-[#1A1A1A] hover:bg-[#F5C400]'
+                      }`}
+                    >
+                      {category}
+                    </button>
+                  );
+                })}
+              </div>
+              <p aria-live="polite" className="flex-none font-mono text-[10px] uppercase tracking-widest text-[#4A4A4A]">
+                Showing {filtered.length} of {projects.length} systems
+              </p>
+            </div>
+          </div>
+        </section>
+
+        {featured.length > 0 && (
+          <section
+            id="flagship"
+            aria-labelledby="flagship-heading"
+            className="scroll-mt-24 border-b-2 border-[#1A1A1A] bg-[#F4F3EF]"
+          >
+            <div className="mx-auto max-w-7xl px-6 py-14 md:px-12 md:py-20">
+              <div className="mb-8 flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
+                <div>
+                  <p className="font-headline text-xs font-bold uppercase tracking-widest text-[#E52421]">
+                    02 / Flagship builds
+                  </p>
+                  <h2
+                    id="flagship-heading"
+                    className="mt-2 font-headline text-3xl font-black uppercase tracking-tight md:text-4xl"
+                  >
+                    Flagship systems
+                  </h2>
+                </div>
+                <p className="max-w-sm text-sm leading-relaxed text-[#4A4A4A]">
+                  The two systems that carry the largest operational shift — and the strongest measurable outcomes.
+                </p>
+              </div>
+
+              <div
+                className={`grid grid-cols-1 gap-6 md:gap-8 ${
+                  featured.length > 1 ? 'lg:grid-cols-2' : ''
+                }`}
+              >
+                {featured.map((project) => (
+                  <ProjectCard key={project.id} project={project} featured reduce={reduce} />
+                ))}
+              </div>
             </div>
           </section>
         )}
 
-        {/* Projects Grid */}
-        <section id="projects" className="max-w-7xl mx-auto px-6 md:px-12 py-16 md:py-24">
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 md:gap-8">
-            {regularProjects.map((project) => (
-              <article key={project.id} className="bg-white border-2 border-[#1A1A1A] brutal-shadow overflow-hidden flex flex-col justify-between transition-all hover:border-[#F5C400] h-full">
-                <Link
-                  to={project.link}
-                  className="block p-5 md:p-6 flex flex-col flex-1"
-                >
-                  <div>
-                    <div className="inline-flex items-center gap-2 px-3 py-1 border-2 border-[#1A1A1A] font-headline font-bold text-xs uppercase mb-3 w-fit" style={{ backgroundColor: project.color, color: getIconColor(project.color) }}>
-                      {project.category}
-                    </div>
-                    <div className="w-fit h-fit border-2 border-[#1A1A1A] flex items-center justify-center mb-4 px-3 py-2" style={{ backgroundColor: project.color }}>
-                      <span className="material-symbols-outlined text-2xl" style={{ color: getIconColor(project.color) }}>
-                        {getIcon(project.color)}
-                      </span>
-                    </div>
-                    <h3 className="font-headline font-bold text-lg uppercase mb-2 text-[#1A1A1A] leading-tight break-words">
-                      {project.title}
-                    </h3>
-                    <p className="text-sm text-[#4A4A4A] mb-4 leading-relaxed">
-                      {project.tagline}
-                    </p>
-                  </div>
-                  <div className="flex flex-wrap gap-1.5 mt-auto pt-2">
-                    {project.tech.slice(0, 4).map((t) => (
-                      <span key={t} className="px-2 py-1 border-2 border-[#1A1A1A] bg-white text-[10px] font-mono font-bold uppercase text-[#1A1A1A] whitespace-nowrap">
-                        {t}
-                      </span>
-                    ))}
-                    {project.tech.length > 4 && (
-                      <span className="px-2 py-1 border-2 border-[#1A1A1A] bg-white text-[10px] font-mono font-bold uppercase text-[#4A4A4A] whitespace-nowrap">
-                        +{project.tech.length - 4}
-                      </span>
-                    )}
-                  </div>
-                </Link>
-                <div className="border-t-2 border-[#1A1A1A] p-4 bg-[#E8E6DF] flex flex-col gap-3">
-                  <div className="grid grid-cols-3 gap-2 text-center">
-                    {project.metrics.map((metric) => (
-                      <div key={metric.label} className="min-w-0">
-                        <div className="font-headline font-black text-lg tabular-nums" style={{ color: project.color }}>
-                          {metric.value}
-                        </div>
-                        <div className="font-headline text-[9px] font-bold uppercase tracking-wider text-[#4A4A4A] leading-snug break-words">
-                          {metric.label}
-                        </div>
-                      </div>
-                    ))}
-                  </div>
-                  <Link
-                    to={project.link}
-                    className="w-full text-center font-headline font-bold text-xs uppercase text-[#1A1A1A] bg-white hover:bg-[#F5C400] transition-colors py-2 border-2 border-[#1A1A1A] inline-flex items-center justify-center gap-1 shadow-sm"
+        {roster.length > 0 && (
+          <section
+            id="work"
+            aria-labelledby="roster-heading"
+            className="scroll-mt-24 bg-[#F4F3EF]"
+          >
+            <div className="mx-auto max-w-7xl px-6 py-14 md:px-12 md:py-20">
+              <div className="mb-8 flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
+                <div>
+                  <p className="font-headline text-xs font-bold uppercase tracking-widest text-[#0047FF]">
+                    03 / Full roster
+                  </p>
+                  <h2
+                    id="roster-heading"
+                    className="mt-2 font-headline text-3xl font-black uppercase tracking-tight md:text-4xl"
                   >
-                    View Details
-                    <span className="material-symbols-outlined text-base">arrow_forward</span>
-                  </Link>
+                    All other systems
+                  </h2>
                 </div>
-              </article>
-            ))}
-            {regularProjects.length === 0 && (
-              <div className="col-span-full text-center py-20">
-                <p className="text-[#4A4A4A]">No projects found in this category.</p>
+                <p className="max-w-sm text-sm leading-relaxed text-[#4A4A4A]">
+                  Every additional build, from executive analytics and marketing attribution to self-hosted
+                  infrastructure and the NLP capstone.
+                </p>
               </div>
-            )}
-          </div>
 
-          {/* Engagement Model */}
-          <div className="mt-20 border-t-2 border-[#1A1A1A] pt-16">
-            <div className="text-center mb-12">
-              <div className="inline-block bg-[#1A1A1A] text-white px-3 py-1 font-headline font-bold text-xs tracking-widest uppercase mb-6">
-                ENGAGEMENT MODEL
+              <motion.div
+                key={activeCategory}
+                variants={container}
+                initial="hidden"
+                animate="show"
+                className="grid grid-cols-1 gap-6 md:grid-cols-2 md:gap-8 lg:grid-cols-3"
+              >
+                {roster.map((project) => (
+                  <ProjectCard key={project.id} project={project} featured={false} reduce={reduce} />
+                ))}
+              </motion.div>
+            </div>
+          </section>
+        )}
+
+        {roster.length === 0 && featured.length === 0 && (
+          <section className="bg-[#F4F3EF]">
+            <div className="mx-auto max-w-7xl px-6 py-20 md:px-12">
+              <div className="border-2 border-[#1A1A1A] bg-white p-10 text-center brutal-shadow md:p-16">
+                <p className="font-headline text-lg font-bold uppercase md:text-2xl">
+                  No systems in this category yet
+                </p>
+                <p className="mx-auto mt-3 max-w-md text-sm text-[#4A4A4A]">
+                  Try another filter, or view the full roster to see everything that is deployed.
+                </p>
+                <button
+                  type="button"
+                  onClick={() => setActiveCategory('All')}
+                  className="mt-6 inline-flex items-center gap-2 border-2 border-[#1A1A1A] bg-[#F5C400] px-5 py-3 font-headline text-xs font-bold uppercase transition-colors hover:bg-[#1A1A1A] hover:text-white"
+                >
+                  View all systems
+                  <span className="material-symbols-outlined text-base" aria-hidden="true">
+                    arrow_forward
+                  </span>
+                </button>
               </div>
-              <h2 className="font-headline font-black text-3xl md:text-4xl uppercase tracking-tight mb-4">
-                HOW WE DELIVER — IN THREE PHASES
+            </div>
+          </section>
+        )}
+
+        <section
+          aria-labelledby="delivery-heading"
+          className="border-y-2 border-[#1A1A1A] bg-white"
+        >
+          <div className="mx-auto max-w-7xl px-6 py-14 md:px-12 md:py-20">
+            <div className="mb-10 text-center">
+              <p className="font-headline text-xs font-bold uppercase tracking-widest text-[#E52421]">
+                04 / Engagement model
+              </p>
+              <h2
+                id="delivery-heading"
+                className="mx-auto mt-2 max-w-3xl font-headline text-3xl font-black uppercase tracking-tight md:text-4xl"
+              >
+                How delivery works — in three phases
               </h2>
-              <p className="font-body text-lg text-[#4A4A4A] max-w-2xl mx-auto">
+              <p className="mx-auto mt-3 max-w-2xl text-base text-[#4A4A4A]">
                 One-time implementation, ongoing management, continuous advisory.
               </p>
             </div>
 
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-6 md:gap-8">
-              {[
-                {
-                  phase: 'PHASE 01',
-                  title: 'One-Time Implementation',
-                  desc: 'Architect, build, and launch your core operational system in weeks, not months. Includes discovery, architecture, development, testing, and deployment.',
-                  color: '#F5C400',
-                  icon: 'rocket_launch',
-                },
-                {
-                  phase: 'PHASE 02',
-                  title: 'Monthly Management',
-                  desc: 'Systems stay running, reconciled, backed up, and accurate — zero maintenance burden on your team. Monitoring, updates, and incident response included.',
-                  color: '#0047FF',
-                  icon: 'settings_suggest',
-                },
-                {
-                  phase: 'PHASE 03',
-                  title: 'Advisory Engagement',
-                  desc: 'Continuous workflow improvement, KPI refinement, and automation expansion. Quarterly reviews, roadmap planning, and strategic guidance.',
-                  color: '#E52421',
-                  icon: 'trending_up',
-                },
-              ].map((phase) => (
-                <article key={phase.phase} className="bg-white border-2 border-[#1A1A1A] brutal-shadow p-6 md:p-8 relative min-w-0 overflow-hidden min-h-[240px] md:min-h-[260px] flex flex-col">
-                  <div className="absolute -top-3 left-6 md:left-8 px-3 py-1 bg-white border-2 border-[#1A1A1A] font-headline font-bold text-xs uppercase whitespace-nowrap" style={{ color: phase.color }}>
+            <motion.div
+              variants={container}
+              initial="hidden"
+              whileInView="show"
+              viewport={{ once: true, margin: '-60px' }}
+              className="grid grid-cols-1 gap-6 md:grid-cols-3 md:gap-8"
+            >
+              {phases.map((phase) => (
+                <motion.div
+                  key={phase.phase}
+                  variants={fadeUp}
+                  whileHover={reduce ? undefined : { y: -6 }}
+                  className="relative flex min-h-[260px] flex-col border-2 border-[#1A1A1A] bg-[#F4F3EF] p-6 brutal-shadow md:p-8"
+                >
+                  <span
+                    className="absolute -top-3 left-6 border-2 border-[#1A1A1A] px-3 py-1 font-headline text-xs font-bold uppercase"
+                    style={{ backgroundColor: phase.color, color: onColor(phase.color) }}
+                  >
                     {phase.phase}
-                  </div>
-                  <div className="pt-4 flex-1 flex flex-col min-h-0">
-                    <div className="w-12 h-12 md:w-14 md:h-14 border-2 border-[#1A1A1A] flex items-center justify-center mb-6 flex-shrink-0" style={{ backgroundColor: phase.color }}>
-                      <span className="material-symbols-outlined text-xl md:text-2xl" style={{ color: phase.color === '#1A1A1A' ? '#F5C400' : 'white' }}>
+                  </span>
+                  <div className="flex flex-1 flex-col">
+                    <div
+                      className="mb-6 flex h-12 w-12 items-center justify-center border-2 border-[#1A1A1A] md:h-14 md:w-14"
+                      style={{ backgroundColor: phase.color, color: onColor(phase.color) }}
+                    >
+                      <span className="material-symbols-outlined text-xl md:text-2xl" aria-hidden="true">
                         {phase.icon}
                       </span>
                     </div>
-                    <h4 className="font-headline font-bold text-lg md:text-xl uppercase mb-3 text-[#1A1A1A] flex-shrink-0">{phase.title}</h4>
-                    <p className="text-sm text-[#4A4A4A] leading-relaxed flex-1 min-h-0">{phase.desc}</p>
+                    <h3 className="mb-3 flex-shrink-0 font-headline text-lg font-bold uppercase leading-tight md:text-xl">
+                      {phase.title}
+                    </h3>
+                    <p className="flex-1 text-sm leading-relaxed text-[#4A4A4A]">{phase.desc}</p>
                   </div>
-                </article>
+                </motion.div>
               ))}
-            </div>
+            </motion.div>
           </div>
         </section>
 
-        {/* CTA Section */}
-        <section id="contact" className="bg-[#F5C400] border-t-2 border-[#1A1A1A] py-16 md:py-24">
-          <div className="max-w-3xl mx-auto px-6 md:px-12 text-center space-y-8">
-            <div className="inline-block bg-[#1A1A1A] text-white px-3 py-1 font-headline font-bold text-xs tracking-widest uppercase">
-              START A CONVERSATION
-            </div>
-            <h2 className="font-headline font-black text-3xl md:text-5xl uppercase tracking-tight leading-none text-[#1A1A1A]">
-              HAVE A BUSINESS PROBLEM
-              <br />
-              <span style={{ color: '#0047FF' }}>SLOWING YOU DOWN?</span>
-            </h2>
-            <p className="font-body text-lg text-[#1A1A1A] max-w-2xl mx-auto">
-              Tell us what&apos;s eating your time. We&apos;ll review your current operations
-              and map out the right system to fix it — no software pitch, just operational clarity.
-            </p>
-
-            <button
-              type="button"
-              onClick={() => document.getElementById('book-call-modal')?.click()}
-              className="inline-flex items-center gap-3 bg-[#1A1A1A] text-white border-2 border-[#1A1A1A] px-8 py-4 font-headline font-bold uppercase text-base tracking-wide brutal-shadow brutal-shadow-hover hover:bg-white hover:text-[#1A1A1A] transition-colors cursor-pointer"
+        <section
+          id="contact"
+          aria-labelledby="contact-heading"
+          className="scroll-mt-24 bg-[#F5C400] border-t-2 border-[#1A1A1A]"
+        >
+          <div className="mx-auto max-w-4xl px-6 py-16 text-center md:px-12 md:py-24">
+            <motion.p
+              initial={reduce ? false : { opacity: 0, y: 16 }}
+              animate={reduce ? undefined : { opacity: 1, y: 0 }}
+              transition={{ duration: reduce ? 0 : 0.5, ease: EASE }}
+              className="mb-6 inline-block border-2 border-[#1A1A1A] bg-[#1A1A1A] px-3 py-1 font-headline text-xs font-bold uppercase tracking-widest text-white"
             >
-              <span>REQUEST A SYSTEMS REVIEW</span>
-              <span className="material-symbols-outlined">arrow_forward</span>
-            </button>
+              Start a conversation
+            </motion.p>
+            <motion.h2
+              id="contact-heading"
+              initial={reduce ? false : { opacity: 0, y: 20 }}
+              animate={reduce ? undefined : { opacity: 1, y: 0 }}
+              transition={{ duration: reduce ? 0 : 0.6, delay: 0.08, ease: EASE }}
+              className="font-headline text-3xl font-black uppercase leading-none tracking-tight md:text-5xl"
+            >
+              Have a business problem
+              <br />
+              <span className="text-[#0047FF]">slowing you down?</span>
+            </motion.h2>
+            <motion.p
+              initial={reduce ? false : { opacity: 0, y: 20 }}
+              animate={reduce ? undefined : { opacity: 1, y: 0 }}
+              transition={{ duration: reduce ? 0 : 0.6, delay: 0.16, ease: EASE }}
+              className="mx-auto mt-6 max-w-2xl text-base leading-relaxed text-[#1A1A1A] md:text-lg"
+            >
+              Tell us what&apos;s eating your time. We&apos;ll review your current operations and map out the right
+              system to fix it — no software pitch, just operational clarity.
+            </motion.p>
+            <motion.button
+              type="button"
+              initial={reduce ? false : { opacity: 0, y: 20 }}
+              animate={reduce ? undefined : { opacity: 1, y: 0 }}
+              transition={{ duration: reduce ? 0 : 0.6, delay: 0.24, ease: EASE }}
+              onClick={() => setBookOpen(true)}
+              className="mt-8 inline-flex items-center gap-3 border-2 border-[#1A1A1A] bg-[#1A1A1A] px-8 py-4 font-headline text-base font-bold uppercase tracking-wide brutal-shadow brutal-shadow-hover transition-colors hover:bg-white hover:text-[#1A1A1A]"
+            >
+              Request a systems review
+              <span className="material-symbols-outlined" aria-hidden="true">
+                arrow_forward
+              </span>
+            </motion.button>
           </div>
         </section>
 
-        <Footer onOpenBookModal={() => document.getElementById('book-call-modal')?.click()} />
+        <Footer onOpenBookModal={() => setBookOpen(true)} />
       </main>
+
+      <BookCallModal
+        isOpen={bookOpen}
+        onClose={() => setBookOpen(false)}
+        initialScope="Systems Review & Process Revamp"
+      />
     </div>
+  );
+};
+
+type ProjectCardProps = {
+  project: Project;
+  featured: boolean;
+  reduce: boolean;
+};
+
+const ProjectCard = ({ project, featured, reduce }: ProjectCardProps) => {
+  const iconColor = onColor(project.color);
+  const techLimit = featured ? 5 : 4;
+
+  return (
+    <motion.article
+      initial="hidden"
+      whileInView="show"
+      viewport={{ once: true, margin: '-60px' }}
+      variants={{
+        hidden: reduce ? { opacity: 1, y: 0 } : { opacity: 0, y: 26 },
+        show: {
+          opacity: 1,
+          y: 0,
+          transition: { duration: reduce ? 0 : 0.5, ease: EASE },
+        },
+      }}
+      whileHover={reduce ? undefined : { y: -6 }}
+      className="group flex h-full flex-col border-2 border-[#1A1A1A] bg-white brutal-shadow transition-[box-shadow,border-color] duration-300 hover:border-[#F5C400] hover:shadow-[8px_8px_0_#1A1A1A]"
+    >
+      <Link
+        to={project.link}
+        className={`flex flex-1 flex-col p-5 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-[#0047FF] md:p-6 ${
+          featured ? 'md:p-8' : ''
+        }`}
+      >
+        <div className="mb-4 flex items-center justify-between gap-3">
+          <span
+            className="inline-flex border-2 border-[#1A1A1A] px-2.5 py-1 font-headline text-[10px] font-bold uppercase"
+            style={{ backgroundColor: project.color, color: iconColor }}
+          >
+            {project.category}
+          </span>
+          <span
+            className="flex-none border-2 border-[#1A1A1A] px-2 py-1 font-headline text-[10px] font-bold uppercase text-white"
+            style={{ backgroundColor: project.status === 'Production' ? blue : red }}
+          >
+            {project.status}
+          </span>
+        </div>
+
+        <div
+          className={`mb-4 flex h-14 w-14 flex-none items-center justify-center border-2 border-[#1A1A1A] transition-transform duration-300 group-hover:-rotate-6 ${
+            featured ? 'h-16 w-16 md:h-20 md:w-20' : ''
+          }`}
+          style={{ backgroundColor: project.color, color: iconColor }}
+        >
+          <span
+            className={`material-symbols-outlined ${featured ? 'text-2xl md:text-3xl' : 'text-2xl'}`}
+            aria-hidden="true"
+          >
+            {project.icon}
+          </span>
+        </div>
+
+        <h3
+          className={`mb-2 font-headline font-bold uppercase leading-tight break-words text-[#1A1A1A] ${
+            featured ? 'text-xl md:text-2xl' : 'text-lg'
+          }`}
+        >
+          {project.title}
+        </h3>
+
+        <p className="mb-4 text-sm leading-relaxed text-[#4A4A4A]">{project.tagline}</p>
+
+        {featured && <p className="mb-4 text-sm leading-relaxed text-[#4A4A4A]">{project.description}</p>}
+
+        <div className="flex flex-wrap gap-1.5">
+          {project.tech.slice(0, techLimit).map((tech) => (
+            <span
+              key={tech}
+              className="border-2 border-[#1A1A1A] bg-white px-2 py-1 font-mono text-[10px] font-bold uppercase text-[#1A1A1A]"
+            >
+              {tech}
+            </span>
+          ))}
+          {project.tech.length > techLimit && (
+            <span className="border-2 border-[#1A1A1A] bg-white px-2 py-1 font-mono text-[10px] font-bold uppercase text-[#4A4A4A]">
+              +{project.tech.length - techLimit}
+            </span>
+          )}
+        </div>
+
+        <div className="mt-4 grid grid-cols-3 gap-2 border-t-2 border-[#1A1A1A] pt-4">
+          {project.metrics.map((metric) => (
+            <div key={metric.label} className="min-w-0">
+              <div
+                className="font-headline text-base font-black tabular-nums md:text-lg"
+                style={{ color: accentText(project.color) }}
+              >
+                {metric.value}
+              </div>
+              <div className="mt-0.5 font-headline text-[9px] font-bold uppercase leading-snug tracking-wider text-[#4A4A4A] md:text-[10px]">
+                {metric.label}
+              </div>
+            </div>
+          ))}
+        </div>
+
+        <span className="mt-4 inline-flex items-center justify-between gap-2 border-t-2 border-[#1A1A1A] pt-3 font-headline text-[11px] font-bold uppercase md:text-xs">
+          View {project.short} case study
+          <span
+            className="material-symbols-outlined text-base transition-transform duration-300 group-hover:translate-x-1"
+            aria-hidden="true"
+          >
+            arrow_forward
+          </span>
+        </span>
+      </Link>
+    </motion.article>
   );
 };
 
