@@ -5,11 +5,19 @@ import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
 import { toast } from 'sonner';
-import { Link } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
 
 const API_BASE_URL = '/api/speakbetter';
 
+interface Feedback {
+  score: number;
+  corrected: string;
+  user_input?: string;
+  feedback: string;
+}
+
 const SpeakBetter = () => {
+  const navigate = useNavigate();
   const [view, setView] = useState<'landing' | 'app'>('landing');
   const [authChecked, setAuthChecked] = useState(false);
   const [isLogin, setIsLogin] = useState(true);
@@ -26,7 +34,7 @@ const SpeakBetter = () => {
   // Recording State
   const [isRecording, setIsRecording] = useState(false);
   const [isAnalyzing, setIsAnalyzing] = useState(false);
-  const [feedback, setFeedback] = useState<any>(null);
+  const [feedback, setFeedback] = useState<Feedback | null>(null);
   const mediaRecorderRef = useRef<MediaRecorder | null>(null);
   const audioChunksRef = useRef<Blob[]>([]);
   const [isWakingUp, setIsWakingUp] = useState(false);
@@ -43,19 +51,23 @@ const SpeakBetter = () => {
   useEffect(() => {
     const checkAuth = async () => {
       try {
-        const res = await fetch(`${API_BASE_URL}/auth/me`, { credentials: 'include' });
+        const res = await fetch(`${API_BASE_URL}/auth/me`, {
+          credentials: 'include',
+          signal: AbortSignal.timeout(5000),
+        });
         if (res.ok) {
           setView('app');
           loadInitialData();
         }
       } catch (err) {
-        console.error("Auth check failed", err);
+        // Backend not reachable (cold Render instance or down) → wake page
+        navigate("/wake/speakbetter", { replace: true });
       } finally {
         setAuthChecked(true);
       }
     };
     checkAuth();
-  }, []);
+  }, [navigate]);
 
   const requestMicPermission = async () => {
     if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
@@ -156,7 +168,7 @@ const SpeakBetter = () => {
       mediaRecorder.start();
       setIsRecording(true);
       toast.success("Listening...");
-    } catch (err: any) {
+    } catch (err) {
       toast.error("Microphone access denied");
     }
   };

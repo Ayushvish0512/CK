@@ -1,5 +1,5 @@
 import React, { useState, useEffect, useRef } from "react";
-import { Link } from "react-router-dom";
+import { useNavigate, Link } from "react-router-dom";
 import { ArrowLeft, Send, Sparkles, RefreshCw, Command, Cpu, Terminal, Zap, MessageSquare } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
 
@@ -17,16 +17,15 @@ function getUserId() {
 type Message = { role: "user" | "ai"; text: string };
 
 const TinyLLM: React.FC = () => {
+  const navigate = useNavigate();
   const [message, setMessage] = useState("");
   const [messages, setMessages] = useState<Message[]>([]);
   const [loading, setLoading] = useState(false);
-  const [isWakingUp, setIsWakingUp] = useState(true);
   const [healthStatus, setHealthStatus] = useState<string>("checking");
   
   const messagesEndRef = useRef<HTMLDivElement>(null);
   const inputRef = useRef<HTMLInputElement>(null);
   const userId = getUserId();
-  const wakeTimerRef = useRef<ReturnType<typeof setInterval> | null>(null);
   const abortRef = useRef<AbortController | null>(null);
   const readerRef = useRef<ReadableStreamDefaultReader<Uint8Array> | null>(null);
 
@@ -57,41 +56,22 @@ const TinyLLM: React.FC = () => {
     [],
   );
 
-  const stopWakeCheck = () => {
-    if (wakeTimerRef.current) {
-      clearInterval(wakeTimerRef.current);
-      wakeTimerRef.current = null;
-    }
-  };
-
-  const checkHealth = async () => {
-    try {
-      const res = await fetch(`${TINYLLM_BACKEND}/health`, {
-        signal: AbortSignal.timeout(5000),
-      } as any);
-      if (res.ok) {
-        const data = await res.json();
-        const ready = data.status === "running";
-        setHealthStatus(ready ? "ready" : "loading");
-        if (ready && isWakingUp) {
-          setIsWakingUp(false);
-          stopWakeCheck();
-        }
-      } else {
-        setHealthStatus("waking");
-      }
-    } catch {
-      setHealthStatus("waking");
-    }
-  };
-
   useEffect(() => {
-    if (isWakingUp) {
-      checkHealth();
-      wakeTimerRef.current = setInterval(checkHealth, 8000);
-    }
-    return () => stopWakeCheck();
-  }, [isWakingUp]);
+    const wakeServer = async () => {
+      try {
+        const res = await fetch(`${TINYLLM_BACKEND}/health`, {
+          signal: AbortSignal.timeout(5000) as AbortSignal,
+        });
+        const ready = res.ok && (await res.json()).status === "running";
+        if (!ready) {
+          navigate("/wake/tinyllm", { replace: true });
+        }
+      } catch {
+        navigate("/wake/tinyllm", { replace: true });
+      }
+    };
+    wakeServer();
+  }, [navigate]);
 
   const sendMessage = async () => {
     if (!message.trim() || loading) return;
@@ -145,7 +125,6 @@ const TinyLLM: React.FC = () => {
         ...prev,
         { role: "ai", text: "Could not connect to TinyLLM. The server may still be waking up." },
       ]);
-      setIsWakingUp(true);
     } finally {
       readerRef.current = null;
       setLoading(false);
@@ -193,60 +172,6 @@ const TinyLLM: React.FC = () => {
           border: 1px solid rgba(255, 255, 255, 0.08);
         }
       `}</style>
-
-      {/* Waking Up Overlay */}
-      <AnimatePresence>
-        {isWakingUp && (
-          <motion.div
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0, y: -20 }}
-            className="fixed inset-0 z-[100] bg-[#020617]/95 backdrop-blur-xl flex flex-col items-center justify-center p-6"
-          >
-            <div className="relative">
-              <div className="absolute inset-0 bg-emerald-500/20 blur-3xl rounded-full"></div>
-              <div className="relative flex flex-col items-center justify-center gap-6 p-8 rounded-3xl glass-panel shadow-2xl shadow-emerald-900/20">
-                <div className="relative">
-                  <div className="animate-spin rounded-full h-12 w-12 border-2 border-emerald-500/30 border-t-emerald-400"></div>
-                  <Zap className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-5 h-5 text-emerald-400" />
-                </div>
-                
-                <div className="text-center space-y-2">
-                  <h2 className="text-xl font-bold text-white tracking-tight">
-                    {healthStatus === "checking" ? "Initializing Neural Net..." : "Waking TinyLLM Backend..."}
-                  </h2>
-                  <p className="text-xs text-slate-400 font-mono bg-slate-900/50 px-3 py-1 rounded-full inline-block">
-                    Backend hidden (proxied)
-                  </p>
-                </div>
-
-                <div className="flex items-center gap-2 text-xs text-slate-500">
-                  <Cpu className="w-3 h-3" />
-                  <span>Loading Qwen1.5-0.5B Model</span>
-                </div>
-              </div>
-            </div>
-
-            <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 2 }}
-              className="absolute bottom-16 flex flex-col items-center gap-4"
-            >
-              <p className="text-slate-500 text-xs text-center max-w-xs px-6 leading-relaxed">
-                First request can take 40–80 seconds on Render free tier.
-                <br />Please wait while we spin up the instance.
-              </p>
-              <button
-                onClick={() => setIsWakingUp(false)}
-                className="px-6 py-2.5 rounded-full bg-white/5 border border-white/10 text-slate-300 hover:text-white hover:bg-white/10 hover:border-emerald-500/30 transition-all text-sm font-semibold active:scale-95"
-              >
-                Enter Chat Anyway
-              </button>
-            </motion.div>
-          </motion.div>
-        )}
-      </AnimatePresence>
 
       {/* Navigation */}
       <nav className="sticky top-0 z-50 glass-panel border-b border-white/5">

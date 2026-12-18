@@ -94,22 +94,26 @@ const FloatingChat: React.FC = () => {
     <>
       <style>{`
         .floating-chat { position: fixed; bottom: 30px; right: 30px; z-index: 9999; display: flex; flex-direction: column; align-items: flex-end; gap: 12px; }
-        .round-btn { width: 55px; height: 55px; border-radius: 50%; border: none; cursor: pointer; display: flex; align-items: center; justify-content: center; color: white; box-shadow: 0 4px 15px rgba(0,0,0,0.3); transition: all 0.3s; }
+        .round-btn { width: 55px; height: 55px; border-radius: 50%; border: none; cursor: pointer; display: flex; align-items: center; justify-content: center; color: #000000; font-weight: 900; box-shadow: 4px 4px 0px #0a0a0a; transition: all 0.3s; }
         .round-btn:hover { transform: scale(1.1); }
-        .round-btn.whatsapp { background: #00b894; }
-        .round-btn.query { background: #2563eb; }
-        .round-btn.query:hover { background: #3b82f6; }
-        .main-btn { width: 60px; height: 60px; border-radius: 50%; border: none; cursor: pointer; display: flex; align-items: center; justify-content: center; color: white; box-shadow: 0 0 20px rgba(37,99,235,0.3); background: #2563eb; transition: all 0.3s; }
-        .main-btn:hover { background: #3b82f6; transform: scale(1.1); }
-        .chat-panel { width: 320px; background: #030712; border: 1px solid rgba(255,255,255,0.1); border-radius: 16px; box-shadow: 0 10px 40px rgba(0,0,0,0.5); overflow: hidden; margin-bottom: 8px; }
-        .chat-panel-header { padding: 12px 16px; background: linear-gradient(135deg,#667eea 0%,#764ba2 100%); color: white; font-weight: 600; display: flex; justify-content: space-between; }
+        .round-btn.whatsapp { background: #facc15; }
+        .round-btn.query { background: #22d3ee; }
+        .round-btn.query:hover { background: #67e8f9; }
+        .main-btn { width: 60px; height: 60px; border-radius: 50%; border: none; cursor: pointer; display: flex; align-items: center; justify-content: center; color: #000000; font-weight: 900; box-shadow: 4px 4px 0px #0a0a0a; background: #facc15; transition: all 0.3s; }
+        .main-btn:hover { background: #eab308; transform: translate(-2px, -2px); box-shadow: 6px 6px 0px #0a0a0a; }
+        .main-btn:active { transform: translate(2px, 2px); box-shadow: 2px 2px 0px #0a0a0a; }
+        .chat-panel { width: 320px; background: #0a0a0a; border: 2px solid #27272a; border-radius: 16px; box-shadow: 6px 6px 0px #0a0a0a; overflow: hidden; margin-bottom: 8px; }
+        .chat-panel-header { padding: 12px 16px; background: linear-gradient(135deg,#facc15 0%,#22d3ee 100%); color: #000000; font-weight: 900; font-family: 'Space Grotesk', sans-serif; display: flex; justify-content: space-between; }
         .chat-panel-body { padding: 12px; display: flex; flex-direction: column; gap: 8px; }
-        .opt-btn { text-align: left; padding: 10px 12px; border-radius: 10px; border: 1px solid rgba(255,255,255,0.1); background: rgba(255,255,255,0.05); color: #e2e8f0; cursor: pointer; font-size: 14px; }
-        .opt-btn:hover { background: rgba(102,126,234,0.2); }
-        .query-input { width: 100%; padding: 8px 10px; border-radius: 8px; border: 1px solid rgba(255,255,255,0.1); background: rgba(255,255,255,0.05); color: white; font-size: 14px; box-sizing: border-box; }
-        .send-btn { padding: 8px 14px; border-radius: 8px; border: none; background: #2563eb; color: white; cursor: pointer; font-weight: 600; }
-        .wa-note { color: #94a3b8; font-size: 12px; margin-bottom: 4px; }
-        .icon-svg { width: 24px; height: 24px; fill: white; }
+        .opt-btn { text-align: left; padding: 10px 12px; border-radius: 10px; border: 2px solid #27272a; background: #121214; color: #fafafa; cursor: pointer; font-size: 14px; font-family: 'Space Grotesk', sans-serif; font-weight: bold; text-transform: uppercase; }
+        .opt-btn:hover { background: #1a1a1a; border-color: #facc15; color: #facc15; }
+        .query-input { width: 100%; padding: 8px 10px; border-radius: 8px; border: 2px solid #27272a; background: #121214; color: #fafafa; font-size: 14px; font-family: 'JetBrains Mono', monospace; box-sizing: border-box; }
+        .query-input::placeholder { color: #71717a; }
+        .send-btn { padding: 8px 14px; border-radius: 8px; border: 2px solid #0a0a0a; background: #facc15; color: #000000; cursor: pointer; font-weight: 900; font-family: 'Space Grotesk', sans-serif; text-transform: uppercase; text-shadow: none; }
+        .send-btn:hover { background: #ffffff; }
+        .send-btn:active { transform: translate(1px, 1px); box-shadow: 2px 2px 0px #0a0a0a; }
+        .wa-note { color: #a1a1aa; font-size: 12px; margin-bottom: 4px; font-family: 'DM Sans', sans-serif; }
+        .icon-svg { width: 24px; height: 24px; fill: #000000; }
       `}</style>
       <div className="floating-chat">
         {showWa && (

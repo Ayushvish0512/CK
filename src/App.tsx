@@ -268,7 +268,7 @@ const PortfolioLayout = ({ children }: { children: React.ReactNode }) => {
   }, []);
 
   return (
-    <div className="min-h-screen flex flex-col bg-[#F4F3EF] text-[#1A1A1A] font-body">
+    <div className="min-h-screen flex flex-col bg-[#0a0a0a] text-[#fafafa] font-body">
       <Header
         onOpenBookModal={() => handleOpenBookModal('Strategy Call & Process Revamp')}
       />
@@ -308,18 +308,18 @@ class ErrorBoundary extends React.Component<
   render() {
     if (this.state.hasError) {
       return (
-        <div className="flex min-h-screen items-center justify-center bg-[#F4F3EF] p-6">
-          <div className="w-full max-w-md border-2 border-[#1A1A1A] bg-white p-8 brutal-shadow">
-            <h1 className="font-headline text-2xl font-black uppercase tracking-tight">
+        <div className="flex min-h-screen items-center justify-center bg-[#0a0a0a] p-6">
+          <div className="w-full max-w-md border-2 border-[#27272a] bg-[#121214] p-8 brutal-shadow">
+            <h1 className="font-headline text-2xl font-black uppercase tracking-tight text-[#fafafa]">
               Something went wrong
             </h1>
-            <p className="mt-3 text-sm leading-relaxed text-[#4A4A4A]">
+            <p className="mt-3 text-sm leading-relaxed text-[#a1a1aa]">
               This page failed to load. Reload to try again.
             </p>
             <button
               type="button"
               onClick={() => window.location.reload()}
-              className="mt-6 inline-flex items-center justify-center border-2 border-[#1A1A1A] bg-[#F5C400] px-5 py-3 font-headline text-xs font-bold uppercase transition-colors hover:bg-[#1A1A1A] hover:text-white"
+              className="mt-6 inline-flex items-center justify-center border-2 border-[#27272a] bg-[#facc15] px-5 py-3 font-headline text-xs font-bold uppercase transition-colors hover:bg-[#ffffff] hover:text-[#0a0a0a]"
             >
               Reload page
             </button>
@@ -337,7 +337,7 @@ const PageFallback = () => (
     role="status"
     aria-live="polite"
   >
-    <div className="h-10 w-10 animate-spin rounded-full border-2 border-[#1A1A1A] border-t-transparent" />
+    <div className="h-10 w-10 animate-spin rounded-full border-2 border-[#27272a] border-t-transparent" />
     <span className="sr-only">Loading page…</span>
   </div>
 );

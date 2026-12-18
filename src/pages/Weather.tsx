@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from "react";
+import { useNavigate } from "react-router-dom";
 import { useQuery } from "@tanstack/react-query";
 import { motion, AnimatePresence } from "framer-motion";
 import {
@@ -22,10 +23,40 @@ import { Input } from "@/components/ui/input";
 // Using the /api/weather proxy (works on Local and Netlify)
 const API_BASE = "/api/weather";
 
+interface ForecastItem {
+  prediction_for_ist?: string;
+  predicted_temp_c?: number;
+  summary?: string;
+}
+
+interface WeatherResponse {
+  location?: string;
+  predicted_temp_c?: number;
+  model_version?: string;
+  summary?: string;
+  forecast?: ForecastItem[];
+}
+
 const Weather: React.FC = () => {
+  const navigate = useNavigate();
   const [activeTab, setActiveTab] = useState("next-hour");
   const [customHours, setCustomHours] = useState(6);
-  const [isWakingUp, setIsWakingUp] = useState(true);
+
+  useEffect(() => {
+    const wakeServer = async () => {
+      try {
+        const res = await fetch(`${API_BASE}/predict/next-hour`, {
+          signal: AbortSignal.timeout(4000),
+        });
+        if (!res.ok) {
+          navigate("/wake/weather", { replace: true });
+        }
+      } catch {
+        navigate("/wake/weather", { replace: true });
+      }
+    };
+    wakeServer();
+  }, [navigate]);
 
   // 1. Next Hour Prediction
   const {
@@ -59,7 +90,7 @@ const Weather: React.FC = () => {
           throw new Error("Invalid data structure");
         }
         return data;
-      } catch (err: any) {
+      } catch (err) {
         console.error("Fetch Exception:", err);
         throw err;
       }
@@ -96,7 +127,7 @@ const Weather: React.FC = () => {
            throw new Error("Invalid forecast structure");
         }
         return data;
-      } catch (err: any) {
+      } catch (err) {
         console.error("Custom Fetch Error:", err);
         throw err;
       }
@@ -133,7 +164,7 @@ const Weather: React.FC = () => {
            throw new Error("Invalid today structure");
         }
         return data;
-      } catch (err: any) {
+      } catch (err) {
         console.error("Today Fetch Error:", err);
         throw err;
       }
@@ -144,22 +175,6 @@ const Weather: React.FC = () => {
     staleTime: 60000,
     enabled: activeTab === "today"
   });
-
-  // Waking up logic: Show big loader only on initial visit until first data arrives
-  useEffect(() => {
-    if (nextHour) {
-      const timer = setTimeout(() => setIsWakingUp(false), 500);
-      return () => clearTimeout(timer);
-    }
-  }, [nextHour]);
-
-  // Error recovery: If request fails, we still want to let the user in
-  useEffect(() => {
-    if (errorNext) {
-      const timer = setTimeout(() => setIsWakingUp(false), 3000);
-      return () => clearTimeout(timer);
-    }
-  }, [errorNext]);
 
   const handleRefresh = () => {
     if (activeTab === "next-hour") refetchNext();
@@ -172,40 +187,6 @@ const Weather: React.FC = () => {
 
   return (
     <div className="min-h-screen bg-[#030712] text-slate-200 selection:bg-amber-500/30 font-sans overflow-x-hidden">
-
-      {/* 1st Screen: Backend Waking Up Animation */}
-      <AnimatePresence>
-        {isWakingUp && !nextHour && (
-          <motion.div
-            initial={{ opacity: 1 }}
-            exit={{ opacity: 0, y: -20 }}
-            className="fixed inset-0 z-[100] bg-[#030712] flex flex-col items-center justify-center p-6"
-          >
-            <div className="flex flex-col items-center justify-center gap-4 text-indigo-200">
-              <div className="animate-spin rounded-full h-10 w-10 border-2 border-indigo-500/30 border-t-indigo-500"></div>
-              <span className="text-xs font-code">{errorNext ? "Inference Error" : "Loading forecasts..."}</span>
-            </div>
-
-            <motion.div
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              transition={{ delay: 10 }}
-              className="absolute bottom-12 flex flex-col items-center gap-4"
-            >
-              <p className="text-slate-500 text-xs text-center max-w-xs px-6">
-                Still waiting? The server might be deep-sleeping.
-                You can enter early, but data might take a moment to sync.
-              </p>
-              <button
-                onClick={() => setIsWakingUp(false)}
-                className="px-6 py-2 rounded-full bg-white/5 border border-white/10 text-slate-400 hover:text-white transition-all text-sm font-bold active:scale-95"
-              >
-                Force Entry to Dashboard
-              </button>
-            </motion.div>
-          </motion.div>
-        )}
-      </AnimatePresence>
 
       {/* 2nd Screen: Dashboard (Visible immediately, cards show internal loading) */}
       <div className="max-w-6xl mx-auto px-6 py-12 relative z-0">
@@ -356,7 +337,7 @@ const ErrorState = ({ message }: { message: string }) => (
   </div>
 );
 
-const ForecastGrid = ({ data, isLoading, title, description }: { data: any[], isLoading: boolean, title: string, description: string }) => (
+const ForecastGrid = ({ data, isLoading, title, description }: { data: WeatherResponse | undefined, isLoading: boolean, title: string, description: string }) => (
   <Card className="bg-white/5 border border-white/10 backdrop-blur-xl rounded-3xl overflow-hidden p-2">
     <CardHeader>
       <div className="flex justify-between items-center">
@@ -375,7 +356,7 @@ const ForecastGrid = ({ data, isLoading, title, description }: { data: any[], is
         </div>
       ) : data ? (
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-          {data.map((item: any, i: number) => (
+          {data.forecast?.map((item: ForecastItem, i: number) => (
             <motion.div
               key={i}
               className="p-5 rounded-2xl bg-white/5 border border-white/10 hover:border-amber-500/30 transition-all group"

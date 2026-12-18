@@ -24,14 +24,14 @@ export function Header({ onOpenBookModal }: HeaderProps) {
   };
 
   return (
-    <header className="sticky top-0 z-50 w-full bg-[#F4F3EF] border-b-2 border-[#1A1A1A]">
+    <header className="sticky top-0 z-50 w-full bg-[#0a0a0a] border-b-2 border-[#27272a]">
       <nav
         aria-label="Main Navigation"
         className="flex justify-between items-center w-full px-4 md:px-12 py-4 max-w-7xl mx-auto gap-4 lg:gap-8"
       >
         <Link
           to="/"
-          className="text-sm md:text-xl font-headline font-black uppercase tracking-tighter text-[#1A1A1A] whitespace-nowrap shrink-0 cursor-pointer text-left focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0047FF]"
+          className="text-sm md:text-xl font-headline font-black uppercase tracking-tighter text-[#fafafa] whitespace-nowrap shrink-0 cursor-pointer text-left focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#22d3ee]"
         >
           AYUSH VISHWAKARMA
         </Link>
@@ -43,10 +43,10 @@ export function Header({ onOpenBookModal }: HeaderProps) {
               <Link
                 key={item.path}
                 to={item.path}
-                className={`whitespace-nowrap shrink-0 cursor-pointer transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0047FF] ${
+                className={`whitespace-nowrap shrink-0 cursor-pointer transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#22d3ee] ${
                   active
-                    ? 'text-[#F5C400] font-bold border-b-2 border-[#F5C400] pb-1 px-2 py-1'
-                    : 'text-[#4A4A4A] font-medium hover:bg-[#F5C400] hover:text-[#1A1A1A] px-2 py-1'
+                    ? 'text-[#facc15] font-bold border-b-2 border-[#facc15] pb-1 px-2 py-1'
+                    : 'text-[#a1a1aa] font-medium hover:bg-[#1a1a1a] hover:text-[#fafafa] px-2 py-1'
                 }`}
               >
                 {item.label}
@@ -62,7 +62,7 @@ export function Header({ onOpenBookModal }: HeaderProps) {
               setMobileMenuOpen(false);
               onOpenBookModal();
             }}
-            className="bg-[#F5C400] text-[#1A1A1A] font-headline font-bold uppercase text-[10px] md:text-sm px-3 py-2 md:px-4 md:py-2.5 border-2 border-[#1A1A1A] brutal-shadow brutal-shadow-hover hover:bg-[#1A1A1A] hover:text-white transition-all whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0047FF]"
+            className="bg-[#facc15] text-[#000000] font-headline font-bold uppercase text-[10px] md:text-sm px-3 py-2 md:px-4 md:py-2.5 border-2 border-[#0a0a0a] brutal-shadow brutal-shadow-hover hover:bg-[#ffffff] hover:text-[#0a0a0a] transition-all whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#22d3ee]"
           >
             Book a Call
           </button>
@@ -71,7 +71,7 @@ export function Header({ onOpenBookModal }: HeaderProps) {
             aria-label="Toggle Menu"
             aria-expanded={mobileMenuOpen}
             onClick={() => setMobileMenuOpen((prev) => !prev)}
-            className="lg:hidden p-2 border-2 border-[#1A1A1A] bg-white text-[#1A1A1A] cursor-pointer min-h-[44px] min-w-[44px] flex items-center justify-center"
+            className="lg:hidden p-2 border-2 border-[#27272a] bg-[#121214] text-[#fafafa] cursor-pointer min-h-[44px] min-w-[44px] flex items-center justify-center"
           >
             <span className="material-symbols-outlined block">
               {mobileMenuOpen ? 'close' : 'menu'}
@@ -81,7 +81,7 @@ export function Header({ onOpenBookModal }: HeaderProps) {
       </nav>
 
       {mobileMenuOpen && (
-        <div className="lg:hidden border-t-2 border-[#1A1A1A] bg-white px-6 py-4 space-y-2 font-headline uppercase text-sm">
+        <div className="lg:hidden border-t-2 border-[#27272a] bg-[#0a0a0a] px-6 py-4 space-y-2 font-headline uppercase text-sm">
           {NAV_ITEMS.map((item) => {
             const active = isActive(item.path);
             return (
@@ -91,8 +91,8 @@ export function Header({ onOpenBookModal }: HeaderProps) {
                 onClick={() => setMobileMenuOpen(false)}
                 className={`block w-full text-left py-2.5 px-3 cursor-pointer transition-colors ${
                   active
-                    ? 'bg-[#F5C400] text-[#1A1A1A] font-bold border-2 border-[#1A1A1A]'
-                    : 'text-[#4A4A4A] font-medium hover:bg-[#E8E6DF]'
+                    ? 'bg-[#facc15] text-[#000000] font-bold border-2 border-[#0a0a0a]'
+                    : 'text-[#a1a1aa] font-medium hover:bg-[#1a1a1a]'
                 }`}
               >
                 {item.label}
@@ -102,7 +102,7 @@ export function Header({ onOpenBookModal }: HeaderProps) {
           <Link
             to="/#contact"
             onClick={() => setMobileMenuOpen(false)}
-            className="block w-full text-left py-2.5 px-3 text-[#4A4A4A] font-medium hover:bg-[#E8E6DF] cursor-pointer"
+            className="block w-full text-left py-2.5 px-3 text-[#a1a1aa] font-medium hover:bg-[#1a1a1a] cursor-pointer"
           >
             Contact
           </Link>
