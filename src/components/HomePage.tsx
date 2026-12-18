@@ -1,5 +1,6 @@
 import { FormEvent, useState } from 'react';
 import { Link } from 'react-router-dom';
+import { TickerBar } from './TickerBar';
 
 export function HomePage() {
   const [name, setName] = useState('');
@@ -20,6 +21,7 @@ export function HomePage() {
 
   return (
     <main id="home">
+      <TickerBar />
       {/* Hero Section */}
       <section className="max-w-7xl mx-auto px-6 md:px-12 py-14 md:py-20 border-b-2 border-[#1A1A1A] bg-[#F4F3EF]">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">

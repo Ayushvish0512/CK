@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { RESUME_TEXT } from '../data/portfolioData';
+import { TickerBar } from './TickerBar';
 
 export function AboutPage() {
   const [resumeNotice, setResumeNotice] = useState(false);
@@ -21,6 +22,7 @@ export function AboutPage() {
 
   return (
     <main>
+      <TickerBar />
       {/* Hero / Positioning */}
       <section className="max-w-7xl mx-auto px-6 md:px-12 pt-12 pb-16 border-b-2 border-[#1A1A1A] bg-[#F4F3EF]">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">

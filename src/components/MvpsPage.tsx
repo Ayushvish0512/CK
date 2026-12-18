@@ -6,6 +6,7 @@ import {
   VOICE_SAMPLES,
   WEATHER_FORECASTS,
 } from '../data/portfolioData';
+import { TickerBar } from './TickerBar';
 
 export function MvpsPage() {
   const [ocrIdx, setOcrIdx] = useState(0);
@@ -22,6 +23,7 @@ export function MvpsPage() {
 
   return (
     <main>
+      <TickerBar />
       {/* Hero Section */}
       <section className="border-b-2 border-[#1A1A1A] bg-[#F4F3EF]">
         <div className="max-w-7xl mx-auto px-6 md:px-12 py-16 md:py-24">

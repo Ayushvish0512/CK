@@ -1,6 +1,9 @@
+import { TickerBar } from './TickerBar';
+
 export function PhilosophyPage() {
   return (
     <main>
+      <TickerBar />
       {/* Hero Section */}
       <section className="border-b-2 border-[#1A1A1A] bg-[#F4F3EF]">
         <div className="max-w-7xl mx-auto px-6 md:px-12 py-14 md:py-20">

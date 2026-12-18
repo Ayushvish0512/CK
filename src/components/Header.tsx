@@ -7,7 +7,7 @@ const NAV_ITEMS = [
   { path: '/philosophy', label: 'Philosophy' },
   { path: '/mvps', label: 'MVPs' },
   { path: '/impact', label: 'Impact' },
-  { path: '/projects', label: 'Projects' },
+  { path: '/projects', label: 'Delivery' },
 ];
 
 interface HeaderProps {
@@ -27,11 +27,11 @@ export function Header({ onOpenBookModal }: HeaderProps) {
     <header className="sticky top-0 z-50 w-full bg-[#F4F3EF] border-b-2 border-[#1A1A1A]">
       <nav
         aria-label="Main Navigation"
-        className="flex justify-between items-center w-full px-6 md:px-12 py-4 max-w-7xl mx-auto gap-8"
+        className="flex justify-between items-center w-full px-4 md:px-12 py-4 max-w-7xl mx-auto gap-4 lg:gap-8"
       >
         <Link
           to="/"
-          className="text-lg md:text-xl font-headline font-black uppercase tracking-tighter text-[#1A1A1A] whitespace-nowrap shrink-0 cursor-pointer text-left focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0047FF]"
+          className="text-sm md:text-xl font-headline font-black uppercase tracking-tighter text-[#1A1A1A] whitespace-nowrap shrink-0 cursor-pointer text-left focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0047FF]"
         >
           AYUSH VISHWAKARMA
         </Link>
@@ -55,14 +55,14 @@ export function Header({ onOpenBookModal }: HeaderProps) {
           })}
         </div>
 
-        <div className="flex items-center gap-3 shrink-0">
+        <div className="flex items-center gap-2 shrink-0">
           <button
             type="button"
             onClick={() => {
               setMobileMenuOpen(false);
               onOpenBookModal();
             }}
-            className="bg-[#F5C400] text-[#1A1A1A] font-headline font-bold uppercase text-xs md:text-sm px-4 py-2.5 border-2 border-[#1A1A1A] brutal-shadow brutal-shadow-hover hover:bg-[#1A1A1A] hover:text-white transition-all whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0047FF]"
+            className="bg-[#F5C400] text-[#1A1A1A] font-headline font-bold uppercase text-[10px] md:text-sm px-3 py-2 md:px-4 md:py-2.5 border-2 border-[#1A1A1A] brutal-shadow brutal-shadow-hover hover:bg-[#1A1A1A] hover:text-white transition-all whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0047FF]"
           >
             Book a Call
           </button>

@@ -4,6 +4,8 @@ import { motion, useReducedMotion, type Variants } from 'framer-motion';
 import { Header } from '../components/Header';
 import { Footer } from '../components/Footer';
 import { BookCallModal } from '../components/BookCallModal';
+import { BottomLinks } from '../components/BottomLinks';
+import { TickerBar } from '../components/TickerBar';
 
 type Metric = { label: string; value: string };
 
@@ -158,15 +160,6 @@ const projects: Project[] = [
 
 const categories = ['All', ...new Set(projects.map((project) => project.category))];
 
-const marquee = [
-  'Business process automation',
-  'AI payment OCR',
-  'Executive analytics',
-  'Marketing attribution',
-  'Self-hosted infrastructure',
-  'NLP & data science',
-];
-
 const operations = [
   { name: 'Reconciliation Engine', detail: 'n8n + Python + SQL', value: '4 hrs/day', color: yellow },
   { name: 'CEO Command Center', detail: '8 data sources / real-time', value: 'Real-time', color: blue },
@@ -211,7 +204,7 @@ const ProjectsPage = () => {
   const [bookOpen, setBookOpen] = useState(false);
 
   useEffect(() => {
-    document.title = 'Projects | Ayush Vishwakarma — Business Automation & AI Systems';
+    document.title = 'How We Deliver | Ayush Vishwakarma — Business Automation & AI Systems';
     const description = document.querySelector('meta[name="description"]');
     if (description) {
       description.setAttribute(
@@ -243,20 +236,7 @@ const ProjectsPage = () => {
     <div className="flex min-h-screen flex-col bg-[#F4F3EF] text-[#1A1A1A] font-body">
       <Header onOpenBookModal={() => setBookOpen(true)} />
       <main className="flex-1 overflow-x-hidden">
-        <div className="overflow-hidden border-b-2 border-[#1A1A1A] bg-[#F5C400]" aria-hidden="true">
-          <motion.div
-            className="flex w-max items-center gap-8 py-2.5 font-headline text-xs font-bold uppercase tracking-widest"
-            animate={reduce ? undefined : { x: ['0%', '-50%'] }}
-            transition={reduce ? undefined : { duration: 28, repeat: Infinity, ease: 'linear' }}
-          >
-            {[...marquee, ...marquee].map((item, index) => (
-              <span key={`${item}-${index}`} className="flex items-center gap-8 whitespace-nowrap">
-                <span>{item}</span>
-                <span className="inline-block h-2 w-2 border-2 border-[#1A1A1A] bg-white" />
-              </span>
-            ))}
-          </motion.div>
-        </div>
+        <TickerBar />
 
         <section className="relative overflow-hidden border-b-2 border-[#1A1A1A]">
           <div
@@ -285,7 +265,7 @@ const ProjectsPage = () => {
                   variants={fadeUp}
                   className="mb-6 inline-flex border-2 border-[#1A1A1A] bg-[#F5C400] px-3 py-1.5 font-headline text-xs font-bold uppercase tracking-widest brutal-shadow-sm"
                 >
-                  Projects &amp; Systems / 06 Deployed
+                  How We Deliver / 06 Systems Deployed
                 </motion.div>
 
                 <motion.h1
@@ -668,6 +648,8 @@ const ProjectsPage = () => {
           </div>
         </section>
 
+        <BottomLinks />
+
         <Footer onOpenBookModal={() => setBookOpen(true)} />
       </main>
 
@@ -744,10 +726,10 @@ const ProjectCard = ({ project, featured, reduce }: ProjectCardProps) => {
         <h3
           className={`mb-2 min-w-0 font-headline font-bold uppercase leading-tight break-words [text-wrap:balance] text-[#1A1A1A] ${
             featured
-              ? project.title.length > 42
+              ? project.title.length > 48
                 ? 'text-lg md:text-2xl'
                 : 'text-xl md:text-2xl'
-              : project.title.length > 42
+              : project.title.length > 48
                 ? 'text-sm md:text-lg'
                 : 'text-lg md:text-xl'
           }`}

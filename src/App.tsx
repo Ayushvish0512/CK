@@ -35,6 +35,7 @@ import { AboutPage } from "./components/AboutPage";
 import { PhilosophyPage } from "./components/PhilosophyPage";
 import { MvpsPage } from "./components/MvpsPage";
 import { ImpactPage } from "./components/ImpactPage";
+import { BottomLinks } from "./components/BottomLinks";
 
 const queryClient = new QueryClient();
 
@@ -98,6 +99,7 @@ const PortfolioLayout = ({ children }: { children: React.ReactNode }) => {
 
       <div className="flex-1">
         {children}
+        <BottomLinks />
       </div>
 
       <Footer
