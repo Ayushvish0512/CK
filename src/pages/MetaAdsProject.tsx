@@ -184,7 +184,7 @@ const MetaAdsProject = () => {
 
   return (
     <main className="overflow-x-hidden">
-      <section className="relative overflow-hidden border-b-2 border-[#1A1A1A]">
+      <section className="relative overflow-hidden border-b-2 border-[#1A1A1A] bg-[#F4F3EF]">
         <div
           aria-hidden="true"
           className="absolute inset-0"
@@ -215,7 +215,7 @@ const MetaAdsProject = () => {
 
               <motion.h1
                 variants={fadeUp}
-                className="font-headline text-4xl font-black uppercase leading-[0.95] tracking-tighter [text-wrap:balance] sm:text-5xl md:text-6xl lg:text-7xl"
+                className="font-headline text-4xl font-black uppercase leading-[0.95] tracking-tighter [text-wrap:balance] sm:text-5xl md:text-6xl lg:text-7xl text-[#1A1A1A]"
               >
                 Meta Ads <span className="inline-block bg-[#F5C400] px-2 md:px-3">AI Agent</span>
               </motion.h1>
@@ -234,7 +234,7 @@ const MetaAdsProject = () => {
                   href={repoLinks[0].url}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 border-2 border-[#1A1A1A] bg-[#1A1A1A] px-5 py-3.5 font-headline text-xs font-bold uppercase transition-all brutal-shadow brutal-shadow-hover hover:bg-[#0047FF] md:text-sm"
+                  className="inline-flex items-center gap-2 border-2 border-[#1A1A1A] bg-[#1A1A1A] px-5 py-3.5 font-headline text-xs font-bold uppercase text-white transition-all brutal-shadow brutal-shadow-hover hover:bg-[#0047FF] md:text-sm"
                 >
                   Backend code
                   <span className="material-symbols-outlined text-lg" aria-hidden="true">
@@ -281,7 +281,7 @@ const MetaAdsProject = () => {
                   { value: 'v23.0', label: 'Graph API' },
                 ].map((item) => (
                   <div key={item.label}>
-                    <div className="font-headline text-lg font-black md:text-xl">{item.value}</div>
+                    <div className="font-headline text-lg font-black md:text-xl text-[#1A1A1A]">{item.value}</div>
                     <div className="mt-0.5 font-headline text-[10px] font-bold uppercase leading-snug tracking-wider text-[#4A4A4A]">
                       {item.label}
                     </div>
@@ -314,7 +314,7 @@ const MetaAdsProject = () => {
                     >
                       <span className="flex-none font-mono text-[10px] font-bold text-[#4A4A4A]">{row.step}</span>
                       <div className="min-w-0">
-                        <div className="font-headline text-xs font-bold uppercase">{row.title}</div>
+                        <div className="font-headline text-xs font-bold uppercase text-[#1A1A1A]">{row.title}</div>
                         <div className="mt-0.5 text-xs leading-snug text-[#4A4A4A]">{row.detail}</div>
                       </div>
                     </motion.div>
@@ -352,7 +352,7 @@ const MetaAdsProject = () => {
               </p>
               <h2
                 id="capabilities-heading"
-                className="mt-2 font-headline text-3xl font-black uppercase tracking-tight md:text-4xl"
+                className="mt-2 font-headline text-3xl font-black uppercase tracking-tight md:text-4xl text-[#1A1A1A]"
               >
                 Four stages, one pipeline.
               </h2>
@@ -377,7 +377,7 @@ const MetaAdsProject = () => {
                   </span>
                 </div>
                 <div className="mb-2 flex items-center justify-between gap-2">
-                  <h3 className="font-headline text-lg font-black uppercase">{item.title}</h3>
+                  <h3 className="font-headline text-lg font-black uppercase text-[#1A1A1A]">{item.title}</h3>
                   <span className="font-mono text-[10px] uppercase tracking-widest text-[#4A4A4A]">
                     0{index + 1}
                   </span>
@@ -398,7 +398,7 @@ const MetaAdsProject = () => {
               </p>
               <h2
                 id="flow-heading"
-                className="mt-2 font-headline text-3xl font-black uppercase tracking-tight md:text-4xl"
+                className="mt-2 font-headline text-3xl font-black uppercase tracking-tight md:text-4xl text-[#1A1A1A]"
               >
                 From Meta response to dashboard.
               </h2>
@@ -427,7 +427,7 @@ const MetaAdsProject = () => {
                     {row.step}
                   </span>
                   <div>
-                    <h3 className="font-headline text-base font-black uppercase md:text-lg">{row.title}</h3>
+                    <h3 className="font-headline text-base font-black uppercase md:text-lg text-[#1A1A1A]">{row.title}</h3>
                     <p className="mt-1 text-sm leading-relaxed text-[#4A4A4A]">{row.body}</p>
                   </div>
                 </motion.div>
@@ -437,7 +437,7 @@ const MetaAdsProject = () => {
             <div className="space-y-6 lg:col-span-5">
               <div className="border-2 border-[#1A1A1A] bg-white p-6 brutal-shadow">
                 <div className="mb-4 flex items-center justify-between gap-3">
-                  <h3 className="font-headline text-lg font-black uppercase">Native metrics</h3>
+                  <h3 className="font-headline text-lg font-black uppercase text-[#1A1A1A]">Native metrics</h3>
                   <span className="border-2 border-[#1A1A1A] bg-[#F5C400] px-2 py-1 font-headline text-[10px] font-bold uppercase">
                     Meta
                   </span>
@@ -446,7 +446,7 @@ const MetaAdsProject = () => {
                   {nativeMetrics.map((metric) => (
                     <span
                       key={metric}
-                      className="border-2 border-[#1A1A1A] bg-[#F4F3EF] px-2 py-1 font-mono text-[10px] font-bold uppercase"
+                      className="border-2 border-[#1A1A1A] bg-[#F4F3EF] px-2 py-1 font-mono text-[10px] font-bold uppercase text-[#1A1A1A]"
                     >
                       {metric}
                     </span>
@@ -459,7 +459,7 @@ const MetaAdsProject = () => {
 
               <div className="border-2 border-[#1A1A1A] bg-white p-6 brutal-shadow">
                 <div className="mb-4 flex items-center justify-between gap-3">
-                  <h3 className="font-headline text-lg font-black uppercase">Calculated metrics</h3>
+                  <h3 className="font-headline text-lg font-black uppercase text-[#1A1A1A]">Calculated metrics</h3>
                   <span className="border-2 border-[#1A1A1A] bg-[#0047FF] px-2 py-1 font-headline text-[10px] font-bold uppercase text-white">
                     Derived
                   </span>
@@ -468,7 +468,7 @@ const MetaAdsProject = () => {
                   {calculatedMetrics.map((metric) => (
                     <span
                       key={metric}
-                      className="border-2 border-[#1A1A1A] bg-[#F4F3EF] px-2 py-1 font-mono text-[10px] font-bold uppercase"
+                      className="border-2 border-[#1A1A1A] bg-[#F4F3EF] px-2 py-1 font-mono text-[10px] font-bold uppercase text-[#1A1A1A]"
                     >
                       {metric}
                     </span>
@@ -492,7 +492,7 @@ const MetaAdsProject = () => {
               </p>
               <h2
                 id="repos-heading"
-                className="mt-2 font-headline text-3xl font-black uppercase tracking-tight md:text-4xl"
+                className="mt-2 font-headline text-3xl font-black uppercase tracking-tight md:text-4xl text-[#1A1A1A]"
               >
                 Two repos, one flow.
               </h2>
@@ -508,7 +508,7 @@ const MetaAdsProject = () => {
               <div className="mb-5 flex flex-wrap items-center justify-between gap-3">
                 <div>
                   <p className="font-mono text-[10px] uppercase tracking-widest text-[#4A4A4A]">Backend / Python</p>
-                  <h3 className="mt-1 font-headline text-2xl font-black uppercase">
+                  <h3 className="mt-1 font-headline text-2xl font-black uppercase text-[#1A1A1A]">
                     Meta-Ads-Performance-Intelligence-System
                   </h3>
                 </div>
@@ -523,7 +523,7 @@ const MetaAdsProject = () => {
                     key={file.name}
                     className="flex flex-col gap-1 border-2 border-[#1A1A1A] bg-white px-3 py-2 sm:flex-row sm:items-center sm:justify-between"
                   >
-                    <span className="font-mono text-xs font-bold">{file.name}</span>
+                    <span className="font-mono text-xs font-bold text-[#1A1A1A]">{file.name}</span>
                     <span className="text-xs leading-snug text-[#4A4A4A]">{file.note}</span>
                   </li>
                 ))}
@@ -549,7 +549,7 @@ const MetaAdsProject = () => {
               <div className="mb-5 flex flex-wrap items-center justify-between gap-3">
                 <div>
                   <p className="font-mono text-[10px] uppercase tracking-widest text-[#4A4A4A]">Frontend / Next.js</p>
-                  <h3 className="mt-1 font-headline text-2xl font-black uppercase">Meta-ads-frontend</h3>
+                  <h3 className="mt-1 font-headline text-2xl font-black uppercase text-[#1A1A1A]">Meta-ads-frontend</h3>
                 </div>
                 <span className="border-2 border-[#1A1A1A] bg-white px-2 py-1 font-headline text-[10px] font-bold uppercase">
                   Public repo
@@ -562,7 +562,7 @@ const MetaAdsProject = () => {
                     key={file.name}
                     className="flex flex-col gap-1 border-2 border-[#1A1A1A] bg-white px-3 py-2 sm:flex-row sm:items-center sm:justify-between"
                   >
-                    <span className="font-mono text-xs font-bold">{file.name}</span>
+                    <span className="font-mono text-xs font-bold text-[#1A1A1A]">{file.name}</span>
                     <span className="text-xs leading-snug text-[#4A4A4A]">{file.note}</span>
                   </li>
                 ))}
@@ -572,7 +572,7 @@ const MetaAdsProject = () => {
                 href={repoLinks[1].url}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="mt-6 inline-flex items-center justify-between gap-3 border-2 border-[#1A1A1A] bg-[#F5C400] px-4 py-3 font-headline text-xs font-bold uppercase transition-colors hover:bg-[#1A1A1A] hover:text-white"
+                className="mt-6 inline-flex items-center justify-between gap-3 border-2 border-[#1A1A1A] bg-[#F5C400] px-4 py-3 font-headline text-xs font-bold uppercase text-[#1A1A1A] transition-colors hover:bg-[#1A1A1A] hover:text-white"
               >
                 Open frontend repository
                 <span className="material-symbols-outlined text-base" aria-hidden="true">
@@ -596,7 +596,7 @@ const MetaAdsProject = () => {
               </p>
               <h2
                 id="integrity-heading"
-                className="mt-2 font-headline text-3xl font-black uppercase tracking-tight md:text-4xl"
+                className="mt-2 font-headline text-3xl font-black uppercase tracking-tight md:text-4xl text-[#1A1A1A]"
               >
                 Traceable by design.
               </h2>
@@ -622,7 +622,7 @@ const MetaAdsProject = () => {
                   className="mb-5 h-3 w-16 border-2 border-[#1A1A1A]"
                   style={{ backgroundColor: item.tone }}
                 />
-                <h3 className="mb-3 font-headline text-xl font-black uppercase">{item.title}</h3>
+                <h3 className="mb-3 font-headline text-xl font-black uppercase text-[#1A1A1A]">{item.title}</h3>
                 <p className="text-sm leading-relaxed text-[#4A4A4A]">{item.body}</p>
               </motion.div>
             ))}
@@ -657,10 +657,7 @@ const MetaAdsProject = () => {
 
             <ul className="space-y-3 lg:col-span-7">
               {privacyPoints.map((point) => (
-                <li
-                  key={point}
-                  className="flex items-start gap-3 border-2 border-white/20 bg-white/5 p-4"
-                >
+                <li key={point} className="flex items-start gap-3 border-2 border-white/20 bg-white/5 p-4">
                   <span
                     className="material-symbols-outlined flex-none text-[#F5C400]"
                     aria-hidden="true"
@@ -684,7 +681,7 @@ const MetaAdsProject = () => {
               </p>
               <h2
                 id="run-heading"
-                className="mt-2 font-headline text-3xl font-black uppercase tracking-tight md:text-4xl"
+                className="mt-2 font-headline text-3xl font-black uppercase tracking-tight md:text-4xl text-[#1A1A1A]"
               >
                 Start the stack.
               </h2>
@@ -702,7 +699,7 @@ const MetaAdsProject = () => {
                   <span className="flex h-8 w-8 flex-none items-center justify-center border-2 border-[#1A1A1A] bg-[#1A1A1A] font-mono text-xs font-black text-white">
                     0{index + 1}
                   </span>
-                  <h3 className="font-headline text-base font-black uppercase md:text-lg">{step.title}</h3>
+                  <h3 className="font-headline text-base font-black uppercase md:text-lg text-[#1A1A1A]">{step.title}</h3>
                 </div>
                 <p className="mb-4 text-sm leading-relaxed text-[#4A4A4A]">{step.body}</p>
                 <pre className="overflow-x-auto border-2 border-[#1A1A1A] bg-[#1A1A1A] p-4 font-mono text-[11px] leading-relaxed text-[#E8E6DF]">
@@ -714,7 +711,7 @@ const MetaAdsProject = () => {
 
           <div className="mt-6 grid grid-cols-1 gap-4 lg:grid-cols-3">
             <div className="border-2 border-[#1A1A1A] bg-white p-4">
-              <p className="font-headline text-xs font-bold uppercase">Database path</p>
+              <p className="font-headline text-xs font-bold uppercase text-[#1A1A1A]">Database path</p>
               <p className="mt-1 text-xs leading-relaxed text-[#4A4A4A]">
                 The Python pipeline writes <span className="font-mono">Database/meta_ads.db</span>. The Next.js app
                 reads <span className="font-mono">meta_ads.db</span> from its working directory in{' '}
@@ -722,14 +719,14 @@ const MetaAdsProject = () => {
               </p>
             </div>
             <div className="border-2 border-[#1A1A1A] bg-white p-4">
-              <p className="font-headline text-xs font-bold uppercase">Field probe</p>
+              <p className="font-headline text-xs font-bold uppercase text-[#1A1A1A]">Field probe</p>
               <p className="mt-1 text-xs leading-relaxed text-[#4A4A4A]">
                 <span className="font-mono">validate_fields.py</span> probes the live API with a fixed sample range
                 in the script. Update that range for your account and period before running it.
               </p>
             </div>
             <div className="border-2 border-[#1A1A1A] bg-white p-4">
-              <p className="font-headline text-xs font-bold uppercase">Scheduling</p>
+              <p className="font-headline text-xs font-bold uppercase text-[#1A1A1A]">Scheduling</p>
               <p className="mt-1 text-xs leading-relaxed text-[#4A4A4A]">
                 There is no scheduler in the repo. Run <span className="font-mono">fetch.py</span> manually or add
                 cron/Task Scheduler for recurring syncs.
@@ -748,7 +745,7 @@ const MetaAdsProject = () => {
               </p>
               <h2
                 id="scope-heading"
-                className="mt-2 font-headline text-3xl font-black uppercase tracking-tight md:text-4xl"
+                className="mt-2 font-headline text-3xl font-black uppercase tracking-tight md:text-4xl text-[#1A1A1A]"
               >
                 What this build does.
               </h2>
@@ -784,7 +781,7 @@ const MetaAdsProject = () => {
               </p>
               <h2
                 id="links-heading"
-                className="mt-2 font-headline text-3xl font-black uppercase tracking-tight md:text-4xl"
+                className="mt-2 font-headline text-3xl font-black uppercase tracking-tight md:text-4xl text-[#1A1A1A]"
               >
                 Code links.
               </h2>
@@ -812,13 +809,13 @@ const MetaAdsProject = () => {
                       {link.status}
                     </span>
                   </div>
-                  <h3 className="font-headline text-xl font-black uppercase leading-tight md:text-2xl">
+                  <h3 className="font-headline text-xl font-black uppercase leading-tight md:text-2xl text-[#1A1A1A]">
                     {link.repo}
                   </h3>
                   <p className="mt-2 text-sm leading-relaxed text-[#4A4A4A]">{link.note}</p>
                   <p className="mt-4 break-all font-mono text-[11px] text-[#4A4A4A]">{link.url}</p>
                 </span>
-                <span className="inline-flex items-center justify-between gap-3 border-t-2 border-[#1A1A1A] pt-4 font-headline text-xs font-bold uppercase">
+                <span className="inline-flex items-center justify-between gap-3 border-t-2 border-[#1A1A1A] pt-4 font-headline text-xs font-bold uppercase text-[#1A1A1A]">
                   View repository
                   <span className="material-symbols-outlined text-base transition-transform duration-300 group-hover:translate-x-1" aria-hidden="true">
                     open_in_new
@@ -845,7 +842,7 @@ const MetaAdsProject = () => {
             initial={reduce ? false : { opacity: 0, y: 20 }}
             animate={reduce ? undefined : { opacity: 1, y: 0 }}
             transition={{ duration: reduce ? 0 : 0.6, delay: 0.08, ease: EASE }}
-            className="font-headline text-3xl font-black uppercase leading-none tracking-tight md:text-5xl"
+            className="font-headline text-3xl font-black uppercase leading-none tracking-tight md:text-5xl text-[#1A1A1A]"
           >
             Build this pipeline
             <br />
@@ -866,7 +863,7 @@ const MetaAdsProject = () => {
             transition={{ duration: reduce ? 0 : 0.6, delay: 0.24, ease: EASE }}
             className="mt-8 flex flex-wrap justify-center gap-4"
           >
-<Link
+            <Link
               to="/projects"
               className="inline-flex items-center gap-2 border-2 border-[#1A1A1A] bg-[#1A1A1A] px-6 py-4 font-headline text-sm font-bold uppercase text-white brutal-shadow brutal-shadow-hover transition-colors hover:bg-white hover:text-[#1A1A1A]"
             >

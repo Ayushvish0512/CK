@@ -248,6 +248,27 @@ const projects: Project[] = [
     featured: false,
     icon: 'wb_sunny',
   },
+  {
+    id: 11,
+    title: 'Local-First Voice AI — TTS/STT in Browser',
+    short: 'Voice AI Local',
+    tagline: 'Text-to-Speech & Speech-to-Text running entirely client-side',
+    category: 'AI Voice',
+    description:
+      'Privacy-first voice stack using WebAssembly models (Whisper.cpp for STT, Piper/StyleTTS2 for TTS) running directly in the browser. Zero server round-trips, offline-capable, no audio leaves the device. Built for voice interfaces that respect user data sovereignty.',
+    metrics: [
+      { label: 'Model Size (STT)', value: '~39 MB' },
+      { label: 'Model Size (TTS)', value: '~15 MB' },
+      { label: 'Latency (STT)', value: '< 1.5s' },
+      { label: 'Latency (TTS)', value: '< 300ms' },
+    ],
+    tech: ['WebAssembly', 'Whisper.cpp', 'Piper TTS', 'Web Audio API', 'TypeScript', 'React', 'ONNX Runtime Web'],
+    color: red,
+    status: 'Case Study',
+    link: '/voice-ai-local',
+    featured: false,
+    icon: 'record_voice_over',
+  },
 ];
 
 const categories = ['All', ...new Set(projects.map((project) => project.category))];

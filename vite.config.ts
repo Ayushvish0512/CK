@@ -51,7 +51,8 @@ export default defineConfig(({ mode }) => {
            credentials: true,
            // Rewrite cookie domain from backend to local dev domain
            cookieDomainRewrite: isDev ? '172.19.144.1' : undefined,
-           rewrite: (path) => path.replace(/^\/api\/payment-ocr/, '')
+           rewrite: (path) => path.replace(/^\/api\/payment-ocr/, ''),
+           ws: true  // Enable WebSocket proxying
         }
       }
     },

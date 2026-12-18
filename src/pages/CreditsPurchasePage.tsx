@@ -225,6 +225,9 @@ const CreditsPurchasePage = () => {
           <p>OCR powered by <span className="text-blue-400 font-medium">Mirage Vision</span> (cactus.Mirage, mirage.cact).</p>
           <p>© 2026 Ayush Vishwakarma</p>
         </div>
+        <div className="max-w-6xl mx-auto mt-4 text-center text-xs text-slate-500">
+          <p>💡 <strong>Demo mode:</strong> No real charges — just create a new account to get 10 free credits and test the OCR.</p>
+        </div>
       </footer>
     </div>
   );

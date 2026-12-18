@@ -28,6 +28,7 @@ import {
   XCircle,
   RotateCcw,
   LogOut,
+  Zap,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import {
@@ -47,9 +48,8 @@ import { Progress } from "@/components/ui/progress";
 import { Separator } from "@/components/ui/separator";
 
 const API_BASE = "/api/payment-ocr";
-// WebSocket base URL from Vite env (set in vite.config.ts via VITE_WS_BASE_URL).
-// Falls back to Render in production, localhost:8000 in dev if not set.
-const WS_BASE = import.meta.env.VITE_WS_BASE_URL;
+// WebSocket: use proxied path in dev (via Vite proxy with ws: true), direct in prod
+const WS_BASE = import.meta.env.DEV ? "" : import.meta.env.VITE_WS_BASE_URL;
 
 const MAX_FILES = 10;
 
@@ -248,9 +248,12 @@ const PaymentOCR: React.FC = () => {
 
   const connectWebSocket = useCallback((jobId: string) => {
     if (wsRef.current?.readyState === WebSocket.OPEN || wsRef.current?.readyState === WebSocket.CONNECTING) return;
-    if (!WS_BASE) { startPolling(jobId); return; }
 
-    const wsUrl = `${WS_BASE}/ws/${jobId}`;
+    // In dev: use proxied path /api/payment-ocr/ws/... (via Vite proxy with ws: true)
+    // In prod: use direct wss:// URL from VITE_WS_BASE_URL
+    const wsUrl = WS_BASE
+      ? `${WS_BASE}/ws/${jobId}`
+      : `${API_BASE}/ws/${jobId}`;
     console.log("[WS] Connecting to", wsUrl);
     
     const ws = new WebSocket(wsUrl);
@@ -966,6 +969,35 @@ const PaymentOCR: React.FC = () => {
                 </Card>
               ) : (
                 <>
+                  {/* Summary card - total tokens for this job */}
+                  <Card className="bg-slate-900/30 border border-slate-800 rounded-2xl p-4">
+                    <CardContent className="flex flex-col md:flex-row justify-between items-center gap-4">
+                      <div className="flex items-center gap-3">
+                        <div className="p-2 bg-emerald-500/10 border border-emerald-500/30 rounded-lg">
+                          <Zap className="w-5 h-5 text-emerald-400" />
+                        </div>
+                        <div>
+                          <p className="text-xs text-slate-400 uppercase tracking-wide">Mirage Compute Used</p>
+                          <p className="text-lg font-bold text-white">
+                            {doneItems.reduce((sum, i) => sum + (i.chars_out || 0), 0).toLocaleString()} chars 
+                            <span className="text-slate-400">·</span> 
+                            ~{doneItems.reduce((sum, i) => sum + (i.tokens_est || 0), 0).toLocaleString()} tokens
+                          </p>
+                        </div>
+                      </div>
+                      <div className="flex items-center gap-4 text-xs text-slate-400">
+                        <span>{doneItems.length} image{doneItems.length > 1 ? "s" : ""} processed</span>
+                        <span className="font-mono text-blue-400">
+                          {jobData && jobData.startedAt && jobData.completedAt 
+                            ? `${Math.round((new Date(jobData.completedAt).getTime() - new Date(jobData.startedAt).getTime()) / 1000)}s total`
+                            : jobData && jobData.startedAt
+                            ? `${Math.round((Date.now() - new Date(jobData.startedAt).getTime()) / 1000)}s elapsed`
+                            : '—'}
+                        </span>
+                      </div>
+                    </CardContent>
+                  </Card>
+                  
                   <div className="flex flex-col md:flex-row justify-between items-end mb-4 gap-3">
                     <div className="flex items-center gap-3">
                       <span className="text-sm font-medium text-slate-300">

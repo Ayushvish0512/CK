@@ -9,6 +9,7 @@ interface User {
   is_active: boolean;
   is_verified: boolean;
   created_at: string;
+  credits_balance: number;
 }
 
 interface AuthContextType {
@@ -37,7 +38,16 @@ export const AuthProvider: React.FC<{ children: ReactNode }> = ({ children }) =>
       });
       if (res.ok) {
         const userData = await res.json();
-        setUser(userData);
+        // Fetch credits balance
+        const creditsRes = await fetch(`${API_BASE}/credits/me`, {
+          credentials: 'include',
+        });
+        let credits_balance = 0;
+        if (creditsRes.ok) {
+          const creditsData = await creditsRes.json();
+          credits_balance = creditsData.current_balance ?? 0;
+        }
+        setUser({ ...userData, credits_balance });
       } else {
         if (res.status === 401) {
           setUser(null);
@@ -77,16 +87,7 @@ export const AuthProvider: React.FC<{ children: ReactNode }> = ({ children }) =>
     });
     const data = await res.json();
     if (!res.ok) throw new Error(data.detail || 'Registration failed');
-    await refreshUser();
-    try {
-      await fetch('/api/grant-welcome-credits', {
-        method: 'POST',
-        credentials: 'include',
-        headers: { 'Authorization': `Bearer ${data.access_token || ''}` },
-      });
-    } catch (e) {
-      console.error('Welcome credits grant failed:', e);
-    }
+    await refreshUser(); // This now fetches credits balance including welcome bonus
   };
 
   const logout = async () => {
