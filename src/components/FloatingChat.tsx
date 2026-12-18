@@ -1,7 +1,7 @@
 import React, { useState } from "react";
 import "./FloatingChat.css";
 
-const WEBHOOK = "https://n8n-latest-abr9.onrender.com/webhook/main-webpage";
+const CONTACT_ENDPOINT = "/api/contact";
 
 const FloatingChat: React.FC = () => {
   const [showOptions, setShowOptions] = useState(false);
@@ -29,7 +29,7 @@ const FloatingChat: React.FC = () => {
     setSending(true);
     setStatus(null);
     try {
-      const res = await fetch(WEBHOOK, {
+      const res = await fetch(CONTACT_ENDPOINT, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ reason: selected, message: query }),
@@ -62,7 +62,7 @@ const FloatingChat: React.FC = () => {
     setSending(true);
     setStatus(null);
     try {
-      const res = await fetch(WEBHOOK, {
+      const res = await fetch(CONTACT_ENDPOINT, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ phone: waNumber, message: waMessage, reason: selected || "WhatsApp chat" }),
