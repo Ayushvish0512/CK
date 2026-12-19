@@ -10,13 +10,43 @@ export function HomePage() {
     name: string;
     company: string;
   } | null>(null);
+  const [sending, setSending] = useState(false);
+  const [status, setStatus] = useState<{ type: "success" | "error"; text: string } | null>(null);
 
-  const handleSubmit = (e: FormEvent) => {
+  const handleSubmit = async (e: FormEvent) => {
     e.preventDefault();
-    setSubmittedDetails({ name: name.trim(), company: company.trim() });
-    setName('');
-    setCompany('');
-    setChallenge('');
+    setSending(true);
+    setStatus(null);
+
+    try {
+      const res = await fetch("/api/contact", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          reason: "Homepage inquiry",
+          message: challenge || "No details provided",
+          phone: "",
+        }),
+      });
+
+      if (!res.ok) {
+        const err = await res.json().catch(() => ({}));
+        throw new Error(err.error || `Request failed with ${res.status}`);
+      }
+
+      setSubmittedDetails({ name: name.trim(), company: company.trim() });
+      setName('');
+      setCompany('');
+      setChallenge('');
+      setStatus({ type: "success", text: "Inquiry sent successfully. Ayush will respond shortly." });
+    } catch (err) {
+      setStatus({
+        type: "error",
+        text: err instanceof Error ? err.message : "Could not send your inquiry. Please try again.",
+      });
+    } finally {
+      setSending(false);
+    }
   };
 
   return (
@@ -510,9 +540,23 @@ export function HomePage() {
               <button
                 className="w-full bg-[#F5C400] text-[#1A1A1A] font-headline font-extrabold uppercase text-sm py-4 border-2 border-[#1A1A1A] brutal-shadow brutal-shadow-hover hover:bg-[#1A1A1A] hover:text-white transition-all cursor-pointer"
                 type="submit"
+                disabled={sending}
               >
-                Submit Inquiry
+                {sending ? "Sending..." : "Submit Inquiry"}
               </button>
+              {status && (
+                <div
+                  className={`p-4 rounded-lg text-xs font-headline font-bold uppercase transition-all ${
+                    status.type === "success"
+                      ? "bg-[#E52421]/10 border-2 border-[#E52421] text-[#E52421]"
+                      : "bg-[#1A1A1A]/10 border-2 border-[#1A1A1A] text-[#1A1A1A]"
+                  }`}
+                  role="status"
+                  aria-live="polite"
+                >
+                  {status.text}
+                </div>
+              )}
               {submittedDetails && (
                 <div className="bg-white border-2 border-[#1A1A1A] p-4 font-headline font-bold text-xs uppercase text-[#0047FF]">
                   Inquiry received from {submittedDetails.name} ({submittedDetails.company}). Ayush

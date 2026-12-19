@@ -13,6 +13,8 @@ export function BookCallModal({ isOpen, onClose, initialScope = 'Process Revamp 
   const [scope, setScope] = useState(initialScope);
   const [notes, setNotes] = useState('');
   const [submitted, setSubmitted] = useState(false);
+  const [sending, setSending] = useState(false);
+  const [status, setStatus] = useState<{ type: "success" | "error"; text: string } | null>(null);
 
   useEffect(() => {
     setScope(initialScope);
@@ -29,13 +31,42 @@ export function BookCallModal({ isOpen, onClose, initialScope = 'Process Revamp 
 
   if (!isOpen) return null;
 
-  const handleSubmit = (e: FormEvent) => {
+  const handleSubmit = async (e: FormEvent) => {
     e.preventDefault();
-    setSubmitted(true);
+    setSending(true);
+    setStatus(null);
+
+    try {
+      const res = await fetch("/api/contact", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          reason: `Systems review: ${scope}`,
+          message: notes || "No notes provided",
+          phone: "",
+        }),
+      });
+
+      if (!res.ok) {
+        const err = await res.json().catch(() => ({}));
+        throw new Error(err.error || `Request failed with ${res.status}`);
+      }
+
+      setSubmitted(true);
+    } catch (err) {
+      setStatus({
+        type: "error",
+        text: err instanceof Error ? err.message : "Could not send your request. Please try again.",
+      });
+    } finally {
+      setSending(false);
+    }
   };
 
   const handleReset = () => {
     setSubmitted(false);
+    setSending(false);
+    setStatus(null);
     setName('');
     setCompany('');
     setEmail('');
@@ -214,9 +245,23 @@ export function BookCallModal({ isOpen, onClose, initialScope = 'Process Revamp 
                 <button
                   type="submit"
                   className="bg-primary text-on-primary border-2 border-outline px-6 py-3.5 font-headline font-extrabold uppercase text-xs md:text-sm brutal-shadow brutal-shadow-hover hover:bg-primary-container hover:text-on-primary-container transition-all cursor-pointer"
+                  disabled={sending}
                 >
-                  Request Systems Review
+                  {sending ? "Sending..." : "Request Systems Review"}
                 </button>
+                {status && (
+                  <div
+                    className={`mt-3 p-3 rounded-lg text-sm ${
+                      status.type === "success"
+                        ? "bg-emerald-500/10 border border-emerald-500/20 text-emerald-400"
+                        : "bg-rose-500/10 border border-rose-500/20 text-rose-400"
+                    }`}
+                    role="status"
+                    aria-live="polite"
+                  >
+                    {status.text}
+                  </div>
+                )}
               </div>
             </form>
           )}
