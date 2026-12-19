@@ -53,7 +53,16 @@ export default defineConfig(({ mode }) => {
            cookieDomainRewrite: isDev ? '172.19.144.1' : undefined,
            rewrite: (path) => path.replace(/^\/api\/payment-ocr/, ''),
            ws: true  // Enable WebSocket proxying
-        }
+        },
+        ...(env.RENDER_CONTACT_URL
+          ? {
+              '/api/contact': {
+                target: env.RENDER_CONTACT_URL,
+                changeOrigin: true,
+                rewrite: (path) => path.replace(/^\/api\/contact/, ''),
+              },
+            }
+          : {}),
       }
     },
     plugins: [react()],

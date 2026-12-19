@@ -4,11 +4,51 @@ import { Link } from "react-router-dom";
 
 const Contact: React.FC = () => {
   const [formSuccess, setFormSuccess] = useState(false);
+  const [sending, setSending] = useState(false);
+  const [status, setStatus] = useState<{ type: "success" | "error"; text: string } | null>(null);
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    setFormSuccess(true);
+    setSending(true);
+    setStatus(null);
+
+    const form = e.currentTarget as HTMLFormElement;
+    const formData = new FormData(form);
+
+    const payload = {
+      name: formData.get("name"),
+      business_name: formData.get("business_name"),
+      email: formData.get("email"),
+      reason: "Systems review",
+      message: formData.get("main_problem"),
+      phone: formData.get("budget_timeline"),
+    };
+
+    try {
+      const res = await fetch("/api/contact", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(payload),
+      });
+
+      if (!res.ok) {
+        const err = await res.json().catch(() => ({}));
+        throw new Error(err.error || `Request failed with ${res.status}`);
+      }
+
+      setStatus({ type: "success", text: "Systems review request sent successfully." });
+      form.reset();
+      setFormSuccess(true);
+    } catch (err) {
+      setStatus({
+        type: "error",
+        text: err instanceof Error ? err.message : "Could not send your request. Please try again.",
+      });
+    } finally {
+      setSending(false);
+    }
   };
+
   return (
     <div className="min-h-screen bg-[#030712] text-slate-200 selection:bg-blue-500/30">
       {/* Floating Back Button */}
@@ -154,10 +194,24 @@ const Contact: React.FC = () => {
                   <button
                     className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl bg-blue-600 hover:bg-blue-500 text-white font-bold transition-all shadow-lg shadow-blue-600/20 active:scale-95"
                     type="submit"
+                    disabled={sending}
                   >
-                    <span>Request a systems review</span>
+                    <span>{sending ? "Sending..." : "Request a systems review"}</span>
                     <Send className="w-4 h-4" />
                   </button>
+                  {status && (
+                    <div
+                      className={`mt-4 p-3 rounded-lg text-sm ${
+                        status.type === "success"
+                          ? "bg-emerald-500/10 border border-emerald-500/20 text-emerald-400"
+                          : "bg-rose-500/10 border border-rose-500/20 text-rose-400"
+                      }`}
+                      role="status"
+                      aria-live="polite"
+                    >
+                      {status.text}
+                    </div>
+                  )}
                 </div>
               </form>
             )}

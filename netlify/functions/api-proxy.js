@@ -11,6 +11,10 @@ function cleanText(value, maxLength) {
   return typeof value === "string" ? value.trim().slice(0, maxLength) : "";
 }
 
+function cleanPhone(value) {
+  return typeof value === "string" ? value.replace(/\D/g, "") : "";
+}
+
 async function handleContact(request) {
   if (request.method !== "POST") {
     return new Response(JSON.stringify({ ok: false, error: "Method not allowed" }), {
@@ -29,9 +33,9 @@ async function handleContact(request) {
     });
   }
 
-  const reason = cleanText(body.reason, 200);
   const message = cleanText(body.message, MAX_CONTACT_MESSAGE);
-  const phone = cleanText(body.phone, 20).replace(/\D/g, "");
+  const reason = cleanText(body.reason || "Systems review", 200);
+  const phone = cleanPhone(body.phone);
 
   if (!message) {
     return new Response(JSON.stringify({ ok: false, error: "Message is required" }), {
@@ -40,42 +44,25 @@ async function handleContact(request) {
     });
   }
 
-  if (body.phone && !/^[6-9]\d{9}$/.test(phone)) {
-    return new Response(JSON.stringify({ ok: false, error: "Invalid WhatsApp number" }), {
-      status: 400,
-      headers: { "Content-Type": "application/json" },
-    });
-  }
-
-  const token = process.env.TELEGRAM_BOT_TOKEN;
-  const chatId = process.env.TELEGRAM_CHAT_ID;
-  if (!token || !chatId) {
-    console.error("[contact] Telegram environment variables are not configured");
+  const renderUrl = process.env.RENDER_CONTACT_URL;
+  if (!renderUrl) {
+    console.error("[contact] RENDER_CONTACT_URL is not configured");
     return new Response(JSON.stringify({ ok: false, error: "Not configured" }), {
       status: 500,
       headers: { "Content-Type": "application/json" },
     });
   }
 
-  const lines = [
-    "New enquiry from your website",
-    "",
-    `Reason: ${reason || "Not specified"}`,
-    `Message: ${message}`,
-    `WhatsApp: ${phone || "Not provided"}`,
-    `Received: ${new Date().toISOString()}`,
-  ];
-
   try {
-    const response = await fetch(`https://api.telegram.org/bot${token}/sendMessage`, {
+    const response = await fetch(`${renderUrl.replace(/\/$/, "")}/contact`, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ chat_id: chatId, text: lines.join("\n").slice(0, 4096) }),
-      signal: AbortSignal.timeout(10000),
+      body: JSON.stringify({ reason, message, phone }),
+      signal: AbortSignal.timeout(15000),
     });
 
     if (!response.ok) {
-      console.error("[contact] Telegram sendMessage failed:", response.status);
+      console.error("[contact] Render contact backend failed:", response.status);
       return new Response(JSON.stringify({ ok: false, error: "Delivery failed" }), {
         status: 502,
         headers: { "Content-Type": "application/json" },
@@ -87,7 +74,7 @@ async function handleContact(request) {
       headers: { "Content-Type": "application/json" },
     });
   } catch (error) {
-    console.error("[contact] Telegram request failed:", error.name);
+    console.error("[contact] Render contact request failed:", error.name);
     return new Response(JSON.stringify({ ok: false, error: "Delivery failed" }), {
       status: 502,
       headers: { "Content-Type": "application/json" },
