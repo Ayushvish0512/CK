@@ -331,6 +331,27 @@ const Contact: React.FC = () => {
                 Every engagement starts with a business problem, not a tool.
               </p>
             </div>
+            {/* Social links */}
+            <div className="flex gap-3 px-2 pt-4">
+              <a
+                href="https://github.com/Ayushvish0512"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="flex items-center justify-center w-10 h-10 rounded-xl bg-slate-800 border border-slate-700 hover:bg-slate-700 transition-all"
+                aria-label="GitHub"
+              >
+                <Github className="w-5 h-5 text-slate-300" />
+              </a>
+              <a
+                href="https://www.linkedin.com/in/ayushvishwakarma0512"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="flex items-center justify-center w-10 h-10 rounded-xl bg-slate-800 border border-slate-700 hover:bg-slate-700 transition-all"
+                aria-label="LinkedIn"
+              >
+                <Linkedin className="w-5 h-5 text-slate-300" />
+              </a>
+            </div>
           </div>
         </section>
       </main>

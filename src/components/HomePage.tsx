@@ -460,7 +460,7 @@ export function HomePage() {
               <div className="grid grid-cols-2 gap-3">
                 <a
                   className="flex items-center justify-center gap-2 p-3 bg-white border-2 border-[#1A1A1A] brutal-shadow brutal-shadow-hover font-headline font-bold text-sm uppercase transition-all"
-                  href="https://www.linkedin.com"
+                  href="https://www.linkedin.com/in/ayushvishwakarma0512"
                   rel="noopener noreferrer"
                   target="_blank"
                 >
@@ -469,7 +469,7 @@ export function HomePage() {
                 </a>
                 <a
                   className="flex items-center justify-center gap-2 p-3 bg-white border-2 border-[#1A1A1A] brutal-shadow brutal-shadow-hover font-headline font-bold text-sm uppercase transition-all"
-                  href="https://github.com"
+                  href="https://github.com/Ayushvish0512"
                   rel="noopener noreferrer"
                   target="_blank"
                 >
