@@ -59,7 +59,7 @@ export default defineConfig(({ mode }) => {
               '/api/contact': {
                 target: env.RENDER_CONTACT_URL,
                 changeOrigin: true,
-                rewrite: (path) => path.replace(/^\/api\/contact/, ''),
+                rewrite: (path) => path.replace(/^\/api\/contact/, '/contact'),
               },
             }
           : {}),
